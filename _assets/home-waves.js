@@ -1,5 +1,4 @@
 const duration = 1180;
-const ink = '#F2F0EB';
 
 function smooth(from, to, value) {
   const t = Math.max(0, Math.min(1, (value - from) / (to - from)));
@@ -25,7 +24,12 @@ function revealSection(wrap, direction, motionPreference, finished) {
   const height = canvas.clientHeight;
   canvas.width = width;
   canvas.height = height;
-  context.fillStyle = ink;
+
+  function syncInk() {
+    context.fillStyle = getComputedStyle(section).color;
+  }
+  syncInk();
+  addEventListener('site:theme', syncInk);
 
   const columns = Math.max(24, Math.round(width / 12));
   const rows = width < 620 ? 6 : 8;
@@ -48,6 +52,7 @@ function revealSection(wrap, direction, motionPreference, finished) {
   let frame;
   function stop() {
     cancelAnimationFrame(frame);
+    removeEventListener('site:theme', syncInk);
     canvas.remove();
     section.classList.remove('home-wave-entering');
     finished();

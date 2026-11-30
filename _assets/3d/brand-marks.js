@@ -50,6 +50,7 @@ export function startBrandMarks(scope, reduceMotion) {
     elapsed += dt;
     const angle = -.32 + elapsed * turn;
     const lift = .055 * Math.sin(elapsed * 1.65);
+    const light = document.documentElement.dataset.siteTheme === 'light';
     for (const mark of marks.values()) {
       if (!mark.visible || !mark.model) continue;
       const ratio = Math.min(devicePixelRatio || 1, 1.6);
@@ -63,6 +64,13 @@ export function startBrandMarks(scope, reduceMotion) {
       camera.updateProjectionMatrix();
 
       const { model, bounds } = mark;
+      if (mark.lightInk && mark.light !== light) {
+        mark.light = light;
+        for (const { material } of model.children[0].children) {
+          material[0].color.set(light ? mark.lightInk : material[0].userData.ink);
+          material[1].color.copy(material[0].color).multiplyScalar(.62);
+        }
+      }
       const scale = Math.min(fullHeight * .76 / bounds.y, fullHeight * camera.aspect * .82 / bounds.x);
       model.scale.set(scale, -scale, scale);
       model.rotation.set(-.07, angle, 0);
@@ -93,6 +101,7 @@ export function startBrandMarks(scope, reduceMotion) {
         new THREE.MeshStandardMaterial({ color: path.color, roughness: .53, metalness: .11 }),
         new THREE.MeshStandardMaterial({ color: path.color.clone().multiplyScalar(.62), roughness: .48, metalness: .18 }),
       ];
+      material[0].userData.ink = path.color.clone();
       face.add(new THREE.Mesh(geometry, material));
     }
     if (!face.children.length) throw new Error('Форма логотипа пуста');
@@ -121,7 +130,8 @@ export function startBrandMarks(scope, reduceMotion) {
     if (!output) continue;
     canvas.setAttribute('aria-hidden', 'true');
     const source = host.querySelector('img').src;
-    marks.set(host, { host, canvas, output, source, visible: false });
+    const lightInk = { ac: 0xdda74f, ifach: 0x34312b }[host.dataset.brand];
+    marks.set(host, { host, canvas, output, source, lightInk, visible: false });
     host.append(canvas);
     observer.observe(host);
   }

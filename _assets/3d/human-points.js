@@ -153,7 +153,7 @@ export async function init(cfg) {
       uDpr: { value: renderer.getPixelRatio() }, uRefDist: { value: cfg.refDist || 6.1 }, uBand: { value: 0.25 }, uBand0: { value: 0 },
       uKey: { value: keyDir }, uFill: { value: 0.2 }, uKeyGain: { value: 1 }, uExposure: { value: 1 },
       uJitter: { value: new THREE.Vector3() }, uAlbedo: { value: new THREE.Vector3(0.888, 0.871, 0.831) },
-      uAlpha: { value: 1 }, uTm: { value: 0 }, uDrift: { value: 0 }, uBoost: { value: 0 }, uSizeK: { value: 1 }, uRipple: { value: 0 }, uCrop: crop,
+      uLight: { value: 0 }, uAlpha: { value: 1 }, uTm: { value: 0 }, uDrift: { value: 0 }, uBoost: { value: 0 }, uSizeK: { value: 1 }, uRipple: { value: 0 }, uCrop: crop,
       // маска читаемости текста глав - те же uniform-объекты, что у поля сцены (cfg.mask), если переданы
       maskRect: cfg.mask ? cfg.mask.maskRect : { value: new THREE.Vector4(-1, -1, -1, -1) },
       maskOn: cfg.mask ? cfg.mask.maskOn : { value: 0 },
@@ -205,13 +205,15 @@ export async function init(cfg) {
         vA = fade * (1.0 - uRipple * 0.33 * ripple) * smoothstep(0.0, 0.25, uAlpha * 1.25 - hash(id + 23.0));
       }`,
     fragmentShader: `precision highp float; in vec3 vColor; in float vA; layout(location = 0) out vec4 outColor;
-      uniform vec4 maskRect; uniform float maskOn;
+      uniform vec4 maskRect; uniform float maskOn, uLight;
       vec3 toSRGB(vec3 c){ return mix(c * 12.92, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c)); }
       void main(){ vec2 q = gl_PointCoord - 0.5; if (dot(q, q) > 0.25 || vA < 0.01) discard;
         // за панелью текста главы точки гаснут до 10% - как точки поля (та же растушёванная рамка 60 px)
         float mx = smoothstep(maskRect.x - 60.0, maskRect.x, gl_FragCoord.x) * (1.0 - smoothstep(maskRect.z, maskRect.z + 60.0, gl_FragCoord.x));
         float my = smoothstep(maskRect.y - 60.0, maskRect.y, gl_FragCoord.y) * (1.0 - smoothstep(maskRect.w, maskRect.w + 60.0, gl_FragCoord.y));
-        outColor = vec4(toSRGB(vColor), vA * mix(1.0, 0.1, mx * my * maskOn)); }`,
+        vec3 ink = toSRGB(vColor);
+        vec3 graphite = mix(vec3(.73,.71,.66), vec3(.14,.13,.11), ink);
+        outColor = vec4(mix(ink, graphite, uLight), vA * mix(1.0, 0.1, mx * my * maskOn)); }`,
     transparent: true, depthTest: true, depthWrite: true,
   });
   const points = new THREE.Points(pgeo, pmat);

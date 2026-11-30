@@ -121,3 +121,51 @@ html.hdr-solid:not([data-header="line"]) .hdr-in::before{-webkit-backdrop-filter
 @media (prefers-reduced-motion:reduce){
  .hdr,.hdr *,.hdr-in::before,.smenu,.smenu-nav a span{transition:none!important}
 }
+
+/* Переключатель меняет оболочку сайта. Тема экспозиции СТАТЬ задаётся отдельно. */
+.hdr-theme,.smenu-theme{border:0;padding:0;background:none;color:inherit;cursor:pointer;touch-action:manipulation}
+.hdr-theme{display:grid;place-items:center;flex:none;width:36px;height:36px;margin-inline-start:-15px}
+.hdr .hdr-theme:focus-visible{outline-offset:0;border-radius:50%}
+.hdr-theme::before,.smenu-theme::before{content:"";display:block;width:16px;height:16px;box-sizing:border-box;
+ border:1px solid currentColor;border-radius:50%;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+[aria-pressed="true"]:is(.hdr-theme,.smenu-theme)::before{background:linear-gradient(90deg,transparent 50%,currentColor 50%)}
+.smenu-theme{display:flex;align-items:center;gap:9px;color:inherit;font:inherit;letter-spacing:inherit;min-height:40px}
+.smenu-foot{align-items:center}
+[data-header="line"] .hdr-in{grid-template-columns:1fr auto 1fr auto auto}
+[data-header="line"] .hdr-theme,[data-header="rail"] .hdr-theme{margin:0}
+@media (min-width:861px){
+ [data-header="rail"] .hdr.is-hidden .hdr-theme{transform:translateX(-72px)}
+}
+@media (max-width:860px){
+ .hdr-theme,[data-header] .hdr-theme{width:44px;height:44px;margin-inline-start:3px}
+}
+
+:root[data-site-theme="light"]{
+ --site-paper:#FFFFFF;
+ --site-ink:#24231F;
+ --site-muted:#5D5A51;
+ --site-soft:#424039;
+ --site-rule:rgba(36,35,31,.17);
+ --site-rule-strong:rgba(36,35,31,.43);
+ --site-accent:#84551D;
+ --surface:var(--site-paper);--on-surface:var(--site-ink);
+ --bg:var(--site-paper);--fg:var(--site-ink);--soft:var(--site-soft);--mute:var(--site-muted);
+ --line:var(--site-rule);--line-2:var(--site-rule-strong);
+ --mark:var(--site-accent);--brass:var(--site-accent);--c-logo:#DDA74F;
+ --hdr-bg:rgba(255,255,255,.92);--hdr-nav:var(--site-muted);--logo-b:1;
+ color-scheme:light
+}
+[data-site-theme="light"] :is(.hdr,.hdr-menu-fab,.smenu){color:var(--site-ink)}
+[data-site-theme="light"] :is(.hdr-menu-fab,.smenu){background:var(--site-paper)}
+[data-site-theme="light"] :is(.hdr-in::before,.hdr-menu-fab){border-color:var(--site-rule)}
+[data-site-theme="light"] .hdr-in::before{background:var(--hdr-bg)}
+[data-site-theme="light"].hdr-solid:not([data-header="line"]) .hdr-in::before{background:var(--hdr-bg)}
+[data-site-theme="light"][data-header="line"] .hdr-in::before{background:var(--hdr-bg)}
+[data-site-theme="light"] :is(.hdr-logo,.hdr-menu-fab) img{content:url('img/logo-ac-brass@2x.png');filter:none}
+[data-site-theme="light"] .hdr .hdr-cta{background:var(--site-ink);color:var(--site-paper)}
+[data-site-theme="light"] :is(.hdr-nav a,.smenu-nav a[aria-current] span,.smenu-foot){color:var(--site-muted)}
+[data-site-theme="light"] :is(.hdr-nav a:hover,.hdr-nav a[aria-current],.smenu-nav a:hover span,.smenu-foot a:hover){color:var(--site-ink)}
+[data-site-theme="light"] :is(.doc a,.check a,.btn.ghost){text-decoration-color:var(--site-rule-strong);border-color:var(--site-rule-strong)}
+[data-site-theme="light"] #acBar,[data-site-theme="light"] #acBar .x{color:var(--site-soft)}
+[data-site-theme="light"] #acBar .row{background:rgba(255,255,255,.96);border-color:var(--site-rule)}
+[data-site-theme="light"] #acBar :is(a,.ok,.x:hover){color:var(--site-ink);border-color:var(--site-rule-strong);text-decoration-color:var(--site-rule-strong)}

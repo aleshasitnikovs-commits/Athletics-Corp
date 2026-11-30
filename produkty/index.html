@@ -168,8 +168,8 @@
 </script>
 <link rel="icon" type="image/png" href="../_assets/img/favicon-ac-64.png">
 <link rel="stylesheet" href="../_assets/tokens.css">
-<link rel="stylesheet" href="../_assets/header.css?v=20261112-5">
-<script src="../_assets/header.js?v=20261112-5"></script>
+<link rel="stylesheet" href="../_assets/header.css?v=20261130-1">
+<script src="../_assets/header.js?v=20261130-1"></script>
 <script src="../_assets/site.js"></script>
 <script>
 /* Без WebGL показываем статичные объекты; при reduced motion тема меняется мгновенно. */
@@ -199,7 +199,7 @@
  transition:--bg .6s ease-in-out,--fg .6s ease-in-out,--soft .6s ease-in-out,--mute .6s ease-in-out,--line .6s ease-in-out,
   --line-2 .6s ease-in-out,--mark .6s ease-in-out,--hdr-bg .6s ease-in-out,--hdr-nav .6s ease-in-out,--logo-b .6s ease-in-out}
 /* светлая тема: фон #F2F0EB, текст #0A0A08; метка статуса - тёмная латунь (на светлом фоне #DDA74F не читается) */
-:root[data-theme="stat"]{--bg:#F2F0EB;--fg:#0A0A08;--soft:#3A3934;--mute:#6B6A63;--line:rgba(10,10,8,.14);--line-2:rgba(10,10,8,.4);
+:root[data-theme="stat"]:not([data-site-theme="light"]){--bg:#F2F0EB;--fg:#0A0A08;--soft:#3A3934;--mute:#6B6A63;--line:rgba(10,10,8,.14);--line-2:rgba(10,10,8,.4);
  --mark:#8A5F17;--hdr-bg:rgba(242,240,235,.72);--hdr-nav:rgba(10,10,8,.7);--logo-b:.04;color-scheme:light}
 html.reduce{transition:none}
 html,body{background:var(--bg);color:var(--fg)}
@@ -263,7 +263,7 @@ html.no-webgl .static.stat,.stage.fallback .static.stat{width:80%;height:auto;as
 }
 html.reduce *{scroll-behavior:auto!important}
 </style>
-<link rel="stylesheet" href="catalog.css?v=20261122-5">
+<link rel="stylesheet" href="catalog.css?v=20261130-1">
 <link rel="stylesheet" href="../_assets/studio-case.css?v=1">
 <link rel="stylesheet" href="../_assets/brand-marks.css?v=20261122-4">
 </head>
@@ -817,6 +817,6 @@ html.reduce *{scroll-behavior:auto!important}
 { "imports": { "three": "../_assets/vendor/three/three.module.min.js" } }
 </script>
 <script src="produkty-page.js?v=20261118"></script>
-<script type="module" src="catalog.js?v=20261123-1"></script>
+<script type="module" src="catalog.js?v=20261130-1"></script>
 </body>
 </html>

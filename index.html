@@ -102,7 +102,7 @@
     }
     document.head.append(link);
   }
-  preload('modulepreload', '_assets/3d/hero-scene.js?v=20261122-5');
+  preload('modulepreload', '_assets/3d/hero-scene.js?v=20261130-1');
   preload('modulepreload', '_assets/vendor/three/three.core.min.js');
   preload('preload', '_assets/3d/human.glb', 'fetch');
   preload('preload', '_assets/3d/human-samples-25k.bin', 'fetch');
@@ -122,13 +122,13 @@
   }, 3000);
 })();
 </script>
-<script type="module" src="_assets/home-motion.js?v=20261122-6"
+<script type="module" src="_assets/home-motion.js?v=20261130-1"
         onerror="document.documentElement.classList.add('no-webgl', 'story-static'); window.__reveal(true)"></script>
 <link rel="stylesheet" href="_assets/tokens.css">
-<link rel="stylesheet" href="_assets/header.css?v=20261112-5">
-<script src="_assets/header.js?v=20261112-5"></script>
+<link rel="stylesheet" href="_assets/header.css?v=20261130-1">
+<script src="_assets/header.js?v=20261130-1"></script>
 <script src="_assets/site.js"></script>
-<link rel="stylesheet" href="_assets/home.css?v=20261122-5">
+<link rel="stylesheet" href="_assets/home.css?v=20261130-1">
 <link rel="stylesheet" href="_assets/brand-marks.css?v=20261122-4">
 </head>
 <body>
@@ -274,12 +274,12 @@
         <figure class="home-example" data-home-motion>
           <svg viewBox="0 0 340 194" role="img" aria-labelledby="home-example-title">
             <title id="home-example-title">Условная схема сравнения высоты двух ориентиров плечевого пояса</title>
-            <path d="M37 110H305 M170 35V163" fill="none" stroke="#F2F0EB" stroke-opacity=".35" stroke-dasharray="4 6"/>
-            <path class="home-measure-line" pathLength="1" d="M68 128L272 94 M68 128V110 M272 94V110" fill="none" stroke="#DDA74F" stroke-width="1.5"/>
-            <circle class="home-measure-point" cx="68" cy="128" r="5" fill="#DDA74F"/>
-            <circle class="home-measure-point" cx="272" cy="94" r="5" fill="#DDA74F"/>
-            <text x="37" y="153" fill="#F2F0EB">Точка 01</text>
-            <text x="238" y="76" fill="#F2F0EB">Точка 02</text>
+            <path d="M37 110H305 M170 35V163" fill="none" stroke="var(--on-surface)" stroke-opacity=".35" stroke-dasharray="4 6"/>
+            <path class="home-measure-line" pathLength="1" d="M68 128L272 94 M68 128V110 M272 94V110" fill="none" stroke="var(--site-accent, var(--c-brass))" stroke-width="1.5"/>
+            <circle class="home-measure-point" cx="68" cy="128" r="5" fill="var(--site-accent, var(--c-brass))"/>
+            <circle class="home-measure-point" cx="272" cy="94" r="5" fill="var(--site-accent, var(--c-brass))"/>
+            <text x="37" y="153" fill="var(--on-surface)">Точка 01</text>
+            <text x="238" y="76" fill="var(--on-surface)">Точка 02</text>
           </svg>
           <figcaption><span class="home-kicker">Схема измерения</span><p>Например, сравниваем высоту двух ориентиров плечевого пояса. На снимке видно положение тела в момент съёмки. Причины боли и то, как человек движется в жизни, по одному фото определить нельзя.</p></figcaption>
         </figure>
@@ -354,6 +354,6 @@
   <span class="ftr-legal"><a href="privacy-policy/">Политика конфиденциальности</a><a href="personal-data-policy/">Согласие на обработку данных</a><a href="oferta/">Публичная оферта</a></span>
 </footer>
 
-<script type="module" src="_assets/home-showcase.js?v=20261122-5"></script>
+<script type="module" src="_assets/home-showcase.js?v=20261130-1"></script>
 </body>
 </html>

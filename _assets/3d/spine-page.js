@@ -36,7 +36,6 @@ async function init() {
   const capture = params.has('capture');
   const phone = () => innerWidth < 860;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: capture, preserveDrawingBuffer: capture, powerPreference: 'high-performance' });
-  renderer.setClearColor(0x0A0A08, capture ? 0 : 1);
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
   camera.position.set(0, 0, 5);
@@ -173,6 +172,16 @@ async function init() {
   function wake() { if (!raf && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(loop); } }
   addEventListener('scroll', () => { if (idle) { idle = false; wake(); } }, { passive: true });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); });
+  function syncTheme() {
+    const light = !capture && root.dataset.siteTheme === 'light';
+    renderer.setClearColor(light ? 0xffffff : 0x0a0a08, capture ? 0 : 1);
+    mat.uniforms.uBg.value.set(light ? 1 : 10 / 255, light ? 1 : 10 / 255, light ? 1 : 8 / 255);
+    mat.uniforms.uLight.value = Number(light);
+    blank = false;
+    wake();
+  }
+  addEventListener('site:theme', syncTheme);
+  syncTheme();
   resize();
 
   window.SPINE = {
@@ -206,6 +215,7 @@ export async function createSpinePoints(base) {
       uBend: { value: 0 }, uAlpha: { value: 1 }, uDpr: { value: 1 }, uSize: { value: new THREE.Vector2(1.1, 1.8) },
       uKey: { value: new THREE.Vector3(0.62, 0.38, 0.68).normalize() }, uFill: { value: 0.34 }, uKeyGain: { value: 1.25 }, uExposure: { value: 2.6 },
       uAlbedo: { value: new THREE.Vector3(0.888, 0.871, 0.831) }, uRef: { value: 5.0 },
+      uLight: { value: 0 },
       uBg: { value: new THREE.Vector3(10 / 255, 10 / 255, 8 / 255) },
     },
     vertexShader: /* glsl */`
@@ -241,13 +251,15 @@ export async function createSpinePoints(base) {
         vColor = uAlbedo * min(L, 1.0);
       }`,
     fragmentShader: /* glsl */`
-      uniform float uAlpha; uniform vec3 uBg;
+      uniform float uAlpha, uLight; uniform vec3 uBg;
       in vec3 vColor; layout(location = 0) out vec4 outColor;
       vec3 toSRGB(vec3 c){ return mix(c * 12.92, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c)); }
       void main(){ vec2 q = gl_PointCoord - 0.5; if (dot(q, q) > 0.25) discard; 
         // яркость гасит точку к цвету фона (uBg, по умолчанию #0A0A08), а не к чёрному: иначе погасший
         // позвоночник остаётся на фоне чёрным силуэтом
-        outColor = vec4(mix(uBg, toSRGB(vColor), uAlpha), 1.0); }`,
+        vec3 ink = toSRGB(vColor);
+        vec3 graphite = mix(vec3(.88,.86,.82), vec3(.14,.13,.11), ink);
+        outColor = vec4(mix(uBg, mix(ink, graphite, uLight), uAlpha), 1.0); }`,
     depthTest: true, depthWrite: true,
   });
   const points = new THREE.Points(geo, mat);

@@ -3,6 +3,24 @@
 // Разметка - _assets/_header-template.mjs, стили - _assets/header.css.
 (function () {
   var d = document.documentElement, VARIANTS = ['pill', 'line', 'rail'];
+  var themeKey = 'ac-site-theme';
+  function lightTheme() { return d.dataset.siteTheme === 'light'; }
+  function applyTheme(light) {
+    if (light === lightTheme()) return;
+    if (light) d.dataset.siteTheme = 'light';
+    else delete d.dataset.siteTheme;
+    dispatchEvent(new Event('site:theme'));
+  }
+  function restoreTheme() {
+    try { applyTheme(localStorage.getItem(themeKey) === 'light'); } catch (_) {}
+  }
+  restoreTheme();
+  addEventListener('storage', function (event) {
+    if (event.key === themeKey || event.key === null) restoreTheme();
+  });
+  addEventListener('pageshow', function (event) {
+    if (event.persisted) restoreTheme();
+  });
   var q = (location.search.match(/[?&]header=(pill|line|rail)\b/) || [])[1];
   if (q) d.setAttribute('data-header', q);
   else if (VARIANTS.indexOf(d.getAttribute('data-header')) < 0) d.setAttribute('data-header', 'pill');
@@ -11,6 +29,26 @@
   function init() {
     var hdr = document.getElementById('hdr'), btn = document.getElementById('menuBtn'), menu = document.getElementById('siteMenu');
     if (!hdr || !btn || !menu || document.querySelector('.hdr-menu-fab')) return;
+
+    function themeButton(className, visibleLabel) {
+      var toggle = document.createElement('button');
+      toggle.type = 'button';
+      toggle.className = className;
+      toggle.setAttribute('aria-label', 'Светлая тема');
+      if (visibleLabel) toggle.textContent = 'Светлая тема';
+      function sync() { toggle.setAttribute('aria-pressed', String(lightTheme())); }
+      sync();
+      addEventListener('site:theme', sync);
+      toggle.addEventListener('click', function () {
+        applyTheme(!lightTheme());
+        try { localStorage.setItem(themeKey, lightTheme() ? 'light' : 'dark'); } catch (_) {}
+      });
+      return toggle;
+    }
+    var themeToggle = themeButton('hdr-theme', false);
+    themeToggle.title = 'Переключить тему';
+    btn.before(themeToggle);
+    menu.querySelector('.smenu-foot').append(themeButton('smenu-theme', true));
 
     var mobile = matchMedia('(max-width: 860px), (pointer: coarse)');
     var quick = btn.cloneNode(true);

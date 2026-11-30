@@ -3,7 +3,7 @@
 // На широком экране подробности используют общий холст. Модели вне экрана не обновляются.
 import * as THREE from 'three';
 import { SVGLoader } from '../_assets/vendor/three/loaders/SVGLoader.js';
-import { createSpinePoints } from '../_assets/3d/spine-page.js';
+import { createSpinePoints } from '../_assets/3d/spine-page.js?v=20261130-1';
 import { init as initHuman, loadHumanAssets } from '../_assets/3d/human-points.js?v=20261118-catalog';
 import { clone as cloneSkeleton } from '../_assets/vendor/three/utils/SkeletonUtils.js';
 import { featureScenes } from './catalog-choreography.js?v=20261122';
@@ -435,7 +435,7 @@ export function createProductScenes({
   }
 
   function resize() {
-    local = embedded || stageSurfaces.matches || !!scope.querySelector('.catalog-exhibit-stage .stage');
+    local = embedded || root.dataset.siteTheme === 'light' || stageSurfaces.matches || !!scope.querySelector('.catalog-exhibit-stage .stage');
     if (!embedded) root.classList.toggle('products-local', local);
     const rect = canvas.getBoundingClientRect();
     W = rect.width || innerWidth; H = rect.height || innerHeight;
@@ -522,7 +522,10 @@ export function createProductScenes({
     }
   }
   addEventListener('resize', resize);
-  if (!embedded) addEventListener('catalog:layout', resize);
+  if (!embedded) {
+    addEventListener('catalog:layout', resize);
+    addEventListener('site:theme', resize);
+  }
   stageSurfaces.addEventListener('change', resize);
   const invalidate = () => { dirty = true; };
   window.visualViewport?.addEventListener('resize', invalidate);

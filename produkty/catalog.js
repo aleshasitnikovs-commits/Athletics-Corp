@@ -61,7 +61,7 @@ function requestScene() {
   if (sceneRequested || root.matches('.no-webgl, .reduce') ||
       matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   sceneRequested = true;
-  import('./produkty-scene.js?v=20261122-5')
+  import('./produkty-scene.js?v=20261130-1')
     .then(module => module.startCatalogScenes())
     .catch(() => root.classList.add('no-webgl'));
 }
@@ -73,7 +73,7 @@ function requestStage(node) {
   }
   if (!node?.classList.contains('catalog-brand-stage') || brandsRequested || brandMotion.matches) return;
   brandsRequested = true;
-  import('../_assets/3d/brand-marks.js?v=20261122-4')
+  import('../_assets/3d/brand-marks.js?v=20261130-1')
     .then(module => module.startBrandMarks(document, brandMotion))
     .catch(error => console.warn('Логотипы каталога: показаны статичные знаки', error));
 }

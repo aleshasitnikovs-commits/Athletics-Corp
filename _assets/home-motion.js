@@ -1,4 +1,4 @@
-import {prepareSectionWaves} from './home-waves.js?v=20261118-2';
+import {prepareSectionWaves} from './home-waves.js?v=20261130-1';
 
 const root = document.documentElement;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -38,7 +38,7 @@ function prepareInstituteMarks() {
     requested = true;
     observer.disconnect();
     reduceMotion.removeEventListener('change', start);
-    import('./3d/brand-marks.js?v=20261122-4')
+    import('./3d/brand-marks.js?v=20261130-1')
       .then(module => module.startBrandMarks(section, reduceMotion))
       .catch(error => console.warn('Логотипы главной: показаны статичные знаки', error));
   }
@@ -87,7 +87,7 @@ if (!reduceMotion.matches) {
   prepareSectionWaves(reduceMotion);
   prepareSectionMotion();
   prepareObservation();
-  import('./3d/hero-scene.js?v=20261122-5').catch(() => {
+  import('./3d/hero-scene.js?v=20261130-1').catch(() => {
     root.classList.add('no-webgl', 'story-static');
     window.__reveal(true);
   });

@@ -331,3 +331,16 @@ html:has(.dank-game[open]) { overflow: hidden; }
 .dank-result { margin-block: 10px; min-height: 1.4em; }
 .dank-reward details { margin-top: 6px; }
 .dank-reward summary { color: var(--fg); cursor: pointer; text-decoration: underline; text-underline-offset: .25em; }
+
+/* Сцены и игровые материалы сохраняют свой контраст на белой странице. */
+[data-site-theme="light"] .catalog-exhibit-stage:not(:has([data-obj="stat"])),
+[data-site-theme="light"] .catalog-detail .stage:not([data-obj="stat"]) {
+  background: radial-gradient(ellipse at 50% 64%, #1c1b17, #0a0a08 74%);
+}
+[data-site-theme="light"] .catalog-exhibit[data-stage="paused"] .catalog-exhibit-stage { opacity: 1; }
+[data-site-theme="light"] .catalog-exhibit[data-stage="paused"] :is(.catalog-card-copy,.catalog-stage) { color: var(--site-muted); }
+[data-site-theme="light"] .catalog-row-button[aria-pressed="true"] { background: color-mix(in srgb, var(--fg) 6%, transparent); }
+[data-site-theme="light"] .dank-game {
+  --bg:#0a0a08; --fg:#f2f0eb; --soft:#c9c6be; --line:rgba(242,240,235,.16); --mark:#dda74f;
+  color-scheme:dark;
+}

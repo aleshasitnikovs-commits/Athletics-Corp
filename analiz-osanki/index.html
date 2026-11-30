@@ -81,8 +81,8 @@
 </script>
 <link rel="icon" type="image/png" href="../_assets/img/favicon-ac-64.png">
 <link rel="stylesheet" href="../_assets/tokens.css">
-<link rel="stylesheet" href="../_assets/header.css?v=20261112-5">
-<script src="../_assets/header.js?v=20261112-5"></script>
+<link rel="stylesheet" href="../_assets/header.css?v=20261130-1">
+<script src="../_assets/header.js?v=20261130-1"></script>
 <script src="../_assets/site.js"></script>
 <script>
 /* Режим страницы до загрузки скриптов: без WebGL или при reduced motion - статичная раскладка
@@ -141,6 +141,7 @@ h2{margin-bottom:var(--sp-5)}
 .spine-hit:active{cursor:grabbing}
 html.no-webgl .spine-hit,html.reduce .spine-hit{display:none}
 .spine-static{display:none}
+[data-site-theme=light] .spine-static{filter:brightness(.34)}
 .spine-stage{display:none}
 html.reduce #spine{display:none}
 html:is(.no-webgl,.reduce) .spine-static{display:block;position:absolute;right:21%;top:calc(50% + 14px);transform:translate(50%,-50%);height:min(80vh,1000px);width:auto;opacity:.9;pointer-events:none}
@@ -460,6 +461,6 @@ html.reduce *{scroll-behavior:auto!important}
 <script src="../_assets/vendor/SplitText.min.js"></script>
 <script src="../_assets/vendor/lenis.min.js"></script>
 <script src="analiz.js?v=20261116-formats"></script>
-<script type="module" src="../_assets/3d/spine-page.js"></script>
+<script type="module" src="../_assets/3d/spine-page.js?v=20261130-1"></script>
 </body>
 </html>
