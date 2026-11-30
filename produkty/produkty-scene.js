@@ -4,17 +4,17 @@
 import * as THREE from 'three';
 import { SVGLoader } from '../_assets/vendor/three/loaders/SVGLoader.js';
 import { createSpinePoints } from '../_assets/3d/spine-page.js?v=20261130-1';
-import { init as initHuman, loadHumanAssets } from '../_assets/3d/human-points.js?v=20261118-catalog';
+import { init as initHuman, loadHumanAssets } from '../_assets/3d/human-points.js?v=20261130-1';
 import { clone as cloneSkeleton } from '../_assets/vendor/three/utils/SkeletonUtils.js';
-import { featureScenes } from './catalog-choreography.js?v=20261122';
+import { featureScenes, setDecorationTheme } from './catalog-choreography.js?v=20261130-2';
 import { catalogPose, neutralGaze } from './catalog-poses.js?v=20261122';
-import { createMasterclassPoints } from '../_assets/3d/masterclass-points.js?v=20261122-5';
+import { createMasterclassPoints } from '../_assets/3d/masterclass-points.js?v=20261130-2';
 import { NOTEBOOK_PAGES, PENCIL_TIP, palmFrame, constrainWriting } from '../_assets/3d/coach-writing.js?v=20261112-6';
 
 const STAT_TURN = 12;                 // с на оборот логотипа
 const SPINE_TURN = 20;                // с на оборот позвоночника (как на странице анализа)
 const THEME_T = 0.6;                  // с, переход темы
-const DARK = [10 / 255, 10 / 255, 8 / 255], LIGHT = [242 / 255, 240 / 255, 235 / 255];
+const DARK = [10 / 255, 10 / 255, 8 / 255], LIGHT = [242 / 255, 240 / 255, 235 / 255], PAPER = [1, 1, 1];
 const LOGO_DARK = new THREE.Color('#F2F0EB'), LOGO_LIGHT = new THREE.Color('#2B2A26');   // белый / графит (СТАТЬ-черный.svg)
 
 const root = document.documentElement;
@@ -61,6 +61,7 @@ export function createProductScenes({
   let W = 0, H = 0, bufferW = 0, bufferH = 0, bufferDpr = 0, local = false;
   const objs = [];
   const bg = new THREE.Vector3(...DARK);
+  const lightInk = { value: 0 };
 
   // -------------------------------------------------------------- общее: область, вращение рукой
   // Объект в области: центр области -> точка плоскости z=0; возвращает размер области в мировых единицах.
@@ -132,6 +133,7 @@ export function createProductScenes({
         g.rotation.y = s.rot; tilt.rotation.x = s.tilt;
         g.scale.setScalar(a.h * 0.86 / 2);                  // модель от -1 до 1 по высоте
         sp.mat.uniforms.uBg.value.copy(bg);
+        sp.mat.uniforms.uLight.value = lightInk.value;
       },
     });
   }
@@ -226,6 +228,7 @@ export function createProductScenes({
         writing?.apply(inst.actions.coach_notes.time);
         inst.update();
         inst.occ.material.uniforms.uColor.value.copy(bg);
+        inst.points.material.uniforms.uLight.value = lightInk.value;
         for (const pr of props) pr.update(placement);
         for (const c of copies) {
           c.pts.matrix.multiplyMatrices(c.pl, inst.mesh.matrixWorld); c.pts.matrixWorldNeedsUpdate = true;
@@ -245,7 +248,8 @@ export function createProductScenes({
     glslVersion: THREE.GLSL3,
     uniforms: {
       uDpr: { value: renderer.getPixelRatio() }, uKey: { value: PROP_KEY },
-      uTone: { value: tone }, uSize: { value: size },
+      uTone: { value: tone }, uSize: { value: size }, uLight: lightInk,
+      uPaperTint: { value: new THREE.Color(brass ? '#84551d' : '#302d27') },
       uTint: { value: brass ? new THREE.Color('#DDA74F') : new THREE.Vector3(0.888, 0.871, 0.831) },
     },
     vertexShader: `uniform float uDpr, uTone, uSize; uniform vec3 uKey, uTint; out vec3 vColor;
@@ -263,8 +267,11 @@ export function createProductScenes({
         vColor = uTint * clamp(L, 0.62, 1.0) * uTone;
       }`,
     fragmentShader: `in vec3 vColor; layout(location = 0) out vec4 outColor;
+      uniform float uLight; uniform vec3 uPaperTint;
       vec3 toSRGB(vec3 c){ return mix(c * 12.92, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c)); }
-      void main(){ vec2 q = gl_PointCoord - 0.5; if (dot(q, q) > 0.25) discard; outColor = vec4(toSRGB(vColor), 1.0); }`,
+      void main(){ vec2 q = gl_PointCoord - 0.5; if (dot(q, q) > 0.25) discard; vec3 ink = toSRGB(vColor);
+        vec3 paperInk = mix(vec3(.70,.68,.63), toSRGB(uPaperTint), max(ink.r,max(ink.g,ink.b)));
+        outColor = vec4(mix(ink,paperInk,uLight), 1.0); }`,
     depthTest: true, depthWrite: true,
   });
   // точки на коробке w x h x d (м) с центром c и поворотом q в рамке ладони; dens - точек на м²
@@ -333,7 +340,7 @@ export function createProductScenes({
     const motion = decorate?.(inner, hs, el);
     const after = typeof motion === 'function' ? motion : motion?.after;
     const s = draggable ? spin(el) : { rot: 0, tilt: 0, drag: false };
-    let t = 0;
+    let t = 0, paperDecor;
     objs.push({
       k, el, g,
       quality() { for (const h of hs) h.dpr(); },
@@ -342,6 +349,11 @@ export function createProductScenes({
         inner.rotation.y = s.rot; inner.rotation.x = tiltX + s.tilt * 0.5;
         if (!s.drag) s.tilt += (0 - s.tilt) * Math.min(1, dt * 2.5);
         g.scale.setScalar(fit(a)); inner.position.y = -centerY;
+        const usePaper = lightInk.value > .5;
+        if (decorate && paperDecor !== usePaper) {
+          paperDecor = usePaper;
+          setDecorationTheme(inner, usePaper);
+        }
         t += dt;
         motion?.before?.(t, dt);
         for (const h of hs) h.frame(dt, a.vis, t);
@@ -384,7 +396,7 @@ export function createProductScenes({
         s.rot = THREE.MathUtils.clamp(s.rot, -0.27, 0.27);
         workshop.group.rotation.set(s.tilt * 0.24, s.rot, 0);
         g.scale.setScalar(Math.min(a.w / 4.64, a.h / 3.32));
-        workshop.frame(reduce ? 0 : dt, bg);
+        workshop.frame(reduce ? 0 : dt, bg, lightInk.value);
       },
     });
   }
@@ -435,7 +447,7 @@ export function createProductScenes({
   }
 
   function resize() {
-    local = embedded || root.dataset.siteTheme === 'light' || stageSurfaces.matches || !!scope.querySelector('.catalog-exhibit-stage .stage');
+    local = embedded || stageSurfaces.matches || !!scope.querySelector('.catalog-exhibit-stage .stage');
     if (!embedded) root.classList.toggle('products-local', local);
     const rect = canvas.getBoundingClientRect();
     W = rect.width || innerWidth; H = rect.height || innerHeight;
@@ -489,11 +501,14 @@ export function createProductScenes({
     const dt = Math.min(1 / 30, Math.max(0, (now - last) / 1000)); last = now;
     // тема: 0 - тёмная, 1 - СТАТЬ; та же длительность, что у переменных CSS
     if (game?.open || !enabled()) return;
-    const target = light() ? 1 : 0;
+    const paper = root.dataset.siteTheme === 'light';
+    const target = paper || light() ? 1 : 0;
     const was = tk;
     tk = reduce || embedded ? target : target > tk ? Math.min(target, tk + dt / THEME_T) : Math.max(target, tk - dt / THEME_T);
     const k = ease(tk);
-    for (let i = 0; i < 3; i++) bg.setComponent(i, DARK[i] + (LIGHT[i] - DARK[i]) * k);
+    const palette = paper ? PAPER : LIGHT;
+    lightInk.value = k;
+    for (let i = 0; i < 3; i++) bg.setComponent(i, DARK[i] + (palette[i] - DARK[i]) * k);
     // reduced motion: перерисовка только при прокрутке, смене размера и темы
     const y = scrollY;
     if (reduce && !dirty && y === lastY && was === tk) return;

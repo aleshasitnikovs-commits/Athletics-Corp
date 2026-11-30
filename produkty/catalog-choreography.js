@@ -3,6 +3,14 @@ import * as THREE from 'three';
 const D = Math.PI / 180;
 const white = '#f2f0eb';
 const brass = '#dda74f';
+const palette = new WeakMap();
+
+export function setDecorationTheme(group, light) {
+  group.traverse(({ material }) => {
+    const colors = palette.get(material);
+    if (colors) material.color.set(colors[light ? 1 : 0]);
+  });
+}
 const clamp = THREE.MathUtils.clamp;
 const lerp = THREE.MathUtils.lerp;
 
@@ -11,6 +19,7 @@ function pointBuffer(group, count, { color = white, opacity = .48, size = 1.65 }
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute('position', position);
   const material = new THREE.PointsMaterial({ color, opacity, size, sizeAttenuation: false, transparent: true, depthWrite: false });
+  palette.set(material, [color, color === brass ? '#84551d' : '#37342e']);
   const shape = new THREE.Points(geometry, material);
   shape.frustumCulled = false;
   shape.renderOrder = 8;
@@ -81,6 +90,7 @@ function caption(group,x,y,width,text,size=37) {
   const texture=new THREE.CanvasTexture(bitmap);
   texture.colorSpace=THREE.SRGBColorSpace;
   const material=new THREE.MeshBasicMaterial({map:texture,transparent:true,depthWrite:false});
+  palette.set(material, ['#ffffff', '#302d26']);
   const object=new THREE.Mesh(new THREE.PlaneGeometry(width,width*76/512),material);
   object.position.set(x+width/2,y,.13);
   group.add(object);

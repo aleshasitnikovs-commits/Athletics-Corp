@@ -16,7 +16,10 @@ const stations = [...dialog.querySelectorAll('[data-station]')];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const court = [{distance:3.1,points:2},{distance:6.7,points:3},{distance:12.8,points:5}];
 const duration = 1450;
-const cream = '#f2f0eb', gold = '#dda74f';
+const courtPalettes = {
+  dark: { ink: '#f2f0eb', gold: '#dda74f', ball: '#4e351d' },
+  light: { ink: '#37342e', gold: '#84551d', ball: '#e1a84c' },
+};
 const meshRows = 4, meshColumns = 5;
 let station = 0, made = 0, shots = 0, score = 0;
 let charge, flight, frame = 0, previous = 0, timeBank = 0;
@@ -39,11 +42,11 @@ function line(vertices, color, opacity, dashed = true, width = 1.6) {
   ctx.stroke();
 }
 
-function drawBall(x, y) {
+function drawBall(x, y, { gold, ball }) {
   const [px, py] = project(x, y);
   ctx.globalAlpha = 1;
   ctx.strokeStyle = gold;
-  ctx.fillStyle = '#4e351d';
+  ctx.fillStyle = ball;
   ctx.lineWidth = 1.45;
   ctx.setLineDash([]);
   ctx.beginPath();
@@ -53,7 +56,7 @@ function drawBall(x, y) {
   line([[x - ballR * .78, y, 0], [x + ballR * .78, y, 0]], gold, .65, false, .9);
 }
 
-function drawHoop(near) {
+function drawHoop(near, { ink, gold }) {
   const contact = flight?.netContact;
   const age = contact ? flight.elapsed - contact.time : 0;
   const swing = contact ? Math.sin(age * 19) * Math.exp(-age * 6) : 0;
@@ -74,34 +77,36 @@ function drawHoop(near) {
     for (let i = 0; i < meshColumns; i++) {
       const angle = start + i * sector;
       line([knot(angle, base), knot(angle + sector / 2, mid), knot(angle + sector, base)],
-        cream, near ? .79 : .40, false, 1.05);
+        ink, near ? .79 : .40, false, 1.05);
     }
   }
   const arc = row => Array.from({ length: 19 }, (_, i) => knot(start + Math.PI * i / 18, row));
-  line(arc(meshRows), cream, near ? .86 : .45, false, 1.1);
+  line(arc(meshRows), ink, near ? .86 : .45, false, 1.1);
   line(arc(0), gold, near ? 1 : .82, false, 2.2);
 }
 
 function draw() {
+  const palette = document.documentElement.dataset.siteTheme === 'light' ? courtPalettes.light : courtPalettes.dark;
+  const { ink, gold } = palette;
   const start=rimX-court[station].distance;
   ctx.clearRect(0,0,canvas.width,canvas.height);
-  line([[.8,0,-.45],[15.2,0,-.45],[15.2,0,1.1],[.8,0,1.1],[.8,0,-.45]],cream,.5);
-  line([[13.9,0,-.45],[13.9,0,1.1]],cream,.21,false);
-  line([[15.1,0,.12],[15.1,board.top-.04,.12],[board.x,board.top-.04,.12]],cream,.37);
+  line([[.8,0,-.45],[15.2,0,-.45],[15.2,0,1.1],[.8,0,1.1],[.8,0,-.45]],ink,.5);
+  line([[13.9,0,-.45],[13.9,0,1.1]],ink,.21,false);
+  line([[15.1,0,.12],[15.1,board.top-.04,.12],[board.x,board.top-.04,.12]],ink,.37);
   const { x, bottom, top, depth } = board;
-  line([[x,bottom,-depth],[x,top,-depth],[x,top,depth],[x,bottom,depth],[x,bottom,-depth]],cream,.78,false);
-  line([[x,rimY,-.19],[x,rimY+.35,-.19],[x,rimY+.35,.19],[x,rimY,.19],[x,rimY,-.19]],cream,.5,false,1.1);
+  line([[x,bottom,-depth],[x,top,-depth],[x,top,depth],[x,bottom,depth],[x,bottom,-depth]],ink,.78,false);
+  line([[x,rimY,-.19],[x,rimY+.35,-.19],[x,rimY+.35,.19],[x,rimY,.19],[x,rimY,-.19]],ink,.5,false,1.1);
   line([[rimX+rimRadius,rimY,0],[x,rimY,0]],gold,.72,false,2.2);
   court.forEach(({distance},i)=>{
     const x=rimX-distance;
     line([[x-.12,0,-.11],[x+.12,0,-.11],[x+.12,0,.11],[x-.12,0,.11],[x-.12,0,-.11]],
-      i===station?gold:cream,i===station ? .98 : .38,false);
+      i===station?gold:ink,i===station ? .98 : .38,false);
   });
   if (flight?.trace.length > 1) line(flight.trace, gold, .35);
-  if (!flight) line([[start,0,0],[start,handY-.25,0]],cream,.23);
-  drawHoop(false);
-  drawBall(flight?.x ?? start, flight?.y ?? handY);
-  drawHoop(true);
+  if (!flight) line([[start,0,0],[start,handY-.25,0]],ink,.23);
+  drawHoop(false, palette);
+  drawBall(flight?.x ?? start, flight?.y ?? handY, palette);
+  drawHoop(true, palette);
   ctx.globalAlpha=1;
 }
 
@@ -228,6 +233,7 @@ shoot.addEventListener('click',event=>{
   charge.start-=duration*.5;
   release('accessible');
 });
+addEventListener('site:theme', () => { if (dialog.open) draw(); });
 let launcher;
 export function openGame(button) {
   if(dialog.open) return;

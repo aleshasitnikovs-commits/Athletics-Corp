@@ -61,7 +61,7 @@ function requestScene() {
   if (sceneRequested || root.matches('.no-webgl, .reduce') ||
       matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   sceneRequested = true;
-  import('./produkty-scene.js?v=20261130-1')
+  import('./produkty-scene.js?v=20261130-2')
     .then(module => module.startCatalogScenes())
     .catch(() => root.classList.add('no-webgl'));
 }
@@ -89,7 +89,7 @@ function drawArtwork(item) {
   if (!paint) return;
   const { width, height } = canvas;
   paint.clearRect(0, 0, width, height);
-  paint.fillStyle = '#f2f0eb';
+  paint.fillStyle = root.dataset.siteTheme === 'light' ? '#37342e' : '#f2f0eb';
   for (let ring = 0; ring < 9; ring++) {
     const r = 55 + ring * 17;
     for (let i = 0; i < 140; i++) {
@@ -108,6 +108,10 @@ function drawArtwork(item) {
   }
   paint.globalAlpha = 1;
 }
+
+addEventListener('site:theme', () => {
+  if (selected && !mounted && !layout.hidden) drawArtwork(selected);
+});
 
 function selectProduct(item) {
   if (selected === item && !layout.hidden) return;
@@ -211,7 +215,7 @@ for (const button of [gameLaunch, detailGameLaunch]) {
   button.addEventListener('click', async () => {
     button.disabled = true;
     try {
-      gameModule ??= import('./dank-game.js?v=20261123-1');
+      gameModule ??= import('./dank-game.js?v=20261130-2');
       (await gameModule).openGame(button);
     } catch {
       gameModule = null;

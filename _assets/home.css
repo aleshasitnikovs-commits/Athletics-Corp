@@ -373,5 +373,9 @@ html:not(.no-webgl) .home-scene canvas.is-ready { opacity: 1; }
   --home-mark-ink: color-mix(in srgb, var(--c-logo) 34%, transparent);
 }
 [data-site-theme="light"] .home-scene img { filter: invert(1) grayscale(1) brightness(1.08); }
+[data-site-theme="light"] .home-showcase .home-showcase-art { background: var(--site-paper); }
+[data-site-theme="light"] .home-showcase .stage img.static { filter: invert(1) grayscale(1) brightness(1.05); }
+[data-site-theme="light"] .home-showcase .stage[data-obj="spine"] img.static { filter: brightness(.34); }
+[data-site-theme="light"] .home-showcase .stage[data-obj="stat"] img.static { filter: brightness(1.08); }
 [data-site-theme="light"] .home-institute-mark[data-brand="ac"] > img { content: url(img/logo-ac-brass@3x.png); }
 [data-site-theme="light"] .home-institute-mark[data-brand="ifach"] > img { filter: brightness(.18); }

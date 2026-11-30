@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { init as initHuman, loadHumanAssets } from './human-points.js?v=20261112-2';
+import { init as initHuman, loadHumanAssets } from './human-points.js?v=20261130-1';
 
 const SAMPLE_INTERVAL = 0.2;
 const ACTORS = 6;
@@ -121,8 +121,11 @@ export async function createMasterclassPoints({ renderer, mobile, propMat }) {
       for (const figure of figures) figure.setQuality({ n: figure.n });
       for (const { material } of props) material.uniforms.uDpr.value = dpr;
     },
-    frame(dt, bg) {
-      for (const figure of figures) figure.occ.material.uniforms.uColor.value.copy(bg);
+    frame(dt, bg, light) {
+      for (const figure of figures) {
+        figure.occ.material.uniforms.uColor.value.copy(bg);
+        figure.points.material.uniforms.uLight.value = light;
+      }
       elapsed = (elapsed + dt) % duration;
       // Текстуры с деформацией обновляются на 30 Гц; камера и прокрутка идут в основном кадре.
       const tick = Math.floor(elapsed * 30);

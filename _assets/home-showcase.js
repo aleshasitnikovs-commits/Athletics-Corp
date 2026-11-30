@@ -37,7 +37,7 @@ function showScene() {
       } catch {}
       if (!drawing) { failed = true; return; }
     }
-    loading = import('../produkty/produkty-scene.js?v=20261130-1')
+    loading = import('../produkty/produkty-scene.js?v=20261130-2')
       .then(({createProductScenes}) => {
         if (!canPlay()) return;
         runtime = createProductScenes({
