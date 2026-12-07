@@ -8,7 +8,14 @@
 // GLTFLoader — единственное реальное изменение в использовании API ниже.
 import * as THREE from 'three';
 import { GLTFLoader } from '../vendor/three/loaders/GLTFLoader.js';
-import * as HUMAN from './human-points.js?v=20261130-1';
+import * as HUMAN from './human-points.js?v=20261207-2';
+import {winterFlake} from './winter-details.js?v=20261207-1';
+
+const winter = document.documentElement.classList.contains('ny-home');
+const darkClear = winter ? 0x080f24 : 0x0a0a08;
+const lightClear = winter ? 0xf4f7ff : 0xffffff;
+const darkInk = winter ? [8, 15, 36] : [10, 10, 8];
+const lightInk = winter ? [244, 247, 255] : [255, 255, 255];
 
 /* ---------- человек: какой и как ----------
    20.10: вместо Xbot - нейтральная модель _assets/3d/human.glb (ходьба и стояние из CMU) через
@@ -139,7 +146,7 @@ var D=Math.PI/180;
 var cv=document.getElementById('cv'),embedded=cv.parentElement.classList.contains('home-scene'),R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:false,alpha:true,powerPreference:'high-performance'});
 }catch(err){fail(err);return}
 cv.addEventListener('webglcontextlost',function(){fail()});
-R.setPixelRatio(Math.min(mob?1.5:2,devicePixelRatio||1));R.setClearColor(0x0A0A08,1);
+R.setPixelRatio(Math.min(mob?1.5:2,devicePixelRatio||1));R.setClearColor(darkClear,1);
 var scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,1,.05,80);
 /* Правка 16.10 (чистка, пункт C8+C9): читаемость текста глав теперь не прямоугольной
    подложкой с видимой границей, а гашением точек поля позади активной панели прямо в
@@ -155,8 +162,8 @@ function tokenRGB(name,fb){var h=(getComputedStyle(document.documentElement).get
  return new THREE.Vector3(parseInt(h.slice(1,3),16)/255,parseInt(h.slice(3,5),16)/255,parseInt(h.slice(5,7),16)/255)}
 var MAT=new THREE.ShaderMaterial({transparent:true,depthWrite:false,depthTest:false,blending:THREE.CustomBlending,blendEquation:THREE.AddEquation,blendSrc:THREE.SrcAlphaFactor,blendDst:THREE.OneFactor,blendSrcAlpha:THREE.OneFactor,blendDstAlpha:THREE.OneFactor,
  uniforms:{size:{value:mob?2.9:2.5},pr:{value:R.getPixelRatio()},maskRect:{value:new THREE.Vector4(-1,-1,-1,-1)},maskOn:{value:0},paper:{value:0},logoCol:{value:tokenRGB('--c-logo','#F2F0EB')}},
- vertexShader:'attribute float bri;attribute float al;attribute float tint;attribute float sz;varying float vb;varying float va;varying float vt;uniform float size;uniform float pr;void main(){vb=bri;va=al;vt=tint;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=clamp(size*sz*pr*(4.0/-mv.z),1.0,3.4*pr);gl_Position=projectionMatrix*mv;if(al<.004)gl_Position=vec4(2.,2.,2.,1.);}',
- fragmentShader:'varying float vb;varying float va;varying float vt;uniform vec4 maskRect;uniform float maskOn,paper;uniform vec3 logoCol;void main(){float d=length(gl_PointCoord-.5);float a=smoothstep(.5,.12,d);vec3 bone=vec3(.949,.941,.922);vec3 base=mix(bone*(.42+.58*vb),mix(vec3(.57,.55,.51),vec3(.14,.13,.11),vb),paper);vec3 c=vt<0.?mix(base,logoCol,clamp(-vt,0.,1.)):mix(base,mix(vec3(.867,.655,.31)*.95,vec3(.63,.40,.12),paper),clamp(vt,0.,1.));float al2=a*va*(.3+.85*vb);\n float mx=smoothstep(maskRect.x-60.0,maskRect.x,gl_FragCoord.x)*(1.0-smoothstep(maskRect.z,maskRect.z+60.0,gl_FragCoord.x));\n float my=smoothstep(maskRect.y-60.0,maskRect.y,gl_FragCoord.y)*(1.0-smoothstep(maskRect.w,maskRect.w+60.0,gl_FragCoord.y));\n al2*=mix(1.0,0.1,mx*my*maskOn);\n gl_FragColor=vec4(c,al2);}'});
+ vertexShader:winter ? 'attribute float bri;attribute float al;attribute float tint;attribute float sz;varying float vb;varying float va;varying float vt;uniform float size;uniform float pr;void main(){vb=bri;va=al;vt=tint;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=clamp(1.38*size*sz*pr*(4.0/-mv.z),1.0,5.0*pr);gl_Position=projectionMatrix*mv;if(al<.004)gl_Position=vec4(2.,2.,2.,1.);}' : 'attribute float bri;attribute float al;attribute float tint;attribute float sz;varying float vb;varying float va;varying float vt;uniform float size;uniform float pr;void main(){vb=bri;va=al;vt=tint;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=clamp(size*sz*pr*(4.0/-mv.z),1.0,3.4*pr);gl_Position=projectionMatrix*mv;if(al<.004)gl_Position=vec4(2.,2.,2.,1.);}',
+ fragmentShader:winter ? winterFlake+'varying float vb;varying float va;varying float vt;uniform vec4 maskRect;uniform float maskOn,paper;uniform vec3 logoCol;void main(){float a=winterFlake(gl_PointCoord-.5);vec3 bone=vec3(.78,.89,1.);vec3 base=mix(bone*(.42+.58*vb),mix(vec3(.46,.57,.72),vec3(.14,.23,.42),vb),paper);vec3 c=vt<0.?mix(base,logoCol,clamp(-vt,0.,1.)):mix(base,mix(vec3(.54,.65,1.),vec3(.25,.36,.68),paper),clamp(vt,0.,1.));float al2=a*va*(.3+.85*vb);\n float mx=smoothstep(maskRect.x-60.0,maskRect.x,gl_FragCoord.x)*(1.0-smoothstep(maskRect.z,maskRect.z+60.0,gl_FragCoord.x));\n float my=smoothstep(maskRect.y-60.0,maskRect.y,gl_FragCoord.y)*(1.0-smoothstep(maskRect.w,maskRect.w+60.0,gl_FragCoord.y));\n al2*=mix(1.0,0.1,mx*my*maskOn);\n gl_FragColor=vec4(c,al2);}' : 'varying float vb;varying float va;varying float vt;uniform vec4 maskRect;uniform float maskOn,paper;uniform vec3 logoCol;void main(){float d=length(gl_PointCoord-.5);float a=smoothstep(.5,.12,d);vec3 bone=vec3(.949,.941,.922);vec3 base=mix(bone*(.42+.58*vb),mix(vec3(.57,.55,.51),vec3(.14,.13,.11),vb),paper);vec3 c=vt<0.?mix(base,logoCol,clamp(-vt,0.,1.)):mix(base,mix(vec3(.867,.655,.31)*.95,vec3(.63,.40,.12),paper),clamp(vt,0.,1.));float al2=a*va*(.3+.85*vb);\n float mx=smoothstep(maskRect.x-60.0,maskRect.x,gl_FragCoord.x)*(1.0-smoothstep(maskRect.z,maskRect.z+60.0,gl_FragCoord.x));\n float my=smoothstep(maskRect.y-60.0,maskRect.y,gl_FragCoord.y)*(1.0-smoothstep(maskRect.w,maskRect.w+60.0,gl_FragCoord.y));\n al2*=mix(1.0,0.1,mx*my*maskOn);\n gl_FragColor=vec4(c,al2);}'});
 function cloud(n){var g=new THREE.BufferGeometry(),o={n:n,P:new Float32Array(n*3),B:new Float32Array(n),A:new Float32Array(n),T:new Float32Array(n),S:new Float32Array(n),g:g};
  g.setAttribute('position',new THREE.BufferAttribute(o.P,3));g.setAttribute('bri',new THREE.BufferAttribute(o.B,1));g.setAttribute('al',new THREE.BufferAttribute(o.A,1));g.setAttribute('tint',new THREE.BufferAttribute(o.T,1));g.setAttribute('sz',new THREE.BufferAttribute(o.S,1));
  var p=new THREE.Points(g,MAT);p.frustumCulled=false;p.renderOrder=7;scene.add(p);o.up=function(){for(var k in g.attributes)g.attributes[k].needsUpdate=true};return o}
@@ -227,7 +234,7 @@ var FMAT=new THREE.ShaderMaterial({transparent:true,depthWrite:false,depthTest:f
   ' vt=rt+flash*flashK*.9;',
   ' float sz=1.25+rt*.8+flash*flashK*1.3;',
   ' vec4 mv=modelViewMatrix*vec4(x,fy,z,1.);',
-  ' gl_PointSize=clamp(size*sz*pr*(4.0/-mv.z),1.0,3.4*pr);',
+  winter ? ' gl_PointSize=clamp(1.38*size*sz*pr*(4.0/-mv.z),1.0,5.0*pr);' : ' gl_PointSize=clamp(size*sz*pr*(4.0/-mv.z),1.0,3.4*pr);',
   ' gl_Position=projectionMatrix*mv;',
   ' if(va<.004)gl_Position=vec4(2.,2.,2.,1.);',
   '}'].join('\n'),
@@ -269,7 +276,7 @@ function loadFill(){var img=new Image();img.onload=function(){try{
    ' float m=mix(b*smoothstep(.0,.6,b),a,soft);',
    ' float g=h(floor(vUv*vec2(900.,434.))),v=.5*g+.62*b,t=mix(.28,1.16,dis)*step(.001,dis);',
    ' float e=(1.-smoothstep(v-.05,v+.05,t))*(1.-.45*smoothstep(0.,.5,dis)*g);',
-   ' gl_FragColor=vec4(col,m*k*e);}'].join('\n')}));
+   winter ? ' vec3 blue=mix(col*.77,min(col*1.17,vec3(1.)),smoothstep(0.,1.,.72*vUv.x+.28*vUv.y)); gl_FragColor=vec4(blue,m*k*e);}' : ' gl_FragColor=vec4(col,m*k*e);}'].join('\n')}));
  m.position.set(0,LCY,0);m.renderOrder=8;m.frustumCulled=false;m.visible=false;scene.add(m);FILL={mesh:m,u:U};
  }catch(e){console.warn('сплошной логотип выключен',e)} };img.src=embedded?new URL('../img/logo-ac-negative.svg',import.meta.url).href:LOGO_FILL_SRC}
 /* плавные кривые: smootherstep по отрезку (ease-in-out, нулевые 1-я и 2-я производные на концах) */
@@ -289,12 +296,13 @@ var model,mixer,acts={},meshes=[],S=1,FOOTY=0,feet=[];
 var HUM=null,FOOTY_I=0,FOOTY_W=0,mainOff=false;
 function syncTheme(){
  var paper=embedded&&document.documentElement.dataset.siteTheme==='light';
- R.setClearColor(paper?0xFFFFFF:0x0A0A08,1);
+ R.setClearColor(paper ? lightClear : darkClear,1);
  MAT.uniforms.paper.value=Number(paper);
  MAT.uniforms.logoCol.value.copy(tokenRGB('--c-logo',paper?'#DDA74F':'#F2F0EB'));
  MAT.blendDst=FMAT.blendDst=paper?THREE.OneMinusSrcAlphaFactor:THREE.OneFactor;
  if(HUM){
-  HUM.occ.material.uniforms.uColor.value.set(paper?1:10/255,paper?1:10/255,paper?1:8/255);
+  const ink = paper ? lightInk : darkInk;
+  HUM.occ.material.uniforms.uColor.value.set(ink[0]/255,ink[1]/255,ink[2]/255);
   HUM.points.material.uniforms.uLight.value=Number(paper);
  }
 }
@@ -321,7 +329,7 @@ function loadModel(done){
  if(!USE_XBOT){
   const preset=mob?HUMAN_PRESET_PHONE:HUMAN_PRESET;
   const samplesUrl=embedded&&preset==='зерно-8k'?'_assets/3d/human-samples-25k.bin':HUMAN_SAMPLES;
-  HUMAN.init({renderer:R,scene:scene,modelUrl:HUMAN_URL,samplesUrl,preset,mobile:mob,refDist:mob?5.9:6.1,renderOrder:5,mask:{maskRect:MAT.uniforms.maskRect,maskOn:MAT.uniforms.maskOn}})
+  HUMAN.init({renderer:R,scene:scene,winter:winter,modelUrl:HUMAN_URL,samplesUrl,preset,mobile:mob,refDist:mob?5.9:6.1,renderOrder:5,mask:{maskRect:MAT.uniforms.maskRect,maskOn:MAT.uniforms.maskOn}})
    .then(function(h){HUM=h;syncTheme();window.__human=h;/* для автотестов: касания, пол, число точек */setupModel(h.gltf,h.mixer,h.actions,done)}).catch(fail);
   return}
  fetch(MODEL_URL).then(function(r){if(!r.ok)throw new Error('модель: HTTP '+r.status);return r.arrayBuffer()}).then(function(buf){

@@ -1,0 +1,70 @@
+// Three crossing axes form six arms in the same point sprites the scene already draws.
+export const winterFlake = `
+float winterFlake(vec2 p) {
+  float radius = length(p);
+  float arm = min(abs(p.y), min(abs(dot(p, vec2(.866, .5))), abs(dot(p, vec2(.866, -.5)))));
+  return (1. - smoothstep(.055, .16, arm)) * (1. - smoothstep(.32, .50, radius));
+}
+`;
+
+export function attachWinterHat(THREE, scene, mesh, placement) {
+  const head = mesh.skeleton.bones.find(bone => /^(?:mixamorig:?)?head$/i.test(bone.name));
+  if (!head) return null;
+
+  const position = mesh.geometry.getAttribute('position');
+  const point = new THREE.Vector3();
+  const crown = new THREE.Box3();
+  let top = -Infinity;
+  mesh.skeleton.update();
+  for (let i = 0; i < position.count; i++) {
+    mesh.getVertexPosition(i, point).applyMatrix4(mesh.matrixWorld);
+    top = Math.max(top, point.y);
+  }
+  for (let i = 0; i < position.count; i++) {
+    mesh.getVertexPosition(i, point).applyMatrix4(mesh.matrixWorld);
+    if (point.y > top - .095) crown.expandByPoint(point);
+  }
+
+  const anchor = crown.getCenter(new THREE.Vector3());
+  anchor.y = top - .058;
+  head.worldToLocal(anchor);
+  const rest = head.getWorldQuaternion(new THREE.Quaternion()).invert();
+  const facing = new THREE.Quaternion(), heading = new THREE.Quaternion();
+  const translation = new THREE.Vector3(), scale = new THREE.Vector3();
+  const group = new THREE.Group();
+  const red = new THREE.MeshPhongMaterial({color:0xc82445, shininess:16});
+  const fur = new THREE.MeshPhongMaterial({color:0xf4f0e9, shininess:5});
+  const profile = [[.106,0],[.103,.034],[.086,.072],[.067,.109],[.046,.137],[.024,.152],[0,.16]]
+    .map(([r,y]) => new THREE.Vector2(r,y));
+  const fabric = new THREE.LatheGeometry(profile, 24);
+  const vertices = fabric.getAttribute('position');
+  for (let i = 0; i < vertices.count; i++) {
+    const bend = Math.pow(vertices.getY(i) / .16, 2);
+    vertices.setXYZ(i, vertices.getX(i) + .061 * bend, vertices.getY(i), vertices.getZ(i) - .093 * bend);
+  }
+  fabric.computeVertexNormals();
+  const brim = new THREE.Mesh(new THREE.TorusGeometry(.098,.019,10,30),fur);
+  brim.rotation.x = Math.PI / 2;
+  brim.scale.y = 1.12;
+  const pom = new THREE.Mesh(new THREE.SphereGeometry(.027,16,12),fur);
+  pom.position.set(.061,.155,-.093);
+  group.add(new THREE.Mesh(fabric,red),brim,pom);
+  group.name = 'winter-hat';
+  group.visible = false;
+  scene.add(group, new THREE.HemisphereLight(0xebf0ff,0xa27c89,1.35));
+  const key = new THREE.DirectionalLight(0xffe6d9,1.65);
+  key.position.set(1,3,4);
+  scene.add(key);
+
+  return {
+    update(visible) {
+      group.visible = visible;
+      if (!visible) return;
+      group.position.copy(anchor).applyMatrix4(head.matrixWorld).applyMatrix4(placement);
+      placement.decompose(translation, heading, scale);
+      head.getWorldQuaternion(facing);
+      group.quaternion.copy(heading).multiply(facing).multiply(rest);
+      group.scale.copy(scale);
+    },
+  };
+}

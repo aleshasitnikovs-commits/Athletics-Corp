@@ -17,6 +17,7 @@
 // матрица placement (как в CPU-скиннинге сцены: x*S, (y-footY)*S, z*S, поворот, сдвиг).
 // CPU не трогает точки ни в одном кадре.
 import * as THREE from 'three';
+import {winterFlake, attachWinterHat} from './winter-details.js?v=20261207-1';
 import { GLTFLoader } from '../vendor/three/loaders/GLTFLoader.js';
 
 // Пресеты материала (из лаборатории). Форма, свет и поведение - общие.
@@ -46,6 +47,7 @@ export function loadHumanAssets(modelUrl, samplesUrl) {
 export async function init(cfg) {
   const { renderer, scene } = cfg;
   const mobile = !!cfg.mobile;
+  const winter = cfg.winter === true;
   const [gltf, samplesBuf] = await (cfg.assets || loadHumanAssets(cfg.modelUrl, cfg.samplesUrl));
   const model = gltf.scene;
   model.updateMatrixWorld(true);
@@ -193,7 +195,7 @@ export async function init(cfg) {
         gl_Position = projectionMatrix * mv;
         float hs = hash(id + 17.0);
         float css = mix(mix(uSize.x, uSize.y, hs), mix(uSize.x, uSize.y, 0.5) * (0.75 + 0.5 * hs), uJitter.x) * uRefDist / max(-mv.z, 0.05);
-        gl_PointSize = clamp(css * uSizeK, uClamp.x, uClamp.y) * uDpr * mix(0.6, 1.0, vis);
+        gl_PointSize = clamp(css * uSizeK, uClamp.x, uClamp.y) * uDpr * ${winter ? "1.6" : "1.0"} * mix(0.6, 1.0, vis);
         float key = max(dot(N, uKey), 0.0), hemi = 0.5 + 0.5 * N.y;
         float L = uKeyGain * key + uFill * hemi;
         L = uExposure > 1.0 ? (1.0 - exp(-uExposure * L)) / (1.0 - exp(-uExposure)) : min(1.0, L);
@@ -206,14 +208,15 @@ export async function init(cfg) {
       }`,
     fragmentShader: `precision highp float; in vec3 vColor; in float vA; layout(location = 0) out vec4 outColor;
       uniform vec4 maskRect; uniform float maskOn, uLight;
+      ${winter ? winterFlake : ""}
       vec3 toSRGB(vec3 c){ return mix(c * 12.92, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c)); }
-      void main(){ vec2 q = gl_PointCoord - 0.5; if (dot(q, q) > 0.25 || vA < 0.01) discard;
+      void main(){ vec2 q = gl_PointCoord - 0.5; float flake = ${winter ? "winterFlake(q)" : "step(dot(q, q), 0.25)"}; if (flake < .01 || vA < 0.01) discard;
         // за панелью текста главы точки гаснут до 10% - как точки поля (та же растушёванная рамка 60 px)
         float mx = smoothstep(maskRect.x - 60.0, maskRect.x, gl_FragCoord.x) * (1.0 - smoothstep(maskRect.z, maskRect.z + 60.0, gl_FragCoord.x));
         float my = smoothstep(maskRect.y - 60.0, maskRect.y, gl_FragCoord.y) * (1.0 - smoothstep(maskRect.w, maskRect.w + 60.0, gl_FragCoord.y));
-        vec3 ink = toSRGB(vColor);
+        vec3 ink = toSRGB(vColor)${winter ? " * vec3(.82,.92,1.)" : ""};
         vec3 graphite = mix(vec3(.73,.71,.66), vec3(.14,.13,.11), ink);
-        outColor = vec4(mix(ink, graphite, uLight), vA * mix(1.0, 0.1, mx * my * maskOn)); }`,
+        outColor = vec4(mix(ink, graphite, uLight), vA * flake * mix(1.0, 0.1, mx * my * maskOn)); }`,
     transparent: true, depthTest: true, depthWrite: true,
   });
   const points = new THREE.Points(pgeo, pmat);
@@ -224,6 +227,7 @@ export async function init(cfg) {
   const measured = mixer ? measureClips({ model, mesh, mixer, actions, soles: soleVertices(mesh) }) : {};
 
   const placement = new THREE.Matrix4();
+  const winterHat = winter ? attachWinterHat(THREE, scene, mesh, placement) : null;
   const tmpM = new THREE.Matrix4(), tmpQ = new THREE.Quaternion(), tmpV = new THREE.Vector3(), tmpS = new THREE.Vector3(), YAX = new THREE.Vector3(0, 1, 0);
   let paused = false, alpha = 1, occOpacity = 1;
   const inst = {
@@ -231,7 +235,7 @@ export async function init(cfg) {
     preset: null, n: 0,
     /** Точки и невидимое тело. Страница «Продукты» рисует их копии (та же геометрия и материал, своя
         матрица) - несколько фигур на один проход скиннинга; цвет тела там меняется под тему страницы. */
-    points, occ,
+    points, occ, winterHat,
     /** Положение человека: та же схема, что у CPU-скиннинга сцены. */
     setTransform(S, footY, x, z, ca, sa) {
       tmpQ.setFromAxisAngle(YAX, Math.atan2(sa, ca));
@@ -273,6 +277,7 @@ export async function init(cfg) {
     update(poseMatrices) {
       const on = !paused && alpha > 0.002;
       points.visible = on; occ.visible = on && occOpacity > 0.002;
+      winterHat?.update(!paused && alpha > .67);
       if (!on) return;
       if (poseMatrices) {
         skeleton.boneTexture.image.data.set(poseMatrices);

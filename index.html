@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru" class="hdr-solid">
+<html lang="ru" class="hdr-solid ny-home">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -102,27 +102,28 @@
     }
     document.head.append(link);
   }
-  preload('modulepreload', '_assets/3d/hero-scene.js?v=20261130-1');
+  preload('modulepreload', '_assets/3d/hero-scene.js?v=20261207-2');
   preload('modulepreload', '_assets/vendor/three/three.core.min.js');
   preload('preload', '_assets/3d/human.glb', 'fetch');
   preload('preload', '_assets/3d/human-samples-25k.bin', 'fetch');
 
-  if (location.hash) return;
+  const replayRequested = new URLSearchParams(location.search).has('snow-intro');
+  if (location.hash && !replayRequested) return;
   try {
-    if (sessionStorage.getItem('ac-home-intro')) return;
+    if (!replayRequested && sessionStorage.getItem('ac-winter-intro-v2')) return;
     const context = document.createElement('canvas').getContext('webgl2');
     if (!context) return;
     context.getExtension('WEBGL_lose_context')?.loseContext();
-    sessionStorage.setItem('ac-home-intro', '1');
+    sessionStorage.setItem('ac-winter-intro-v2', '1');
   } catch (_) { return; }
   root.classList.add('home-intro-active');
   for (const event of events) addEventListener(event, skip, {capture: true, passive: true});
   startupTimeout = setTimeout(function () {
     if (!document.getElementById('cv')?.classList.contains('is-ready')) skip();
-  }, 3000);
+  }, replayRequested ? 12000 : 4500);
 })();
 </script>
-<script type="module" src="_assets/home-motion.js?v=20261130-1"
+<script type="module" src="_assets/home-motion.js?v=20261207-2"
         onerror="document.documentElement.classList.add('no-webgl', 'story-static'); window.__reveal(true)"></script>
 <link rel="stylesheet" href="_assets/tokens.css">
 <link rel="stylesheet" href="_assets/header.css?v=20261130-1">
@@ -130,6 +131,7 @@
 <script src="_assets/site.js?v=20261207-1"></script>
 <link rel="stylesheet" href="_assets/home.css?v=20261207-1">
 <link rel="stylesheet" href="_assets/brand-marks.css?v=20261122-4">
+<link rel="stylesheet" href="_assets/new-year.css?v=20261207-1">
 </head>
 <body>
 <!-- header:start - шаблон _assets/_header-template.mjs, правки там, затем node _assets/_header-apply.mjs -->
@@ -169,6 +171,14 @@
 
 <main class="home">
  <div class="home-opening">
+  <div class="winter-top" aria-hidden="true">
+    <div class="ny-snow" aria-hidden="true"></div>
+    <div class="ny-fir" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="ny-toys" aria-hidden="true">
+      <i class="ny-toy ny-toy-red"></i>
+      <i class="ny-toy ny-toy-silver"></i>
+    </div>
+  </div>
   <div class="home-visuals" aria-hidden="true"><div class="home-stage"></div></div>
   <section class="home-hero home-wrap" id="hero" aria-labelledby="home-title">
     <div class="home-hero-copy">
@@ -181,11 +191,12 @@
           <a class="home-button" href="investoram/">Инвесторам</a>
         </div>
         <a class="home-link" href="produkty/">Посмотреть продукты и услуги <span aria-hidden="true">↗</span></a>
+        <div class="winter-hero-action"><a class="home-button is-primary" href="#novyy-god">Первый шаг в 2027 <span aria-hidden="true">↓</span></a> <button class="winter-replay" type="button" hidden>Повторить заставку</button></div>
       </div>
     </div>
     <figure class="home-motion">
       <div class="home-scene">
-        <img src="_assets/img/home-walk-poster.webp" alt="" width="390" height="458" fetchpriority="low">
+        <img src="_assets/img/new-year/walk-dark.webp" alt="" width="390" height="237" fetchpriority="low">
         <canvas id="cv" aria-hidden="true"></canvas>
       </div>
       <figcaption><span class="home-tagline">Понимать человека. Через движение.</span></figcaption>
@@ -208,6 +219,47 @@
     </div>
   </section>
  </div>
+
+  <section class="home-section" id="novyy-god" aria-label="Новогоднее предложение">
+    <div class="home-wrap">
+<section id="ac2027" aria-label="Новогоднее предложение Атлетикс Корп">
+  <div class="ny-intro">
+    <img alt="Атлетикс Корп, 2027" width="640" height="640" src="_assets/img/new-year/cover.webp" loading="lazy" decoding="async">
+    <div class="ny-snow" aria-hidden="true"></div>
+    <div class="ny-fir" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="ny-toys" aria-hidden="true">
+      <i class="ny-toy ny-toy-red"></i>
+      <i class="ny-toy ny-toy-silver"></i>
+    </div>
+    <div class="ny-fruit" aria-hidden="true"><i></i><i></i><i></i></div>
+    <header>
+      <h2>С чего начнём<br>движение в&nbsp;2027?</h2>
+      <p>Выберите, чего хотите в новом году, и найдите первый шаг.</p>
+    </header>
+  </div>
+  <div class="ny-controls">
+    <fieldset>
+      <legend>Ваша цель</legend>
+      <label class="form-check"><input class="form-check-input" type="radio" name="ac2027-goal" value="analysis" checked> Разобраться с осанкой</label>
+      <label class="form-check"><input class="form-check-input" type="radio" name="ac2027-goal" value="sessions"> Вернуться к занятиям</label>
+    </fieldset>
+    <fieldset>
+      <legend>Где удобнее</legend>
+      <label class="form-check"><input class="form-check-input" type="radio" name="ac2027-format" value="online" checked> Онлайн</label>
+      <label class="form-check"><input class="form-check-input" type="radio" name="ac2027-format" value="local"> Очно</label>
+    </fieldset>
+  </div>
+  <div class="ny-result">
+    <div aria-live="polite">
+      <h3 data-ny-title>Онлайн-анализ осанки</h3>
+      <p data-ny-copy>Специалист объяснит измерения и обсудит, с чего начать.</p>
+      <p class="ny-price" data-ny-price>2 000 ₽</p>
+    </div>
+    <a class="home-button is-primary" data-ny-link href="analiz-osanki/">Выбрать формат анализа ↗</a>
+  </div>
+</section>
+    </div>
+  </section>
 
   <section class="home-section" id="today" aria-labelledby="home-today">
     <div class="home-wrap">
@@ -370,5 +422,50 @@
 </footer>
 
 <script type="module" src="_assets/home-showcase.js?v=20261130-2"></script>
+
+<script>
+  (() => {
+    const root = document.getElementById('ac2027');
+    const options = {
+      analysis: {
+        online: ['Онлайн-анализ осанки', '2 000 ₽'],
+        local: ['Очный анализ осанки', '5 000 ₽'],
+        copy: 'Специалист объяснит измерения и обсудит, с чего начать.',
+        link: 'analiz-osanki/',
+        action: 'Выбрать формат анализа',
+      },
+      sessions: {
+        online: ['Персональное занятие онлайн', '6 000 ₽ за занятие'],
+        local: ['Персональное занятие очно', '7 500 ₽ за занятие'],
+        copy: 'Обсудите со специалистом цели и подходящую нагрузку.',
+        link: 'produkty/#p-spec',
+        action: 'Посмотреть условия занятия',
+      },
+    };
+    const title = root.querySelector('[data-ny-title]');
+    const copy = root.querySelector('[data-ny-copy]');
+    const price = root.querySelector('[data-ny-price]');
+    const link = root.querySelector('[data-ny-link]');
+    root.addEventListener('change', () => {
+      const goal = root.querySelector('[name="ac2027-goal"]:checked').value;
+      const format = root.querySelector('[name="ac2027-format"]:checked').value;
+      const choice = options[goal];
+      [title.textContent, price.textContent] = choice[format];
+      copy.textContent = choice.copy;
+      link.href = choice.link;
+      link.textContent = choice.action + ' ↗';
+    });
+  })();
+</script>
+
+<script type="module">
+const replay = document.querySelector('.winter-replay');
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  replay.hidden = false;
+  replay.addEventListener('click', () => {
+    location.replace(location.pathname + '?snow-intro=1');
+  });
+}
+</script>
 </body>
 </html>

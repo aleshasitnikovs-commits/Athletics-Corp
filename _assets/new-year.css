@@ -1,0 +1,251 @@
+
+  :where(#ac2027,.winter-top) .ny-intro {
+    position:relative;
+    isolation:isolate;
+    overflow:hidden;
+    display:grid;
+    grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);
+    align-items:center;
+    background:#080f26;
+    color:#edf2ff;
+    margin-bottom:18px;
+  }
+  :where(#ac2027,.winter-top) .ny-intro img { display:block; width:100%; height:auto; }
+  :where(#ac2027,.winter-top) .ny-intro header { position:relative; z-index:2; padding:24px clamp(16px,4vw,36px); }
+  :where(#ac2027,.winter-top) .ny-intro h2 { font:400 clamp(1.7rem,5vw,3.35rem)/1.04 system-ui,sans-serif; letter-spacing:-.06em; text-wrap:balance; }
+  :where(#ac2027,.winter-top) .ny-intro p { margin-top:12px; color:#ccd7f5; }
+  :where(#ac2027,.winter-top) :is(.ny-snow,.ny-fir,.ny-toys,.ny-fruit) { position:absolute; pointer-events:none; }
+  :where(#ac2027,.winter-top) .ny-snow {
+    inset:0;
+    background:
+      radial-gradient(circle at 12px 25px,#e6effcbd 0 1px,transparent 1.7px) 0 0 / 91px 83px,
+      radial-gradient(circle at 97px 63px,#d8e6ff85 0 1.4px,transparent 2.4px) 0 0 / 137px 117px,
+      radial-gradient(circle at 135px 14px,#f3f6ffd4 0 1.5px,transparent 2.6px) 0 0 / 211px 155px;
+    mask-image:radial-gradient(ellipse at center,transparent 25%,#000 85%);
+    animation:ac2027-snowfall 4s ease-out both;
+  }
+  @keyframes ac2027-snowfall {
+    from { background-position:0 -83px,15px -117px,-6px -155px; }
+    to { background-position:0 0,0 0,0 0; }
+  }
+  :where(#ac2027,.winter-top) .ny-fir {
+    inset:-6px -24px auto auto;
+    width:clamp(128px,25%,240px);
+    height:96px;
+    transform:rotate(8deg);
+  }
+  :where(#ac2027,.winter-top) .ny-fir i {
+    display:block;
+    position:absolute;
+    top:20px;
+    right:0;
+    width:100%;
+    height:42px;
+    transform-origin:right center;
+    clip-path:polygon(0 53%,17% 36%,26% 27%,41% 15%,61% 7%,100% 0,100% 100%,74% 89%,52% 82%,27% 68%);
+    background:
+      linear-gradient(177deg,transparent 45%,#ad9062 49% 51%,transparent 55%),
+      repeating-linear-gradient(15deg,transparent 0 3px,#648c70 4px 5px,transparent 6px 8px),
+      repeating-linear-gradient(-15deg,#193a30 0 3px,#3c654f 4px 5px,#17392f 6px 8px);
+  }
+  :where(#ac2027,.winter-top) .ny-fir i:nth-child(2) { transform:rotate(-17deg) scale(.8); right:9%; }
+  :where(#ac2027,.winter-top) .ny-fir i:nth-child(3) { transform:rotate(22deg) scale(.87); top:12px; }
+  :where(#ac2027,.winter-top) .ny-toys { inset:0 clamp(16px,5%,48px) auto auto; width:100px; height:108px; }
+  :where(#ac2027,.winter-top) .ny-toy { position:absolute; display:block; top:58px; border-radius:50%; }
+  :where(#ac2027,.winter-top) .ny-toy::before {
+    content:"";
+    position:absolute;
+    bottom:100%;
+    left:calc(50% - .5px);
+    height:70px;
+    border-left:1px solid #d6bd8b;
+  }
+  :where(#ac2027,.winter-top) .ny-toy::after {
+    content:"";
+    position:absolute;
+    bottom:91%;
+    left:calc(50% - 4px);
+    width:8px;
+    height:5px;
+    border-radius:2px;
+    background:#e2c48e;
+  }
+  :where(#ac2027,.winter-top) .ny-toy-red {
+    right:5px;
+    width:38px;
+    height:38px;
+    background:
+      radial-gradient(ellipse at 33% 24%,#fff5ceba,transparent 30%),
+      linear-gradient(155deg,transparent 46%,#d19e59 47% 50%,transparent 51% 58%,#eac88c 59% 61%,transparent 62%),
+      radial-gradient(circle at 40% 36%,#d55257,#941d35 57%,#410e28);
+  }
+  :where(#ac2027,.winter-top) .ny-toy-silver {
+    top:44px;
+    left:19px;
+    width:26px;
+    height:32px;
+    background:radial-gradient(ellipse at 35% 22%,#fff,transparent 35%),repeating-linear-gradient(90deg,#c8dfef,#557995 4px,#bfd5eb 7px);
+  }
+  :where(#ac2027,.winter-top) .ny-fruit { inset:auto 24px -8px auto; width:114px; height:62px; }
+  :where(#ac2027,.winter-top) .ny-fruit i {
+    position:absolute;
+    bottom:8px;
+    left:4px;
+    width:53px;
+    height:43px;
+    border-radius:50%;
+    background:
+      radial-gradient(circle,#fff6bd5c .5px,transparent .8px) 0 0 / 4px 4px,
+      radial-gradient(ellipse at 38% 25%,#ffd486,#ed891f 51%,#954019 96%);
+    box-shadow:0 8px 18px #02071985;
+  }
+  :where(#ac2027,.winter-top) .ny-fruit i:nth-child(2) { left:49px; bottom:11px; transform:rotate(-12deg) scale(.84); }
+  :where(#ac2027,.winter-top) .ny-fruit i:nth-child(3) {
+    left:60px;
+    bottom:46px;
+    width:34px;
+    height:12px;
+    border-radius:90% 10%;
+    transform:rotate(-18deg);
+    background:linear-gradient(20deg,#224a38,#739261);
+  }
+  @media(prefers-reduced-motion:reduce) { :where(#ac2027,.winter-top) .ny-snow { animation:none; } }
+  :where(#ac2027,.winter-top) .ny-controls { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+  :where(#ac2027,.winter-top) fieldset { border:0; margin:0; padding:0; min-width:0; }
+  :where(#ac2027,.winter-top) legend { font-weight:500; margin-bottom:6px; }
+  :where(#ac2027,.winter-top) .ny-result { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-top:14px; padding-top:14px; border-top:1px solid var(--border); }
+  :where(#ac2027,.winter-top) .ny-result p { margin-top:4px; }
+  :where(#ac2027,.winter-top) .ny-price { font-weight:500; }
+  @media(max-width:470px) {
+    :where(#ac2027,.winter-top) .ny-intro { grid-template-columns:1fr; }
+    :where(#ac2027,.winter-top) .ny-intro img { max-width:225px; margin-inline:auto; }
+    :where(#ac2027,.winter-top) .ny-intro header { padding-top:0; }
+    :where(#ac2027,.winter-top) .ny-toys { right:5px; transform:scale(.75); transform-origin:top right; }
+    :where(#ac2027,.winter-top) .ny-fir { transform:rotate(9deg) scale(.78); transform-origin:top right; }
+    :where(#ac2027,.winter-top) .ny-fruit { inset:148px 4px auto auto; transform:scale(.65); transform-origin:top right; }
+    :where(#ac2027,.winter-top) .ny-controls { grid-template-columns:1fr; }
+  }
+
+:root.ny-home:not([data-site-theme="light"]) {
+  --surface: #080f24;
+  --on-surface: #edf2ff;
+  --mute: #b6c3e0;
+  --soft: #d3dcf2;
+  --line: #91a7df40;
+  --hdr-bg: #0a132bec;
+  --hdr-nav: #c6d3ef;
+}
+:root.ny-home[data-site-theme="light"] {
+  --site-paper: #f4f7ff;
+  --site-ink: #172343;
+  --site-soft: #324266;
+  --site-muted: #4a587b;
+  --site-rule: #23396132;
+  --site-accent: #3349a8;
+  --hdr-bg: #f4f7ffef;
+}
+.ny-home .home {
+  --winter-highlight: #465fff30;
+  --winter-snow: #b3c9f96e;
+  background:
+    radial-gradient(ellipse at 87% 1%, var(--winter-highlight), transparent 12%),
+    radial-gradient(ellipse at 4% 48%, var(--winter-highlight), transparent 18%),
+    radial-gradient(ellipse at 89% 92%, var(--winter-highlight), transparent 19%);
+}
+[data-site-theme="light"].ny-home .home { --winter-highlight: #7999f130; --winter-snow: #829ace8a; }
+.ny-home:not([data-site-theme="light"]) .home-scene:not(:has(canvas.is-ready)) { mix-blend-mode: screen; }
+.ny-home[data-site-theme="light"] .home-scene:not(:has(canvas.is-ready)) { mix-blend-mode: multiply; }
+.ny-home .home-scene::after { background: none; }
+.ny-home .home-scene img { mask-image: radial-gradient(ellipse 42% 52%, #000 61%, transparent 100%); }
+.ny-home .home-hero .home-kicker { color: var(--on-surface); }
+.ny-home .winter-hero-action { margin-top: 12px; }
+.ny-home .winter-hero-action .home-button.is-primary { gap: 7px; background: #4559dc; border-color: #4559dc; color: #fff; }
+.ny-home .winter-hero-action .home-button:hover { background: #354ac8; border-color: #354ac8; }
+.ny-home { --c-logo: #586cff; }
+[data-site-theme="light"].ny-home { --c-logo: #3b50e2; }
+.ny-home .winter-replay:not([hidden]) {
+  display: inline-flex; align-items: center; min-height: 44px;
+  padding: 4px 12px; color: var(--mute); font: inherit; background: transparent; border: 0;
+  text-decoration: underline; text-underline-offset: .22em; cursor: pointer;
+}
+.ny-home .winter-replay:hover { color: var(--on-surface); }
+.ny-home .winter-top {
+  position: absolute;
+  inset: 0 0 auto;
+  height: min(85svh, 720px);
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.ny-home .winter-top .ny-fir { top: 5px; right: -14px; opacity: .8; }
+.ny-home .winter-top .ny-toys { right: 4%; top: 12px; opacity: .9; }
+.ny-home .winter-top .ny-snow { opacity: .72; }
+.ny-home .winter-top .ny-snow {
+  --hero-flake: var(--winter-snow);
+  background:
+    radial-gradient(circle at 12px 25px,var(--hero-flake) 0 1px,transparent 1.7px) 0 0 / 91px 83px,
+    radial-gradient(circle at 97px 63px,var(--hero-flake) 0 1.4px,transparent 2.4px) 0 0 / 137px 117px,
+    radial-gradient(circle at 135px 14px,var(--hero-flake) 0 1.5px,transparent 2.6px) 0 0 / 211px 155px;
+}
+.ny-home #ac2027 .ny-intro { margin-bottom: clamp(20px,4vw,36px); }
+.ny-home #ac2027 .ny-intro h2 {
+  font-family: var(--font-display);
+  font-weight: 390;
+  font-size: clamp(1.65rem,3.8vw,3.35rem);
+}
+.ny-home #ac2027 .ny-intro img { display:block; }
+.ny-home #ac2027 .ny-result { border-color: var(--line); padding-block-start: 18px; }
+.ny-home #ac2027 fieldset label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+.ny-home #ac2027 input { accent-color: #7185fc; }
+.ny-home #ac2027 legend { color:var(--mute); margin-bottom:4px; }
+.ny-home #ac2027 .ny-result h3 { margin-bottom:6px; }
+.ny-home #ac2027 .ny-result [data-ny-copy] { color:var(--mute); }
+.ny-home #contact, .ny-home #today { position: relative; isolation:isolate; }
+.ny-home :is(#today,#contact,#novyy-god) {
+  background: linear-gradient(125deg, transparent 36%, var(--winter-highlight) 100%);
+}
+.ny-home #institute {
+  background: radial-gradient(ellipse at 18% 80%,var(--winter-highlight),transparent 54%);
+}
+.ny-home :is(#contact,#today)::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 190px;
+  pointer-events: none;
+  z-index: -1;
+  background: var(--winter-snow);
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 56'%3E%3Cpath d='M13 8v8m-3.5-6 7 4m-7 0 7-4M52 32v10m-4.3-7.5 8.6 5m-8.6 0 8.6-5' stroke='%23fff' stroke-linecap='round' fill='none'/%3E%3C/svg%3E");
+  mask-size: 72px 56px;
+  clip-path: ellipse(49% 100% at 98% 0);
+  opacity:.75;
+}
+.ny-home :is(.winter-top,#ac2027) .ny-snow {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 91 83'%3E%3Cpath d='M14 19v7m-3-5.3 6 3.5m-6 0 6-3.5M67 60v5m-2.2-3.8 4.4 2.5m-4.4 0 4.4-2.5' stroke='%23e3edff' stroke-opacity='.52' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 137 117'%3E%3Cpath d='M99 62v9m-3.9-6.7 7.8 4.5m-7.8 0 7.8-4.5' stroke='%23b0c9ff' stroke-opacity='.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-size: 91px 83px, 137px 117px;
+  background-repeat: repeat;
+}
+[data-site-theme="light"].ny-home .winter-top .ny-snow { filter: brightness(.55) saturate(1.7); }
+@media (max-width: 860px) {
+  .ny-home .home-scene img {
+    inset-inline: 50% auto;
+    width: auto;
+    max-width: 100%;
+    transform: translateX(-50%);
+    mask-image: radial-gradient(ellipse 52% 52%, #000 62%, transparent 98%);
+  }
+  .ny-home .winter-top .ny-fir { top: 0; opacity: .65; }
+  .ny-home .winter-top .ny-toys { right: 4px; top: 0; transform: scale(.62); transform-origin: top right; }
+}
+@media (max-width: 470px) {
+  .ny-home #ac2027 .ny-intro img { max-width:225px; }
+}
+
+.ny-home[data-site-theme="light"] .home-scene img { content: url("img/new-year/walk-light.webp"); filter: none; }
