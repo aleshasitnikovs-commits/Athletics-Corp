@@ -47,7 +47,7 @@
 <link rel="stylesheet" href="../_assets/tokens.css">
 <link rel="stylesheet" href="../_assets/page.css">
 <link rel="stylesheet" href="../_assets/studio-case.css?v=1">
-<link rel="stylesheet" href="../_assets/studio-pilot.css?v=20261207-3">
+<link rel="stylesheet" href="../_assets/studio-pilot.css?v=20261207-4">
 <link rel="stylesheet" href="../_assets/header.css?v=20261130-1">
 <script src="../_assets/header.js?v=20261130-1"></script>
 <script src="../_assets/site.js"></script>
@@ -113,37 +113,34 @@
   </div>
 
   <section class="studio-section" id="case" aria-labelledby="studio-case-title">
-    <header class="studio-case-header">
+    <div class="studio-case-chapter">
       <div class="studio-case-copy">
         <span class="studio-case-label">Кейс внедрения</span>
-        <h2 class="studio-case-name" id="studio-case-title">XSBody Варшавская</h2>
+        <h2 class="studio-case-name" id="studio-case-title">XSBody<br>Варшавская</h2>
         <p>Внедрили анализ осанки и провели практическое обучение для команды студии.</p>
-      </div>
-      <div class="studio-case-brand">
-        <img src="../_assets/img/xsbody-logo-color.png" width="1001" height="1000" alt="" loading="lazy" decoding="async">
-      </div>
-    </header>
-    <div class="studio-case-media">
-      <figure class="studio-case-film">
-        <div class="studio-case-player">
-          <video width="540" height="960" controls playsinline preload="none" poster="../_assets/img/xsbody-case/training-poster.webp" aria-labelledby="studio-case-film-caption">
-            <source src="../_assets/img/xsbody-case/training.mp4" type="video/mp4">
-            <a href="../_assets/img/xsbody-case/training.mp4">Смотреть фрагменты обучения</a>
-          </video>
-          <button type="button" class="studio-case-play" hidden>Смотреть видео</button>
+        <div class="btns">
+          <a class="btn studio-case-watch" href="../_assets/img/xsbody-case/training.mp4" data-case-watch>Смотреть видео</a>
+          <a class="studio-link" href="#pilot">Обсудить пилот <span aria-hidden="true">↗</span></a>
         </div>
-        <figcaption id="studio-case-film-caption">Фрагменты обучения · 27 сек.</figcaption>
-        <a class="studio-link" href="../_assets/img/xsbody-case/training.mp4" data-case-video-fallback hidden>Открыть видео отдельно</a>
-      </figure>
-      <figure>
+      </div>
+      <div class="studio-case-photo">
         <img src="../_assets/img/xsbody-case/training-team-large.webp"
              srcset="../_assets/img/xsbody-case/training-team-small.webp 760w, ../_assets/img/xsbody-case/training-team-large.webp 1440w"
-             sizes="(max-width: 625px) calc(100vw - 32px), (max-width: 1180px) 68vw, 810px"
+             sizes="(max-width: 680px) calc(100vw - 36px), (max-width: 1120px) 66vw, 780px"
              width="1440" height="810" loading="lazy" decoding="async" alt="Участники обучения с сертификатами в студии XSBody">
-        <figcaption>Участники обучения в XSBody Варшавская</figcaption>
-      </figure>
+      </div>
     </div>
-    <div class="btns"><a class="btn" href="#pilot">Обсудить пилот</a></div>
+    <dialog class="studio-case-dialog" id="studio-case-film" aria-labelledby="studio-case-film-title">
+      <header class="studio-case-dialog-head">
+        <h3 id="studio-case-film-title">Фрагменты обучения · 27 сек.</h3>
+        <form method="dialog"><button type="submit" autofocus aria-label="Закрыть видео">×</button></form>
+      </header>
+      <video width="540" height="960" controls playsinline preload="none" poster="../_assets/img/xsbody-case/training-poster.webp" aria-labelledby="studio-case-film-title">
+        <source src="../_assets/img/xsbody-case/training.mp4" type="video/mp4">
+        <a href="../_assets/img/xsbody-case/training.mp4">Смотреть фрагменты обучения</a>
+      </video>
+      <a class="studio-link" href="../_assets/img/xsbody-case/training.mp4" data-case-video-fallback hidden>Открыть видео отдельно</a>
+    </dialog>
   </section>
 
   <section class="studio-section" id="pilot" aria-labelledby="studio-pilot-title">
@@ -178,17 +175,30 @@
 </footer>
 <script type="module" src="../_assets/studio-pilot.js?v=20261207-1"></script>
 <script type="module">
-  const film = document.querySelector('.studio-case-film');
-  const player = film.querySelector('video');
-  const play = film.querySelector('button');
-  player.controls = false;
-  play.hidden = false;
-  play.addEventListener('click', () => {
-    player.controls = true;
-    play.hidden = true;
-    player.focus();
-    player.play().catch(() => { film.querySelector('[data-case-video-fallback]').hidden = false; });
-  }, { once: true });
+  import { prepareSectionWaves } from '../_assets/home-waves.js?v=20261207-1';
+
+  const chapter = document.querySelector('.studio-case-chapter');
+  prepareSectionWaves(matchMedia('(prefers-reduced-motion: reduce), (max-width: 680px), (pointer: coarse)'), [chapter]);
+
+  const film = document.querySelector('#studio-case-film');
+  if (typeof film.showModal === 'function') {
+    const player = film.querySelector('video');
+    const watch = chapter.querySelector('[data-case-watch]');
+    const fallback = film.querySelector('[data-case-video-fallback]');
+    watch.setAttribute('aria-haspopup', 'dialog');
+    watch.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      film.showModal();
+      player.play().catch(() => { if (film.open) fallback.hidden = false; });
+    });
+    film.addEventListener('close', () => {
+      player.pause();
+      if (player.readyState) player.currentTime = 0;
+      fallback.hidden = true;
+      watch.focus({ preventScroll: true });
+    });
+  }
 </script>
 </body>
 </html>

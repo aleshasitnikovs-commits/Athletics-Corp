@@ -86,7 +86,7 @@ function revealSection(wrap, direction, motionPreference, finished) {
   return stop;
 }
 
-export function prepareSectionWaves(motionPreference) {
+export function prepareSectionWaves(motionPreference, wraps = document.querySelectorAll('.home-section > .home-wrap')) {
   if (motionPreference.matches || !('IntersectionObserver' in window)) return;
   const directions = new Map();
   const active = new Map();
@@ -107,7 +107,7 @@ export function prepareSectionWaves(motionPreference) {
       if (target.parentElement.classList.contains('home-wave-entering')) active.set(target, stopWave);
     }
   }, {rootMargin: '0px 0px -14% 0px'});
-  document.querySelectorAll('.home-section > .home-wrap').forEach((wrap, index) => {
+  wraps.forEach((wrap, index) => {
     directions.set(wrap, index % 2 === 0 ? 1 : -1);
     observer.observe(wrap);
   });

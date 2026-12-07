@@ -35,83 +35,126 @@
   .studio-landing .btn { transition: none; }
 }
 
-/* Фирменный акцент XSBody используется в шапке кейса. */
-.studio-case-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  padding-inline-start: clamp(14px, 2.4vw, 26px);
-  border-inline-start: 2px solid #db3c8e;
+/* Групповой кадр входит в композицию главы. */
+.studio-case-chapter {
+  --case-accent: var(--site-accent, var(--c-brass));
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: center;
+  min-height: clamp(370px, 43vw, 500px);
+  overflow: hidden;
+}
+.studio-case-photo {
+  position: absolute;
+  inset: 0 0 0 27%;
+  z-index: -2;
+  overflow: hidden;
+}
+.studio-case-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 54% 46%; }
+.studio-case-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--bg), color-mix(in srgb, var(--bg) 70%, transparent) 17%, transparent 58%),
+              linear-gradient(0deg, var(--bg), transparent 25%);
+}
+.studio-case-chapter::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: auto -6% 0 -7%;
+  height: 130px;
+  pointer-events: none;
+  opacity: .43;
+  background: radial-gradient(circle, var(--case-accent) .8px, transparent 1px) 0 0 / 6px 6px;
+  mask-image: radial-gradient(ellipse 42% 34% at 22% 74%, #000, transparent),
+              radial-gradient(ellipse 49% 32% at 75% 51%, #000, transparent);
+  transform: rotate(-4deg);
+}
+.studio-case-chapter > .home-wave {
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 0;
+  width: 100%;
+  height: 165px;
+  pointer-events: none;
 }
 .studio-case-copy {
   display: grid;
-  gap: 10px;
+  justify-items: start;
+  gap: 14px;
+  padding: clamp(24px, 5vw, 52px) 0;
 }
-.studio-case-copy .studio-case-label { color: var(--soft); }
+.studio-case-copy .studio-case-label { color: var(--case-accent); }
 .studio-case-copy .studio-case-name {
   margin: 0;
-  font: 440 clamp(1.65rem, 3.8vw, 3.05rem)/1.1 var(--font-display);
-  letter-spacing: -.04em;
+  max-width: 100%;
+  font: 310 clamp(2.2rem, 4.8vw, 4rem)/1.07 var(--font-display);
+  letter-spacing: -.055em;
 }
-.studio-case-copy p { margin: 0; max-width: 54ch; color: var(--soft); line-height: 1.6; }
-.studio-case-brand {
-  position: relative;
-  flex: 0 0 clamp(80px, 12vw, 150px);
-  aspect-ratio: 1.72;
-  overflow: hidden;
-  background: #f5eef2;
-  border-radius: 2px;
-}
-.studio-case-brand img {
-  position: absolute;
-  inset: 50% auto auto 50%;
-  width: 120%;
-  max-width: none;
-  height: auto;
-  transform: translate(-50%, -50%);
-}
-.studio-case-media {
-  display: grid;
-  grid-template-columns: minmax(0, .32fr) minmax(0, 1fr);
-  align-items: start;
-  gap: clamp(12px, 2vw, 24px);
-  margin-top: var(--sp-6);
-}
-.studio-case-media figure { margin: 0; }
-.studio-case-media :is(img, video) {
-  display: block;
-  width: 100%;
-  height: auto;
-  border: 1px solid var(--line);
-  border-radius: 2px;
-}
-.studio-case-media video { background: #100e11; aspect-ratio: 9 / 16; }
-.studio-case-player { position: relative; }
-.studio-case-play:not([hidden]) {
-  position: absolute;
-  inset: auto auto 14px 14px;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 8px 14px;
-  border: 0;
-  border-radius: 2px;
-  color: #141216;
-  background: #f5eef2;
-  font: 550 .9rem/1.2 var(--font-text);
-  cursor: pointer;
-}
-.studio-case-play::before {
+.studio-case-copy p { margin: 0; max-width: 30ch; color: var(--soft); line-height: 1.6; }
+.studio-landing .studio-case-copy .btns { align-items: center; gap: 10px 18px; margin-top: 6px; }
+.studio-case-watch::before {
   content: '';
   border-block: 5px solid transparent;
   border-inline-start: 8px solid currentColor;
 }
-.studio-case-play:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-.studio-case-media figcaption { margin-top: 8px; color: var(--soft); font-size: .86rem; line-height: 1.4; }
-@media (max-width: 625px) {
-  .studio-case-header { align-items: start; }
-  .studio-case-media { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  .studio-case-film { width: min(100%, 290px); }
+.studio-case-copy .studio-link { display: inline-flex; gap: 5px; align-items: center; min-height: 44px; }
+.studio-case-copy .btn { padding: 10px 14px; min-height: 44px; }
+@media (min-width: 681px) and (prefers-reduced-motion: no-preference) and (pointer: fine) {
+  .home-wave-entering .studio-case-photo {
+    mask-image: linear-gradient(90deg, #000 45%, transparent 57%);
+    mask-size: 245% 100%;
+    animation: studio-case-reveal 1.15s cubic-bezier(.36,.15,.34,1) both;
+  }
+  @keyframes studio-case-reveal {
+    from { mask-position: right; }
+    to { mask-position: left; }
+  }
 }
+@media (max-width: 680px) {
+  .studio-case-chapter { min-height: 0; }
+  .studio-case-photo { position: relative; inset: auto; z-index: 0; aspect-ratio: 16 / 9; }
+  .studio-case-photo::after { display: none; }
+  .studio-case-chapter::after { inset: 62px -10% auto 20%; height: 120px; }
+  .studio-case-copy { padding: 12px 0 22px; gap: 12px; }
+  .studio-case-copy .studio-case-name { font-size: clamp(1.7rem, 7vw, 2.65rem); }
+}
+
+html:has(.studio-case-dialog[open]) { overflow: hidden; }
+.studio-case-dialog {
+  box-sizing: border-box;
+  width: min(390px, calc(100vw - 24px));
+  max-height: calc(100svh - 24px);
+  padding: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--fg);
+}
+.studio-case-dialog::backdrop { background: rgba(5, 5, 4, .76); }
+.studio-case-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.studio-case-dialog-head h3 { margin: 0; font-size: .95rem; }
+.studio-case-dialog-head button {
+  min-width: 44px;
+  min-height: 44px;
+  background: var(--bg);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+.studio-case-dialog video {
+  display: block;
+  width: min(100%, calc((100svh - 116px) * .5625));
+  height: auto;
+  margin-inline: auto;
+  background: #100e11;
+}
+.studio-case-dialog [data-case-video-fallback]:not([hidden]) { display: inline-block; margin-top: 8px; }
