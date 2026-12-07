@@ -1,0 +1,38 @@
+.studio-landing .landing-intro .btns { align-items: center; gap: 12px 24px; margin-top: var(--sp-6); }
+.studio-link, .studio-policies a { text-decoration: underline; text-underline-offset: .24em; }
+.studio-link:hover, .studio-policies a:hover { color: var(--fg); }
+.studio-steps { margin: 0; padding-inline-start: 1.25em; color: var(--soft); line-height: 1.6; }
+.studio-steps li + li { margin-top: .55em; }
+.studio-section { margin-top: clamp(42px, 6vw, 78px); padding-top: var(--sp-6); border-top: 1px solid var(--line); scroll-margin-top: 94px; }
+.studio-landing .studio-case h2 { margin: 0; }
+.studio-landing .studio-case p { margin: 0; }
+.studio-landing .studio-section .btns { margin-top: var(--sp-5); }
+.studio-section > h2 { margin: 0; font-size: clamp(1.2rem, 2.3vw, 1.7rem); }
+.studio-contact-help { max-width: 62ch; color: var(--soft); margin: var(--sp-3) 0; }
+.studio-policies { margin: 0; color: var(--soft); font-size: .88rem; }
+.studio-pilot-form { max-width: 700px; margin-top: var(--sp-6); }
+.studio-pilot-form .studio-contact-help { font-size: .93rem; }
+.studio-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 18px; }
+.studio-wide { grid-column: 1 / -1; }
+.studio-fields label, .studio-draft { display: block; font-size: .93rem; }
+.studio-optional { color: var(--soft); font-size: .85em; }
+.studio-fields :is(input, textarea), .studio-draft textarea {
+  display: block; width: 100%; margin-top: 5px; padding: 10px 12px; min-height: 44px;
+  color: var(--fg); background: color-mix(in srgb, var(--fg) 4%, var(--bg));
+  border: 1px solid var(--line); border-radius: 2px; font: 400 1rem/1.45 var(--font-text);
+}
+.studio-fields textarea { resize: vertical; }
+.studio-fields :is(input, textarea):focus-visible, .studio-consent input:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.studio-fields [aria-invalid="true"] { border-color: var(--fg); }
+.studio-consent { display: flex; align-items: baseline; gap: 8px; margin-top: var(--sp-4); font-size: .9rem; color: var(--soft); }
+.studio-consent input { accent-color: var(--fg); margin: 0; }
+.studio-pilot-form button { cursor: pointer; }
+.studio-pilot-form [hidden], .studio-pilot-form[hidden] { display: none; }
+.studio-feedback:not(:empty) { margin-top: var(--sp-3); color: var(--soft); }
+.studio-draft { margin-top: var(--sp-3); }
+@media (max-width: 600px) {
+  .studio-fields { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .studio-landing .btn { transition: none; }
+}
