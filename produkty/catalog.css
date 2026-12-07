@@ -336,6 +336,16 @@ html:has(.dank-game[open]) { overflow: hidden; }
   background: var(--site-paper);
   --catalog-stage-dots: rgba(36,35,31,.18);
 }
+[data-site-theme="light"] .catalog-brand-stage.is-neuro > .brand-ball {
+  /* Keep the ball silhouette and fade the contact shadow before the image bounds. */
+  mask-image: radial-gradient(ellipse 42% 43% at 50% 49.5%, #000 97%, transparent),
+              radial-gradient(ellipse 46% 20% at 53% 80%, #000 25%, transparent);
+}
+[data-site-theme="light"] .catalog-brand-stage.is-neuro > .brand-balls {
+  mask-image: linear-gradient(90deg, transparent, #000 13% 86%, transparent),
+              linear-gradient(180deg, #000 87%, transparent);
+  mask-composite: intersect;
+}
 [data-site-theme="light"] .stage[data-obj] img.static { filter: invert(1) grayscale(1) brightness(1.05); }
 [data-site-theme="light"] .stage[data-obj="spine"] img.static { filter: brightness(.34); }
 [data-site-theme="light"] .catalog-exhibit[data-stage="paused"] .catalog-exhibit-stage { opacity: 1; }
