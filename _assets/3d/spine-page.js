@@ -174,7 +174,8 @@ async function init() {
   document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); });
   function syncTheme() {
     const light = !capture && root.dataset.siteTheme === 'light';
-    renderer.setClearColor(light ? 0xffffff : 0x0a0a08, capture ? 0 : 1);
+    const winter = root.dataset.siteTheme === 'winter';
+    renderer.setClearColor(light ? 0xffffff : 0x0a0a08, capture || winter ? 0 : 1);
     mat.uniforms.uBg.value.set(light ? 1 : 10 / 255, light ? 1 : 10 / 255, light ? 1 : 8 / 255);
     mat.uniforms.uLight.value = Number(light);
     blank = false;

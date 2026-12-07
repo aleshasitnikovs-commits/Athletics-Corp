@@ -11,7 +11,7 @@ import { GLTFLoader } from '../vendor/three/loaders/GLTFLoader.js';
 import * as HUMAN from './human-points.js?v=20261207-2';
 import {winterFlake} from './winter-details.js?v=20261207-1';
 
-const winter = document.documentElement.classList.contains('ny-home');
+const winter = document.documentElement.dataset.siteTheme === 'winter';
 const darkClear = winter ? 0x080f24 : 0x0a0a08;
 const lightClear = winter ? 0xf4f7ff : 0xffffff;
 const darkInk = winter ? [8, 15, 36] : [10, 10, 8];

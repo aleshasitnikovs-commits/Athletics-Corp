@@ -4,20 +4,65 @@
 (function () {
   var d = document.documentElement, VARIANTS = ['pill', 'line', 'rail'];
   var themeKey = 'ac-site-theme';
-  function lightTheme() { return d.dataset.siteTheme === 'light'; }
-  function applyTheme(light) {
-    if (light === lightTheme()) return;
-    if (light) d.dataset.siteTheme = 'light';
-    else delete d.dataset.siteTheme;
+  var winterThemeKey = 'ac-site-theme-2027';
+  var winterEnds = Date.parse('2027-01-06T00:00:00+03:00');
+  var themeLabels = { dark: 'Тёмная', light: 'Светлая', winter: 'Новогодняя' };
+  var deadlineTimer;
+  var hadWinter = winterAvailable();
+  function winterAvailable() { return Date.now() < winterEnds; }
+  function themeOptions() { return winterAvailable() ? ['dark', 'light', 'winter'] : ['dark', 'light']; }
+  function currentTheme() { return d.dataset.siteTheme || 'dark'; }
+  function applyTheme(theme) {
+    if (theme === currentTheme()) return;
+    if (theme === 'dark') delete d.dataset.siteTheme;
+    else d.dataset.siteTheme = theme;
     dispatchEvent(new Event('site:theme'));
   }
+  function readTheme(key) {
+    try { return localStorage.getItem(key); } catch (_) {
+      try { return sessionStorage.getItem(key); } catch (_) { return null; }
+    }
+  }
+  function saveTheme(key, theme) {
+    try { localStorage.setItem(key, theme); } catch (_) {
+      try { sessionStorage.setItem(key, theme); } catch (_) {}
+    }
+  }
+  function changeTheme(theme) {
+    if (!themeOptions().includes(theme) || theme === currentTheme()) return;
+    var changedSeason = (theme === 'winter') !== (currentTheme() === 'winter');
+    if (winterAvailable()) saveTheme(winterThemeKey, theme);
+    if (theme !== 'winter') saveTheme(themeKey, theme);
+    if (changedSeason && d.classList.contains('has-season-scene') &&
+        (readTheme(winterThemeKey) === theme || !winterAvailable())) {
+      var url = new URL(location.href);
+      url.searchParams.delete('snow-intro');
+      location.replace(url.href);
+      return;
+    }
+    applyTheme(theme);
+  }
   function restoreTheme() {
-    try { applyTheme(localStorage.getItem(themeKey) === 'light'); } catch (_) {}
+    var available = winterAvailable();
+    var theme = available ? readTheme(winterThemeKey) || 'winter' : readTheme(themeKey);
+    if (!themeOptions().includes(theme)) theme = 'dark';
+    if (d.dataset.seasonReady && (theme === 'winter') !== (currentTheme() === 'winter') &&
+        d.classList.contains('has-season-scene')) {
+      location.reload();
+      return;
+    }
+    var optionsChanged = hadWinter !== available;
+    hadWinter = available;
+    if (optionsChanged && theme === currentTheme()) dispatchEvent(new Event('site:theme'));
+    else applyTheme(theme);
+    clearTimeout(deadlineTimer);
+    if (winterAvailable()) deadlineTimer = setTimeout(restoreTheme, Math.min(2147483647, winterEnds - Date.now() + 10));
   }
   restoreTheme();
   addEventListener('storage', function (event) {
-    if (event.key === themeKey || event.key === null) restoreTheme();
+    if (event.key === themeKey || event.key === winterThemeKey || event.key === null) restoreTheme();
   });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) restoreTheme(); });
   addEventListener('pageshow', function (event) {
     if (event.persisted) restoreTheme();
   });
@@ -30,25 +75,34 @@
     var hdr = document.getElementById('hdr'), btn = document.getElementById('menuBtn'), menu = document.getElementById('siteMenu');
     if (!hdr || !btn || !menu || document.querySelector('.hdr-menu-fab')) return;
 
-    function themeButton(className, visibleLabel) {
-      var toggle = document.createElement('button');
-      toggle.type = 'button';
-      toggle.className = className;
-      toggle.setAttribute('aria-label', 'Светлая тема');
-      if (visibleLabel) toggle.textContent = 'Светлая тема';
-      function sync() { toggle.setAttribute('aria-pressed', String(lightTheme())); }
+    function themePicker(className) {
+      var label = document.createElement('label');
+      label.className = className;
+      var select = document.createElement('select');
+      select.setAttribute('aria-label', 'Тема сайта');
+      label.append(select);
+      function sync() {
+        var theme = currentTheme();
+        var options = themeOptions();
+        if (select.options.length !== options.length) {
+          select.replaceChildren.apply(select, options.map(function (value) {
+            return new Option(themeLabels[value], value);
+          }));
+        }
+        select.value = theme;
+        label.dataset.currentTheme = theme;
+        select.title = 'Тема сайта · ' + themeLabels[theme];
+      }
       sync();
       addEventListener('site:theme', sync);
-      toggle.addEventListener('click', function () {
-        applyTheme(!lightTheme());
-        try { localStorage.setItem(themeKey, lightTheme() ? 'light' : 'dark'); } catch (_) {}
-      });
-      return toggle;
+      select.addEventListener('change', function () { changeTheme(select.value); });
+      return label;
     }
-    var themeToggle = themeButton('hdr-theme', false);
-    themeToggle.title = 'Переключить тему';
-    btn.before(themeToggle);
-    menu.querySelector('.smenu-foot').append(themeButton('smenu-theme', true));
+    btn.before(themePicker('hdr-theme'));
+    var menuTheme = themePicker('smenu-theme');
+    menuTheme.prepend('Тема');
+    menu.querySelector('.smenu-foot').append(menuTheme);
+    d.dataset.seasonReady = '1';
 
     var mobile = matchMedia('(max-width: 860px), (pointer: coarse)');
     var quick = btn.cloneNode(true);
@@ -109,7 +163,7 @@
 
     // ---------------------------------------------------------- меню
     var closeBtn = menu.querySelector('.smenu-close'), back = null, hideT = 0;
-    function items() { return [].slice.call(menu.querySelectorAll('a[href], button')); }
+    function items() { return [].slice.call(menu.querySelectorAll('a[href], button, select')); }
     function open(e) {
       if (menuOpen) return;
       menuOpen = true; back = e.currentTarget; clearTimeout(hideT);
