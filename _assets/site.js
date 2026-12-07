@@ -2,7 +2,7 @@
 //  1. Яндекс.Метрика 110365930 - тот же счётчик и те же настройки, что на старом сайте («Сайт на Cloude Code»).
 //  2. Цели: window.acGoal(имя, затем) - reachGoal и переход после ответа Метрики (не дольше 600 мс).
 //     full_request  - отправлена заявка на анализ (форма на /analiz-osanki/, analiz.js);
-//     telegram_click - клик по любой ссылке на t.me (здесь, для всех страниц).
+//     telegram_click - переход в Telegram, кроме личной ссылки в авторской подписи.
 //  3. Плашки внизу экрана:
 //     - cookie (как на старом сайте, cookie-consent.js): до нажатия «Понятно», запоминается в localStorage;
 //     - «Сайт обновляется» - на живых страницах (на <html> нет класса dev-page), после первой прокрутки,
@@ -31,7 +31,7 @@
     if (then) setTimeout(go, 600); else go();
   };
   d.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href*="t.me/"]');
+    var a = e.target.closest && e.target.closest('a[href*="t.me/"]:not([data-author-telegram])');
     if (a) window.acGoal('telegram_click');
   }, true);
 
