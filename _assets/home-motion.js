@@ -87,7 +87,7 @@ if (!reduceMotion.matches) {
   prepareSectionWaves(reduceMotion);
   prepareSectionMotion();
   prepareObservation();
-  import('./3d/hero-scene.js?v=20261207-4').catch(() => {
+  import('./3d/hero-scene.js?v=20261207-5').catch(() => {
     root.classList.add('no-webgl', 'story-static');
     window.__reveal(true);
   });

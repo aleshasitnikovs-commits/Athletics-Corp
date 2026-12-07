@@ -14,29 +14,7 @@
   :where(#ac2027,.winter-top) .ny-intro header { position:relative; z-index:2; padding:24px clamp(16px,4vw,36px); }
   :where(#ac2027,.winter-top) .ny-intro h2 { font:400 clamp(1.7rem,5vw,3.35rem)/1.04 system-ui,sans-serif; letter-spacing:-.06em; text-wrap:balance; }
   :where(#ac2027,.winter-top) .ny-intro p { margin-top:12px; color:#ccd7f5; }
-  :where(#ac2027,.winter-top) :is(.ny-fir,.ny-toys,.ny-fruit) { position:absolute; pointer-events:none; }
-  :where(#ac2027,.winter-top) .ny-fir {
-    inset:-6px -24px auto auto;
-    width:clamp(128px,25%,240px);
-    height:96px;
-    transform:rotate(8deg);
-  }
-  :where(#ac2027,.winter-top) .ny-fir i {
-    display:block;
-    position:absolute;
-    top:20px;
-    right:0;
-    width:100%;
-    height:42px;
-    transform-origin:right center;
-    clip-path:polygon(0 53%,17% 36%,26% 27%,41% 15%,61% 7%,100% 0,100% 100%,74% 89%,52% 82%,27% 68%);
-    background:
-      linear-gradient(177deg,transparent 45%,#ad9062 49% 51%,transparent 55%),
-      repeating-linear-gradient(15deg,transparent 0 3px,#648c70 4px 5px,transparent 6px 8px),
-      repeating-linear-gradient(-15deg,#193a30 0 3px,#3c654f 4px 5px,#17392f 6px 8px);
-  }
-  :where(#ac2027,.winter-top) .ny-fir i:nth-child(2) { transform:rotate(-17deg) scale(.8); right:9%; }
-  :where(#ac2027,.winter-top) .ny-fir i:nth-child(3) { transform:rotate(22deg) scale(.87); top:12px; }
+  :where(#ac2027,.winter-top) :is(.ny-toys,.ny-fruit) { position:absolute; pointer-events:none; }
   :where(#ac2027,.winter-top) .ny-toys { inset:0 clamp(16px,5%,48px) auto auto; width:100px; height:108px; }
   :where(#ac2027,.winter-top) .ny-toy { position:absolute; display:block; top:58px; border-radius:50%; }
   :where(#ac2027,.winter-top) .ny-toy::before {
@@ -99,7 +77,6 @@
   :where(#ac2027,.winter-top) .ny-controls { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
   :where(#ac2027,.winter-top) fieldset { border:0; margin:0; padding:0; min-width:0; }
   :where(#ac2027,.winter-top) legend { font-weight:500; margin-bottom:6px; }
-  :where(#ac2027,.winter-top) .ny-result { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-top:14px; padding-top:14px; border-top:1px solid var(--border); }
   :where(#ac2027,.winter-top) .ny-result p { margin-top:4px; }
   :where(#ac2027,.winter-top) .ny-price { font-weight:500; }
   @media(max-width:470px) {
@@ -107,7 +84,6 @@
     :where(#ac2027,.winter-top) .ny-intro img { max-width:225px; margin-inline:auto; }
     :where(#ac2027,.winter-top) .ny-intro header { padding-top:0; }
     :where(#ac2027,.winter-top) .ny-toys { right:5px; transform:scale(.75); transform-origin:top right; }
-    :where(#ac2027,.winter-top) .ny-fir { transform:rotate(9deg) scale(.78); transform-origin:top right; }
     :where(#ac2027,.winter-top) .ny-fruit { inset:148px 4px auto auto; transform:scale(.65); transform-origin:top right; }
     :where(#ac2027,.winter-top) .ny-controls { grid-template-columns:1fr; }
   }
@@ -146,8 +122,9 @@
   overflow: hidden;
   pointer-events: none;
 }
-[data-site-theme="winter"] .winter-top .ny-fir { top: 5px; right: -14px; opacity: .82; }
 [data-site-theme="winter"] .winter-top .ny-toys { right: 4%; top: 12px; opacity: .95; }
+[data-site-theme="winter"]:not(.no-webgl) .home-opening:has(#cv.is-ready) .winter-top,
+[data-site-theme="winter"].home-intro-active .winter-top { display:none; }
 [data-site-theme="winter"] #ac2027 .ny-intro { margin-bottom: clamp(20px,4vw,36px); }
 [data-site-theme="winter"] #ac2027 .ny-intro h2 {
   font-family: var(--font-display);
@@ -155,7 +132,7 @@
   font-size: clamp(1.65rem,3.8vw,3.35rem);
 }
 [data-site-theme="winter"] #ac2027 .ny-intro img { display:block; }
-[data-site-theme="winter"] #ac2027 .ny-result { border-color: var(--line); padding-block-start: 18px; }
+
 [data-site-theme="winter"] #ac2027 fieldset label {
   display: flex;
   align-items: center;
@@ -172,6 +149,34 @@
 [data-site-theme="winter"] #ac2027 legend { color:var(--mute); margin-bottom:4px; }
 [data-site-theme="winter"] #ac2027 .ny-result h3 { margin-bottom:6px; }
 [data-site-theme="winter"] #ac2027 .ny-result [data-ny-copy] { color:var(--mute); }
+[data-site-theme="winter"] .ny-result { margin-top:clamp(22px,4vw,36px); }
+[data-site-theme="winter"] .ny-postcard {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(110px,.32fr);
+  overflow:hidden;
+  background:linear-gradient(130deg,#fff,#edf2ff);
+  border:1px solid var(--winter-line);
+  border-radius:6px;
+}
+[data-site-theme="winter"] .ny-postcard-copy { padding:clamp(16px,4vw,40px); }
+[data-site-theme="winter"] .ny-postcard-copy .home-kicker { color:var(--winter-action); margin:0 0 11px; }
+[data-site-theme="winter"] .ny-postcard-copy .ny-price { margin-top:12px; color:var(--winter-action); }
+[data-site-theme="winter"] .ny-postcard-art {
+  display:flex;
+  align-items:flex-end;
+  justify-content:flex-end;
+  padding:clamp(12px,2.4vw,26px);
+  color:#edf2ff;
+  border-inline-start:1px dashed #c3d1ff80;
+  background:
+    radial-gradient(circle at 96% 14%,transparent 24%,#c2d5ff3a 25%,transparent 26%,transparent 38%,#c2d5ff3a 39%,transparent 40%,transparent 52%,#c2d5ff40 53%,transparent 54%),
+    linear-gradient(150deg,#314ad0,#10204c 88%);
+  font:430 clamp(1.05rem,3vw,2.45rem)/1 var(--font-display);
+  font-variant-numeric:tabular-nums;
+}
+[data-site-theme="winter"] .ny-result-actions { display:flex; flex-wrap:wrap; gap:9px; margin-top:12px; }
+[data-site-theme="winter"] .ny-save:not([hidden]) { color:var(--winter-action); background:transparent; cursor:pointer; }
+[data-site-theme="winter"] .ny-save[hidden] { display:none; }
 [data-site-theme="winter"] :is(#today,#contact,#novyy-god) {
   background: linear-gradient(125deg, transparent 36%, var(--winter-highlight) 100%);
 }
@@ -190,8 +195,8 @@
     transform: translateX(-50%);
     mask-image: radial-gradient(ellipse 52% 52%, #000 62%, transparent 98%);
   }
-  [data-site-theme="winter"] .winter-top .ny-fir { top: 0; opacity: .65; }
-  [data-site-theme="winter"] .winter-top .ny-toys { right: 4px; top: 0; transform: scale(.62); transform-origin: top right; }
+  [data-site-theme="winter"] .winter-top .ny-toys { right: 12px; top: 42%; transform: scale(.62); transform-origin: top right; }
+  [data-site-theme="winter"] .winter-top .ny-toy-silver { display:none; }
 }
 @media (max-width: 470px) {
   [data-site-theme="winter"] #ac2027 .ny-intro img { max-width:225px; }
@@ -216,4 +221,6 @@
   [data-site-theme="winter"] #ac2027 .ny-intro img { max-width:min(100%,240px); }
   [data-site-theme="winter"] #ac2027 .ny-intro header { padding-bottom:0; }
   [data-site-theme="winter"] #ac2027 .ny-fruit { inset:158px 4px auto auto; }
+  [data-site-theme="winter"] .ny-postcard { grid-template-columns:minmax(0,1fr) 65px; }
+  [data-site-theme="winter"] .ny-postcard-art { padding:8px; }
 }
