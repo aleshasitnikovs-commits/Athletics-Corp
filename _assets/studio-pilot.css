@@ -36,3 +36,51 @@
 @media (prefers-reduced-motion: reduce) {
   .studio-landing .btn { transition: none; }
 }
+
+/* Фирменные цвета XSBody используются только в блоке кейса. */
+.studio-case.studio-case-feature {
+  grid-template-columns: minmax(0, 1fr) minmax(0, .92fr);
+  align-items: stretch;
+  gap: 0;
+  max-width: none;
+  padding: 0;
+  border-inline-start-color: #db3c8e;
+}
+.studio-case-copy {
+  align-self: center;
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  padding: clamp(20px, 4vw, 46px);
+}
+.studio-case-copy .studio-case-name {
+  font: 440 clamp(1.48rem, 3.2vw, 2.45rem)/1.16 var(--font-display);
+  letter-spacing: -.04em;
+}
+.studio-case-copy p { max-width: 39ch; font-size: clamp(.98rem, 1.4vw, 1.15rem); line-height: 1.6; }
+.studio-landing .studio-case-copy .btns { margin-top: 6px; }
+.studio-case-brand {
+  position: relative;
+  min-inline-size: 0;
+  min-block-size: clamp(210px, 22vw, 285px);
+  overflow: hidden;
+  background: linear-gradient(138deg, #fff 8%, #f4abc4);
+  border-inline-start: 1px solid var(--line);
+}
+.studio-case-brand img {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 94%;
+  height: auto;
+  transform: translate(-50%, -50%);
+}
+@media (max-width: 625px) {
+  .studio-case.studio-case-feature { grid-template-columns: minmax(0, 1fr); }
+  .studio-case-brand {
+    order: -1;
+    min-block-size: 0;
+    aspect-ratio: 1.65;
+    border-inline-start: 0;
+    border-bottom: 1px solid var(--line);
+  }
+}
