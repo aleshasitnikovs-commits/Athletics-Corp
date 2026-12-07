@@ -4,8 +4,6 @@
 .studio-steps { margin: 0; padding-inline-start: 1.25em; color: var(--soft); line-height: 1.6; }
 .studio-steps li + li { margin-top: .55em; }
 .studio-section { margin-top: clamp(42px, 6vw, 78px); padding-top: var(--sp-6); border-top: 1px solid var(--line); scroll-margin-top: 94px; }
-.studio-landing .studio-case h2 { margin: 0; }
-.studio-landing .studio-case p { margin: 0; }
 .studio-landing .studio-section .btns { margin-top: var(--sp-5); }
 .studio-section > h2 { margin: 0; font-size: clamp(1.2rem, 2.3vw, 1.7rem); }
 .studio-contact-help { max-width: 62ch; color: var(--soft); margin: var(--sp-3) 0; }
@@ -37,50 +35,83 @@
   .studio-landing .btn { transition: none; }
 }
 
-/* Фирменные цвета XSBody используются только в блоке кейса. */
-.studio-case.studio-case-feature {
-  grid-template-columns: minmax(0, 1fr) minmax(0, .92fr);
-  align-items: stretch;
-  gap: 0;
-  max-width: none;
-  padding: 0;
-  border-inline-start-color: #db3c8e;
+/* Фирменный акцент XSBody используется в шапке кейса. */
+.studio-case-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-inline-start: clamp(14px, 2.4vw, 26px);
+  border-inline-start: 2px solid #db3c8e;
 }
 .studio-case-copy {
-  align-self: center;
   display: grid;
-  justify-items: start;
-  gap: 12px;
-  padding: clamp(20px, 4vw, 46px);
+  gap: 10px;
 }
+.studio-case-copy .studio-case-label { color: var(--soft); }
 .studio-case-copy .studio-case-name {
-  font: 440 clamp(1.48rem, 3.2vw, 2.45rem)/1.16 var(--font-display);
+  margin: 0;
+  font: 440 clamp(1.65rem, 3.8vw, 3.05rem)/1.1 var(--font-display);
   letter-spacing: -.04em;
 }
-.studio-case-copy p { max-width: 39ch; font-size: clamp(.98rem, 1.4vw, 1.15rem); line-height: 1.6; }
-.studio-landing .studio-case-copy .btns { margin-top: 6px; }
+.studio-case-copy p { margin: 0; max-width: 54ch; color: var(--soft); line-height: 1.6; }
 .studio-case-brand {
   position: relative;
-  min-inline-size: 0;
-  min-block-size: clamp(210px, 22vw, 285px);
+  flex: 0 0 clamp(80px, 12vw, 150px);
+  aspect-ratio: 1.72;
   overflow: hidden;
-  background: linear-gradient(138deg, #fff 8%, #f4abc4);
-  border-inline-start: 1px solid var(--line);
+  background: #f5eef2;
+  border-radius: 2px;
 }
 .studio-case-brand img {
   position: absolute;
   inset: 50% auto auto 50%;
-  width: 94%;
+  width: 120%;
+  max-width: none;
   height: auto;
   transform: translate(-50%, -50%);
 }
+.studio-case-media {
+  display: grid;
+  grid-template-columns: minmax(0, .32fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(12px, 2vw, 24px);
+  margin-top: var(--sp-6);
+}
+.studio-case-media figure { margin: 0; }
+.studio-case-media :is(img, video) {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+.studio-case-media video { background: #100e11; aspect-ratio: 9 / 16; }
+.studio-case-player { position: relative; }
+.studio-case-play:not([hidden]) {
+  position: absolute;
+  inset: auto auto 14px 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 2px;
+  color: #141216;
+  background: #f5eef2;
+  font: 550 .9rem/1.2 var(--font-text);
+  cursor: pointer;
+}
+.studio-case-play::before {
+  content: '';
+  border-block: 5px solid transparent;
+  border-inline-start: 8px solid currentColor;
+}
+.studio-case-play:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.studio-case-media figcaption { margin-top: 8px; color: var(--soft); font-size: .86rem; line-height: 1.4; }
 @media (max-width: 625px) {
-  .studio-case.studio-case-feature { grid-template-columns: minmax(0, 1fr); }
-  .studio-case-brand {
-    order: -1;
-    min-block-size: 0;
-    aspect-ratio: 1.65;
-    border-inline-start: 0;
-    border-bottom: 1px solid var(--line);
-  }
+  .studio-case-header { align-items: start; }
+  .studio-case-media { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .studio-case-film { width: min(100%, 290px); }
 }

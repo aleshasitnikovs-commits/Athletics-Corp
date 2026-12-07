@@ -47,7 +47,7 @@
 <link rel="stylesheet" href="../_assets/tokens.css">
 <link rel="stylesheet" href="../_assets/page.css">
 <link rel="stylesheet" href="../_assets/studio-case.css?v=1">
-<link rel="stylesheet" href="../_assets/studio-pilot.css?v=20261207-2">
+<link rel="stylesheet" href="../_assets/studio-pilot.css?v=20261207-3">
 <link rel="stylesheet" href="../_assets/header.css?v=20261130-1">
 <script src="../_assets/header.js?v=20261130-1"></script>
 <script src="../_assets/site.js"></script>
@@ -113,17 +113,37 @@
   </div>
 
   <section class="studio-section" id="case" aria-labelledby="studio-case-title">
-    <div class="studio-case studio-case-feature">
+    <header class="studio-case-header">
       <div class="studio-case-copy">
         <span class="studio-case-label">Кейс внедрения</span>
         <h2 class="studio-case-name" id="studio-case-title">XSBody Варшавская</h2>
-        <p>В студии XSBody на Варшавской внедрили анализ осанки и обучили команду.</p>
-        <div class="btns"><a class="btn" href="#pilot">Обсудить пилот</a></div>
+        <p>Внедрили анализ осанки и провели практическое обучение для команды студии.</p>
       </div>
       <div class="studio-case-brand">
         <img src="../_assets/img/xsbody-logo-color.png" width="1001" height="1000" alt="" loading="lazy" decoding="async">
       </div>
+    </header>
+    <div class="studio-case-media">
+      <figure class="studio-case-film">
+        <div class="studio-case-player">
+          <video width="540" height="960" controls playsinline preload="none" poster="../_assets/img/xsbody-case/training-poster.webp" aria-labelledby="studio-case-film-caption">
+            <source src="../_assets/img/xsbody-case/training.mp4" type="video/mp4">
+            <a href="../_assets/img/xsbody-case/training.mp4">Смотреть фрагменты обучения</a>
+          </video>
+          <button type="button" class="studio-case-play" hidden>Смотреть видео</button>
+        </div>
+        <figcaption id="studio-case-film-caption">Фрагменты обучения · 27 сек.</figcaption>
+        <a class="studio-link" href="../_assets/img/xsbody-case/training.mp4" data-case-video-fallback hidden>Открыть видео отдельно</a>
+      </figure>
+      <figure>
+        <img src="../_assets/img/xsbody-case/training-team-large.webp"
+             srcset="../_assets/img/xsbody-case/training-team-small.webp 760w, ../_assets/img/xsbody-case/training-team-large.webp 1440w"
+             sizes="(max-width: 625px) calc(100vw - 32px), (max-width: 1180px) 68vw, 810px"
+             width="1440" height="810" loading="lazy" decoding="async" alt="Участники обучения с сертификатами в студии XSBody">
+        <figcaption>Участники обучения в XSBody Варшавская</figcaption>
+      </figure>
     </div>
+    <div class="btns"><a class="btn" href="#pilot">Обсудить пилот</a></div>
   </section>
 
   <section class="studio-section" id="pilot" aria-labelledby="studio-pilot-title">
@@ -157,5 +177,18 @@
   <span class="contacts"><a href="https://t.me/athleticscorpmsc" target="_blank" rel="noopener">Telegram</a><a href="mailto:ac@athleticscorp.ru">ac@athleticscorp.ru</a></span>
 </footer>
 <script type="module" src="../_assets/studio-pilot.js?v=20261207-1"></script>
+<script type="module">
+  const film = document.querySelector('.studio-case-film');
+  const player = film.querySelector('video');
+  const play = film.querySelector('button');
+  player.controls = false;
+  play.hidden = false;
+  play.addEventListener('click', () => {
+    player.controls = true;
+    play.hidden = true;
+    player.focus();
+    player.play().catch(() => { film.querySelector('[data-case-video-fallback]').hidden = false; });
+  }, { once: true });
+</script>
 </body>
 </html>
