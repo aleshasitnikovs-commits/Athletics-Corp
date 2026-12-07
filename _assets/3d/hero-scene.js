@@ -8,14 +8,14 @@
 // GLTFLoader — единственное реальное изменение в использовании API ниже.
 import * as THREE from 'three';
 import { GLTFLoader } from '../vendor/three/loaders/GLTFLoader.js';
-import * as HUMAN from './human-points.js?v=20261207-2';
-import {winterFlake} from './winter-details.js?v=20261207-1';
+import * as HUMAN from './human-points.js?v=20261207-3';
+import {winterFlake} from './winter-details.js?v=20261207-2';
 
 const winter = document.documentElement.dataset.siteTheme === 'winter';
 const darkClear = winter ? 0x080f24 : 0x0a0a08;
-const lightClear = winter ? 0xf4f7ff : 0xffffff;
+const lightClear = winter ? 0xf3f6ff : 0xffffff;
 const darkInk = winter ? [8, 15, 36] : [10, 10, 8];
-const lightInk = winter ? [244, 247, 255] : [255, 255, 255];
+const lightInk = winter ? [243, 246, 255] : [255, 255, 255];
 
 /* ---------- человек: какой и как ----------
    20.10: вместо Xbot - нейтральная модель _assets/3d/human.glb (ходьба и стояние из CMU) через
@@ -294,8 +294,10 @@ var HW=new Float32Array(NH*3),HL=new Float32Array(NH),HYN=new Float32Array(NH);
 var model,mixer,acts={},meshes=[],S=1,FOOTY=0,feet=[];
 /* новый человек: модуль, пол стояния/ходьбы (FOOTY для каждого клипа), точки интро выключены */
 var HUM=null,FOOTY_I=0,FOOTY_W=0,mainOff=false;
+var winterIntroPalette;
 function syncTheme(){
- var paper=embedded&&document.documentElement.dataset.siteTheme==='light';
+ winterIntroPalette=winter&&homeIntroActive();
+ var paper=embedded&&(document.documentElement.dataset.siteTheme==='light'||(winter&&!winterIntroPalette));
  R.setClearColor(paper ? lightClear : darkClear,1);
  MAT.uniforms.paper.value=Number(paper);
  MAT.uniforms.logoCol.value.copy(tokenRGB('--c-logo',paper?'#DDA74F':'#F2F0EB'));
@@ -546,6 +548,7 @@ function frame(){
  var heroK=sm(HERO0,HERO0+1.6,T);
  /* шапка и заголовок: проявляются, когда логотип ушёл в человека (человек собран к 7.4) */
  if(T>=REVEAL_T&&window.__reveal)window.__reveal(false);
+ if(winter&&winterIntroPalette!==homeIntroActive())syncTheme();
  if(embedded&&fullscreenIntro!==homeIntroActive())resize();
  if(panoramic&&startedHomeIntro){
   var nextBlend=sm(REVEAL_T,END,T);

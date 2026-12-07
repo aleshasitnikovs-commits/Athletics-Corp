@@ -113,13 +113,13 @@
   }
 
 [data-site-theme="winter"] .home {
-  --winter-highlight: #465fff25;
+  --winter-highlight: #c4d2ff55;
   background:
-    radial-gradient(ellipse 52% 32rem at 91% 0%, #2c449c35, transparent 80%),
-    radial-gradient(ellipse 45% 28rem at 9% 92%, #23386530, transparent 82%);
+    radial-gradient(ellipse 52% 32rem at 91% 0%, #c1d2ff65, transparent 80%),
+    radial-gradient(ellipse 45% 28rem at 9% 92%, #fff8f28f, transparent 82%);
 }
-[data-site-theme="winter"] .home-scene::after { background: none; }
-[data-site-theme="winter"] .home-scene img { content: url("img/new-year/walk-dark.webp"); mask-image: radial-gradient(ellipse 42% 52%, #000 61%, transparent 100%); }
+[data-site-theme="winter"].home-intro-active :is(body,.home,.home-opening) { background:#080f24; }
+[data-site-theme="winter"] .home-scene img { content: url("img/new-year/walk-light.webp?v=2"); mask-image: radial-gradient(ellipse 42% 52%, #000 61%, transparent 100%); }
 [data-site-theme="winter"] .home-panoramic .home-stage .home-scene img {
   inset: 50% 0 auto auto;
   height: auto;
@@ -129,8 +129,9 @@
 }
 [data-site-theme="winter"] .home-hero .home-kicker { color: var(--on-surface); }
 [data-site-theme="winter"] .winter-hero-action { margin-top: 12px; }
-[data-site-theme="winter"] .winter-hero-action .home-button.is-primary { gap: 7px; background: #4559dc; border-color: #4559dc; color: #fff; }
-[data-site-theme="winter"] .winter-hero-action .home-button:hover { background: #354ac8; border-color: #354ac8; }
+[data-site-theme="winter"] .winter-hero-action .home-button.is-primary,
+[data-site-theme="winter"] #ac2027 .home-button.is-primary { gap:7px; background:var(--winter-action); border-color:var(--winter-action); color:#fff; }
+[data-site-theme="winter"] :is(.winter-hero-action,#ac2027) .home-button.is-primary:hover { background:#2339b2; border-color:#2339b2; }
 [data-site-theme="winter"] .winter-replay:not([hidden]) {
   display: inline-flex; align-items: center; min-height: 44px;
   padding: 4px 12px; color: var(--mute); font: inherit; background: transparent; border: 0;
@@ -145,8 +146,8 @@
   overflow: hidden;
   pointer-events: none;
 }
-[data-site-theme="winter"] .winter-top .ny-fir { top: 5px; right: -14px; opacity: .8; }
-[data-site-theme="winter"] .winter-top .ny-toys { right: 4%; top: 12px; opacity: .9; }
+[data-site-theme="winter"] .winter-top .ny-fir { top: 5px; right: -14px; opacity: .82; }
+[data-site-theme="winter"] .winter-top .ny-toys { right: 4%; top: 12px; opacity: .95; }
 [data-site-theme="winter"] #ac2027 .ny-intro { margin-bottom: clamp(20px,4vw,36px); }
 [data-site-theme="winter"] #ac2027 .ny-intro h2 {
   font-family: var(--font-display);
@@ -158,10 +159,16 @@
 [data-site-theme="winter"] #ac2027 fieldset label {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   min-height: 44px;
+  padding: 5px 12px;
+  border: 1px solid var(--winter-line);
+  border-radius: 4px;
+  background: #ffffffa6;
 }
-[data-site-theme="winter"] #ac2027 input { accent-color: #7185fc; }
+[data-site-theme="winter"] #ac2027 fieldset label + label { margin-top: 6px; }
+[data-site-theme="winter"] #ac2027 fieldset label:has(input:checked) { border-color:#7286df; background:#e9eeff; }
+[data-site-theme="winter"] #ac2027 input { accent-color:var(--winter-action); }
 [data-site-theme="winter"] #ac2027 legend { color:var(--mute); margin-bottom:4px; }
 [data-site-theme="winter"] #ac2027 .ny-result h3 { margin-bottom:6px; }
 [data-site-theme="winter"] #ac2027 .ny-result [data-ny-copy] { color:var(--mute); }
@@ -172,6 +179,10 @@
   background: radial-gradient(ellipse at 18% 80%,var(--winter-highlight),transparent 54%);
 }
 @media (max-width: 860px) {
+  [data-site-theme="winter"]:not(.home-intro-active) .home-motion .home-scene::after { background:none; }
+  [data-site-theme="winter"]:not(.home-intro-active) .home-motion .home-scene canvas {
+    mask-image:linear-gradient(180deg,transparent,#000 9% 85%,transparent);
+  }
   [data-site-theme="winter"] .home-scene img {
     inset-inline: 50% auto;
     width: auto;
@@ -188,9 +199,21 @@
 
 .has-season-scene:not([data-site-theme="winter"]) :is(.winter-top,.winter-hero-action,#novyy-god) { display:none; }
 [data-site-theme="winter"] .home-opening {
-  background: radial-gradient(ellipse 72% 31rem at 76% 10%,#212e6836,transparent 82%);
+  background: radial-gradient(ellipse 55% 26rem at 78% 6%,#d1dcff85,transparent 83%);
 }
 [data-site-theme="winter"] #ac2027 .ny-intro {
-  background: radial-gradient(ellipse at 43% 38%,#142454,transparent 68%),var(--winter-surface);
-  border-block: 1px solid var(--winter-line);
+  gap: clamp(14px, 4vw, 46px);
+  padding: clamp(14px, 3vw, 32px);
+  background: linear-gradient(125deg,#fff,#eaf0ff 75%,#e0e9ff);
+  border: 1px solid var(--winter-line);
+  border-radius: 8px;
+  color: var(--winter-fg);
+}
+[data-site-theme="winter"] #ac2027 .ny-intro header { padding-inline: 0; }
+[data-site-theme="winter"] #ac2027 .ny-intro p { color:var(--winter-soft); }
+[data-site-theme="winter"] #ac2027 .ny-intro img { border-radius:4px; box-shadow:0 12px 30px #152b5629; }
+@media (max-width: 470px) {
+  [data-site-theme="winter"] #ac2027 .ny-intro img { max-width:min(100%,240px); }
+  [data-site-theme="winter"] #ac2027 .ny-intro header { padding-bottom:0; }
+  [data-site-theme="winter"] #ac2027 .ny-fruit { inset:158px 4px auto auto; }
 }

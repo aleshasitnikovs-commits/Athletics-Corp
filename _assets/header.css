@@ -175,19 +175,20 @@ html.hdr-solid:not([data-header="line"]) .hdr-in::before{-webkit-backdrop-filter
 
 /* Новогодняя тема использует общие роли цвета, включая страницы без tokens.css. */
 :root[data-site-theme="winter"]{
- --winter-surface:#080f24;--winter-fg:#edf2ff;--winter-soft:#ced9f3;--winter-muted:#a4b4d8;
- --winter-line:#8299d145;--winter-line-strong:#91a7df75;--winter-accent:#aebeff;
+ --winter-surface:#f3f6ff;--winter-fg:#151d38;--winter-soft:#344565;--winter-muted:#4f6080;
+ --winter-line:#29498a2b;--winter-line-strong:#29498a66;--winter-accent:#354dc7;
+ --winter-action:#3048c7;--winter-scene:#101c38;
  --surface:var(--winter-surface);--on-surface:var(--winter-fg);
  --bg:var(--winter-surface);--fg:var(--winter-fg);--ink:var(--winter-fg);
  --soft:var(--winter-soft);--mute:var(--winter-muted);
  --line:var(--winter-line);--line-2:var(--winter-line-strong);
  --mark:var(--winter-accent);--brass:var(--winter-accent);--c-logo:#586cff;
- --hdr-bg:#0d1630ed;--hdr-nav:#c1ceec;
- color-scheme:dark;
+ --hdr-bg:#f8faffef;--hdr-nav:#344565;
+ color-scheme:light;
 }
 [data-site-theme="winter"]:not([data-theme="stat"]) body{
- background-image:radial-gradient(ellipse 75% 29rem at 91% 0%,#283e852e,transparent 78%),
-                  radial-gradient(ellipse 54% 37rem at 8% 98%,#263d6e22,transparent 80%);
+ background-image:radial-gradient(ellipse 62% 34rem at 92% 1%,#bccfff59,transparent 78%),
+                  radial-gradient(ellipse 64% 38rem at 4% 98%,#fffaf5b3,transparent 80%);
 }
 [data-site-theme="winter"] :is(.hdr,.hdr-menu-fab,.smenu){color:var(--fg)}
 [data-site-theme="winter"] :is(.hdr-menu-fab,.smenu){background:var(--bg)}
@@ -195,15 +196,22 @@ html.hdr-solid:not([data-header="line"]) .hdr-in::before{-webkit-backdrop-filter
 [data-site-theme="winter"].hdr-solid:not([data-header="line"]) .hdr-in::before,
 [data-site-theme="winter"][data-header="line"] .hdr-in::before,
 [data-site-theme="winter"] .hdr-in::before{background:var(--hdr-bg)}
-[data-site-theme="winter"] :is(.hdr-logo,.hdr-menu-fab) img{filter:brightness(.9) sepia(1) hue-rotate(186deg) saturate(2.2)}
-[data-site-theme="winter"] .hdr .hdr-cta{background:var(--fg);color:var(--bg)}
+[data-site-theme="winter"] :is(.hdr-logo,.hdr-menu-fab) img{filter:brightness(0) saturate(100%) invert(25%) sepia(89%) saturate(1863%) hue-rotate(225deg) brightness(90%)}
+[data-site-theme="winter"] .hdr .hdr-cta{background:var(--winter-action);color:#fff}
 [data-site-theme="winter"] :is(.hdr-nav a,.smenu-nav a[aria-current] span,.smenu-foot){color:var(--soft)}
 [data-site-theme="winter"] :is(.hdr-nav a:hover,.hdr-nav a[aria-current],.smenu-nav a:hover span,.smenu-foot a:hover){color:var(--fg)}
 [data-site-theme="winter"] :is(.catalog-exhibit-stage,.studio-case-dialog){background:var(--bg)}
-[data-site-theme="winter"]:not([data-theme="stat"]) .catalog-exhibit-stage{
- background:radial-gradient(ellipse at 70% 35%,#182b5838,transparent 76%),var(--bg);
+[data-site-theme="winter"]:not([data-theme="stat"]) :is(.catalog-exhibit-stage,.catalog-detail .stage[data-obj]){
+ background:radial-gradient(ellipse at 68% 32%,#253862,transparent 80%),var(--winter-scene);
+ border-radius:4px;
 }
+[data-site-theme="winter"]:not([data-theme="stat"]) :is(.catalog-exhibit-stage,.catalog-detail .stage)[data-obj="stat"],
+[data-site-theme="winter"]:not([data-theme="stat"]) .catalog-exhibit-stage:has([data-obj="stat"]){background:#f2f0eb}
 [data-site-theme="winter"]:not([data-theme="stat"]) .stage[data-obj] img.static{mix-blend-mode:screen}
+[data-site-theme="winter"] .catalog-exhibit-stage .stage[data-obj="spine"] img.static{filter:brightness(1.3) contrast(1.08)}
+[data-site-theme="winter"] .catalog-exhibit[data-stage="paused"] :is(.catalog-card-copy,.catalog-stage){color:var(--mute)}
+[data-site-theme="winter"] :is(.landing,.studio-section) .btn:not(.ghost){background:var(--winter-action);border-color:var(--winter-action);color:#fff}
 [data-site-theme="winter"] :is(.btn.ghost,.doc a,.check a){border-color:var(--line-2);text-decoration-color:var(--line-2)}
-[data-site-theme="winter"] #acBar .row{background:#0b1429f5;border-color:var(--line)}
+[data-site-theme="winter"] #acBar .row{background:#f8fafff5;border-color:var(--line)}
 [data-site-theme="winter"] #acBar,[data-site-theme="winter"] #acBar .x{color:var(--soft)}
+[data-site-theme="winter"] #acBar :is(a,.ok,.x:hover){color:var(--fg);border-color:var(--line-2)}

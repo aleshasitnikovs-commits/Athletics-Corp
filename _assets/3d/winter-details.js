@@ -26,14 +26,17 @@ export function attachWinterHat(THREE, scene, mesh, placement) {
   }
 
   const anchor = crown.getCenter(new THREE.Vector3());
-  anchor.y = top - .058;
+  const crownSize = crown.getSize(new THREE.Vector3());
+  const brimX = THREE.MathUtils.clamp((crownSize.x * .5 + .01) / .106, .86, 1.02);
+  const brimZ = THREE.MathUtils.clamp((crownSize.z * .5 + .01) / .118, .88, 1.04);
+  anchor.y = top - .044;
   head.worldToLocal(anchor);
   const rest = head.getWorldQuaternion(new THREE.Quaternion()).invert();
   const facing = new THREE.Quaternion(), heading = new THREE.Quaternion();
   const translation = new THREE.Vector3(), scale = new THREE.Vector3();
   const group = new THREE.Group();
-  const red = new THREE.MeshPhongMaterial({color:0xc82445, shininess:16});
-  const fur = new THREE.MeshPhongMaterial({color:0xf4f0e9, shininess:5});
+  const red = new THREE.MeshPhongMaterial({color:0xc02440, shininess:10});
+  const fur = new THREE.MeshPhongMaterial({color:0xfff6e8, shininess:4});
   const profile = [[.106,0],[.103,.034],[.086,.072],[.067,.109],[.046,.137],[.024,.152],[0,.16]]
     .map(([r,y]) => new THREE.Vector2(r,y));
   const fabric = new THREE.LatheGeometry(profile, 24);
@@ -64,7 +67,7 @@ export function attachWinterHat(THREE, scene, mesh, placement) {
       placement.decompose(translation, heading, scale);
       head.getWorldQuaternion(facing);
       group.quaternion.copy(heading).multiply(facing).multiply(rest);
-      group.scale.copy(scale);
+      group.scale.set(scale.x * brimX, scale.y, scale.z * brimZ);
     },
   };
 }

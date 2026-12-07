@@ -173,8 +173,8 @@ async function init() {
   addEventListener('scroll', () => { if (idle) { idle = false; wake(); } }, { passive: true });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); });
   function syncTheme() {
-    const light = !capture && root.dataset.siteTheme === 'light';
     const winter = root.dataset.siteTheme === 'winter';
+    const light = !capture && (root.dataset.siteTheme === 'light' || winter);
     renderer.setClearColor(light ? 0xffffff : 0x0a0a08, capture || winter ? 0 : 1);
     mat.uniforms.uBg.value.set(light ? 1 : 10 / 255, light ? 1 : 10 / 255, light ? 1 : 8 / 255);
     mat.uniforms.uLight.value = Number(light);

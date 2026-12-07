@@ -17,7 +17,7 @@
 // матрица placement (как в CPU-скиннинге сцены: x*S, (y-footY)*S, z*S, поворот, сдвиг).
 // CPU не трогает точки ни в одном кадре.
 import * as THREE from 'three';
-import {winterFlake, attachWinterHat} from './winter-details.js?v=20261207-1';
+import {winterFlake, attachWinterHat} from './winter-details.js?v=20261207-2';
 import { GLTFLoader } from '../vendor/three/loaders/GLTFLoader.js';
 
 // Пресеты материала (из лаборатории). Форма, свет и поведение - общие.
@@ -215,7 +215,9 @@ export async function init(cfg) {
         float mx = smoothstep(maskRect.x - 60.0, maskRect.x, gl_FragCoord.x) * (1.0 - smoothstep(maskRect.z, maskRect.z + 60.0, gl_FragCoord.x));
         float my = smoothstep(maskRect.y - 60.0, maskRect.y, gl_FragCoord.y) * (1.0 - smoothstep(maskRect.w, maskRect.w + 60.0, gl_FragCoord.y));
         vec3 ink = toSRGB(vColor)${winter ? " * vec3(.82,.92,1.)" : ""};
-        vec3 graphite = mix(vec3(.73,.71,.66), vec3(.14,.13,.11), ink);
+        vec3 graphite = ${winter
+          ? 'mix(vec3(.60,.69,.83), vec3(.12,.22,.40), dot(ink,vec3(.2126,.7152,.0722)))'
+          : 'mix(vec3(.73,.71,.66), vec3(.14,.13,.11), ink)'};
         outColor = vec4(mix(ink, graphite, uLight), vA * flake * mix(1.0, 0.1, mx * my * maskOn)); }`,
     transparent: true, depthTest: true, depthWrite: true,
   });
