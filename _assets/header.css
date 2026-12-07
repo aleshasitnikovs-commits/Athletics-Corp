@@ -175,6 +175,8 @@ html.hdr-solid:not([data-header="line"]) .hdr-in::before{-webkit-backdrop-filter
 
 /* Новогодняя тема использует общие роли цвета, включая страницы без tokens.css. */
 :root[data-site-theme="winter"]{
+ --winter-fir:url("img/new-year/fir-ornaments.webp?v=1");
+ --winter-fir-close:url("img/new-year/fir-cone.webp?v=1");
  --winter-surface:#f3f6ff;--winter-fg:#151d38;--winter-soft:#344565;--winter-muted:#4f6080;
  --winter-line:#29498a2b;--winter-line-strong:#29498a66;--winter-accent:#354dc7;
  --winter-action:#3048c7;--winter-scene:#101c38;
@@ -215,3 +217,31 @@ html.hdr-solid:not([data-header="line"]) .hdr-in::before{-webkit-backdrop-filter
 [data-site-theme="winter"] #acBar .row{background:#f8fafff5;border-color:var(--line)}
 [data-site-theme="winter"] #acBar,[data-site-theme="winter"] #acBar .x{color:var(--soft)}
 [data-site-theme="winter"] #acBar :is(a,.ok,.x:hover){color:var(--fg);border-color:var(--line-2)}
+[data-site-theme="winter"] body:has(:is(.catalog-intro,.landing-intro,main>#s01))::before{
+ content:"";
+ position:absolute;
+ inset:0 0 auto auto;
+ width:clamp(170px,29vw,490px);
+ height:clamp(90px,18vw,290px);
+ background:var(--winter-fir) left top / 126% auto no-repeat;
+ background-position:0 -38px;
+ opacity:.87;
+ pointer-events:none;
+}
+[data-site-theme="winter"] .ftr::before{
+ content:"";
+ flex:0 0 100%;
+ height:36px;
+ background:var(--winter-fir-close) right -18px / auto 78px no-repeat;
+ opacity:.77;
+ pointer-events:none;
+}
+@media(max-width:600px){
+ [data-site-theme="winter"] body:has(:is(.catalog-intro,.landing-intro,main>#s01))::before{
+  width:129px;
+  height:90px;
+  background-size:155% auto;
+  background-position:0 -22px;
+  opacity:.75;
+ }
+}

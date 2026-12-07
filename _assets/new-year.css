@@ -1,5 +1,5 @@
 
-  :where(#ac2027,.winter-top) .ny-intro {
+  :where(#ac2027) .ny-intro {
     position:relative;
     isolation:isolate;
     overflow:hidden;
@@ -10,14 +10,14 @@
     color:#edf2ff;
     margin-bottom:18px;
   }
-  :where(#ac2027,.winter-top) .ny-intro img { display:block; width:100%; height:auto; }
-  :where(#ac2027,.winter-top) .ny-intro header { position:relative; z-index:2; padding:24px clamp(16px,4vw,36px); }
-  :where(#ac2027,.winter-top) .ny-intro h2 { font:400 clamp(1.7rem,5vw,3.35rem)/1.04 system-ui,sans-serif; letter-spacing:-.06em; text-wrap:balance; }
-  :where(#ac2027,.winter-top) .ny-intro p { margin-top:12px; color:#ccd7f5; }
-  :where(#ac2027,.winter-top) :is(.ny-toys,.ny-fruit) { position:absolute; pointer-events:none; }
-  :where(#ac2027,.winter-top) .ny-toys { inset:0 clamp(16px,5%,48px) auto auto; width:100px; height:108px; }
-  :where(#ac2027,.winter-top) .ny-toy { position:absolute; display:block; top:58px; border-radius:50%; }
-  :where(#ac2027,.winter-top) .ny-toy::before {
+  :where(#ac2027) .ny-intro img { display:block; width:100%; height:auto; }
+  :where(#ac2027) .ny-intro header { position:relative; z-index:2; padding:24px clamp(16px,4vw,36px); }
+  :where(#ac2027) .ny-intro h2 { font:400 clamp(1.7rem,5vw,3.35rem)/1.04 system-ui,sans-serif; letter-spacing:-.06em; text-wrap:balance; }
+  :where(#ac2027) .ny-intro p { margin-top:12px; color:#ccd7f5; }
+  :where(#ac2027) :is(.ny-toys,.ny-fruit) { position:absolute; pointer-events:none; }
+  :where(#ac2027) .ny-toys { inset:0 clamp(16px,5%,48px) auto auto; width:100px; height:108px; }
+  :where(#ac2027) .ny-toy { position:absolute; display:block; top:58px; border-radius:50%; }
+  :where(#ac2027) .ny-toy::before {
     content:"";
     position:absolute;
     bottom:100%;
@@ -25,7 +25,7 @@
     height:70px;
     border-left:1px solid #d6bd8b;
   }
-  :where(#ac2027,.winter-top) .ny-toy::after {
+  :where(#ac2027) .ny-toy::after {
     content:"";
     position:absolute;
     bottom:91%;
@@ -35,7 +35,7 @@
     border-radius:2px;
     background:#e2c48e;
   }
-  :where(#ac2027,.winter-top) .ny-toy-red {
+  :where(#ac2027) .ny-toy-red {
     right:5px;
     width:38px;
     height:38px;
@@ -44,15 +44,15 @@
       linear-gradient(155deg,transparent 46%,#d19e59 47% 50%,transparent 51% 58%,#eac88c 59% 61%,transparent 62%),
       radial-gradient(circle at 40% 36%,#d55257,#941d35 57%,#410e28);
   }
-  :where(#ac2027,.winter-top) .ny-toy-silver {
+  :where(#ac2027) .ny-toy-silver {
     top:44px;
     left:19px;
     width:26px;
     height:32px;
     background:radial-gradient(ellipse at 35% 22%,#fff,transparent 35%),repeating-linear-gradient(90deg,#c8dfef,#557995 4px,#bfd5eb 7px);
   }
-  :where(#ac2027,.winter-top) .ny-fruit { inset:auto 24px -8px auto; width:114px; height:62px; }
-  :where(#ac2027,.winter-top) .ny-fruit i {
+  :where(#ac2027) .ny-fruit { inset:auto 24px -8px auto; width:114px; height:62px; }
+  :where(#ac2027) .ny-fruit i {
     position:absolute;
     bottom:8px;
     left:4px;
@@ -64,8 +64,8 @@
       radial-gradient(ellipse at 38% 25%,#ffd486,#ed891f 51%,#954019 96%);
     box-shadow:0 8px 18px #02071985;
   }
-  :where(#ac2027,.winter-top) .ny-fruit i:nth-child(2) { left:49px; bottom:11px; transform:rotate(-12deg) scale(.84); }
-  :where(#ac2027,.winter-top) .ny-fruit i:nth-child(3) {
+  :where(#ac2027) .ny-fruit i:nth-child(2) { left:49px; bottom:11px; transform:rotate(-12deg) scale(.84); }
+  :where(#ac2027) .ny-fruit i:nth-child(3) {
     left:60px;
     bottom:46px;
     width:34px;
@@ -74,18 +74,18 @@
     transform:rotate(-18deg);
     background:linear-gradient(20deg,#224a38,#739261);
   }
-  :where(#ac2027,.winter-top) .ny-controls { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
-  :where(#ac2027,.winter-top) fieldset { border:0; margin:0; padding:0; min-width:0; }
-  :where(#ac2027,.winter-top) legend { font-weight:500; margin-bottom:6px; }
-  :where(#ac2027,.winter-top) .ny-result p { margin-top:4px; }
-  :where(#ac2027,.winter-top) .ny-price { font-weight:500; }
+  :where(#ac2027) .ny-controls { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+  :where(#ac2027) fieldset { border:0; margin:0; padding:0; min-width:0; }
+  :where(#ac2027) legend { font-weight:500; margin-bottom:6px; }
+  :where(#ac2027) .ny-result p { margin-top:4px; }
+  :where(#ac2027) .ny-price { font-weight:500; }
   @media(max-width:470px) {
-    :where(#ac2027,.winter-top) .ny-intro { grid-template-columns:1fr; }
-    :where(#ac2027,.winter-top) .ny-intro img { max-width:225px; margin-inline:auto; }
-    :where(#ac2027,.winter-top) .ny-intro header { padding-top:0; }
-    :where(#ac2027,.winter-top) .ny-toys { right:5px; transform:scale(.75); transform-origin:top right; }
-    :where(#ac2027,.winter-top) .ny-fruit { inset:148px 4px auto auto; transform:scale(.65); transform-origin:top right; }
-    :where(#ac2027,.winter-top) .ny-controls { grid-template-columns:1fr; }
+    :where(#ac2027) .ny-intro { grid-template-columns:1fr; }
+    :where(#ac2027) .ny-intro img { max-width:225px; margin-inline:auto; }
+    :where(#ac2027) .ny-intro header { padding-top:0; }
+    :where(#ac2027) .ny-toys { right:5px; transform:scale(.75); transform-origin:top right; }
+    :where(#ac2027) .ny-fruit { inset:148px 4px auto auto; transform:scale(.65); transform-origin:top right; }
+    :where(#ac2027) .ny-controls { grid-template-columns:1fr; }
   }
 
 [data-site-theme="winter"] .home {
@@ -114,17 +114,30 @@
   text-decoration: underline; text-underline-offset: .22em; cursor: pointer;
 }
 [data-site-theme="winter"] .winter-replay:hover { color: var(--on-surface); }
-[data-site-theme="winter"] .winter-top {
+[data-site-theme="winter"] .home { overflow-x: clip; }
+[data-site-theme="winter"]:not(.home-intro-active) .home-opening::before {
+  content: "";
   position: absolute;
-  inset: 0 0 auto;
-  height: min(85svh, 720px);
-  z-index: 0;
-  overflow: hidden;
+  z-index: -2;
+  inset: -56px clamp(-190px, -10vw, -100px) auto auto;
+  width: clamp(415px, 48vw, 740px);
+  aspect-ratio: 752 / 382;
+  background: var(--winter-fir) center / contain no-repeat;
   pointer-events: none;
 }
-[data-site-theme="winter"] .winter-top .ny-toys { right: 4%; top: 12px; opacity: .95; }
-[data-site-theme="winter"]:not(.no-webgl) .home-opening:has(#cv.is-ready) .winter-top,
-[data-site-theme="winter"].home-intro-active .winter-top { display:none; }
+[data-site-theme="winter"]:not(.home-intro-active) .home-hero::after {
+  content: "";
+  position: absolute;
+  inset: auto calc((100% - 100vw) / 2 - 140px) 0 auto;
+  width: clamp(185px,24vw,380px);
+  aspect-ratio: 1.65;
+  background: var(--winter-fir-close) center / contain no-repeat;
+  mask-image: linear-gradient(90deg, transparent, #000 19%);
+  filter: blur(2px);
+  opacity: .53;
+  pointer-events: none;
+}
+[data-site-theme="winter"] .home-motion figcaption { position: relative; z-index: 1; }
 [data-site-theme="winter"] #ac2027 .ny-intro { margin-bottom: clamp(20px,4vw,36px); }
 [data-site-theme="winter"] #ac2027 .ny-intro h2 {
   font-family: var(--font-display);
@@ -177,11 +190,35 @@
 [data-site-theme="winter"] .ny-result-actions { display:flex; flex-wrap:wrap; gap:9px; margin-top:12px; }
 [data-site-theme="winter"] .ny-save:not([hidden]) { color:var(--winter-action); background:transparent; cursor:pointer; }
 [data-site-theme="winter"] .ny-save[hidden] { display:none; }
-[data-site-theme="winter"] :is(#today,#contact,#novyy-god) {
-  background: linear-gradient(125deg, transparent 36%, var(--winter-highlight) 100%);
+[data-site-theme="winter"] :is(#today,#contact,#novyy-god,#collaboration) {
+  position: relative;
+  isolation: isolate;
+  background: radial-gradient(ellipse 29% 240px at var(--winter-edge,100%) 0%, var(--winter-highlight), transparent 100%);
+}
+[data-site-theme="winter"] :is(#novyy-god,#collaboration) { --winter-edge: 0%; }
+[data-site-theme="winter"] :is(#today,#contact,#novyy-god,#collaboration)::before {
+  content: "";
+  position: absolute;
+  top: -30px;
+  right: -80px;
+  width: clamp(145px,19vw,286px);
+  height: clamp(80px,11vw,155px);
+  z-index: -1;
+  background: var(--winter-fir-close) right top / contain no-repeat;
+  mask-image: linear-gradient(90deg, transparent, #000 16%);
+  pointer-events: none;
+}
+[data-site-theme="winter"] :is(#novyy-god,#collaboration)::before {
+  inset-inline: -125px auto;
+  transform: scaleX(-1);
+}
+[data-site-theme="winter"] #contact::before {
+  top: -52px;
+  background-image: var(--winter-fir);
+  mask-image: none;
 }
 [data-site-theme="winter"] #institute {
-  background: radial-gradient(ellipse at 18% 80%,var(--winter-highlight),transparent 54%);
+  background: radial-gradient(ellipse at 18% 80%, var(--winter-highlight), transparent 54%);
 }
 @media (max-width: 860px) {
   [data-site-theme="winter"]:not(.home-intro-active) .home-motion .home-scene::after { background:none; }
@@ -195,14 +232,32 @@
     transform: translateX(-50%);
     mask-image: radial-gradient(ellipse 52% 52%, #000 62%, transparent 98%);
   }
-  [data-site-theme="winter"] .winter-top .ny-toys { right: 12px; top: 42%; transform: scale(.62); transform-origin: top right; }
-  [data-site-theme="winter"] .winter-top .ny-toy-silver { display:none; }
+  [data-site-theme="winter"]:not(.home-intro-active) .home-opening::before {
+    inset: -22px -26px auto auto;
+    width: clamp(205px, 46vw, 315px);
+  }
+  [data-site-theme="winter"]:not(.home-intro-active) .home-hero::after {
+    inset-block: auto 24%;
+    inset-inline-end: calc((100% - 100vw) / 2 - 93px);
+    width: clamp(155px,35vw,230px);
+    filter: blur(1.4px);
+    opacity: .48;
+  }
+  [data-site-theme="winter"] :is(#today,#contact,#novyy-god,#collaboration)::before {
+    top: -23px;
+    width: 132px;
+    height: 74px;
+    right: -65px;
+  }
+  [data-site-theme="winter"] :is(#novyy-god,#collaboration)::before {
+    inset-inline: -63px auto;
+  }
 }
 @media (max-width: 470px) {
   [data-site-theme="winter"] #ac2027 .ny-intro img { max-width:225px; }
 }
 
-.has-season-scene:not([data-site-theme="winter"]) :is(.winter-top,.winter-hero-action,#novyy-god) { display:none; }
+.has-season-scene:not([data-site-theme="winter"]) :is(.winter-hero-action,#novyy-god) { display:none; }
 [data-site-theme="winter"] .home-opening {
   background: radial-gradient(ellipse 55% 26rem at 78% 6%,#d1dcff85,transparent 83%);
 }

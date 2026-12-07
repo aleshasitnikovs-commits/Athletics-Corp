@@ -10,10 +10,8 @@ import * as THREE from 'three';
 import { GLTFLoader } from '../vendor/three/loaders/GLTFLoader.js';
 import * as HUMAN from './human-points.js?v=20261207-3';
 import {winterFlake} from './winter-details.js?v=20261207-2';
-import {createWinterOrnaments} from './winter-ornaments.js?v=20261207-1';
 
 const winter = document.documentElement.dataset.siteTheme === 'winter';
-const drawWinterOrnaments = winter ? createWinterOrnaments(THREE) : null;
 const darkClear = winter ? 0x080f24 : 0x0a0a08;
 const lightClear = winter ? 0xf3f6ff : 0xffffff;
 const darkInk = winter ? [8, 15, 36] : [10, 10, 8];
@@ -769,7 +767,6 @@ function frame(){
  cam.position.set(cc[0],cc[1],cc[2]);cam.lookAt(tt[0],tt[1],tt[2]);
  updateMask();
  R.render(scene,cam);
- if(drawWinterOrnaments&&!fullscreenIntro)drawWinterOrnaments(R,width,height,tm,1-sm(.04,.2,ch3),!panoramic);
  if(embedded&&!cv.classList.contains('is-ready'))cv.classList.add('is-ready');
 
  /* Шапка и заголовок здесь не ведутся: видны с первой отрисовки по CSS (этап 0, п.2), уход
