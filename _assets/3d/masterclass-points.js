@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { init as initHuman, loadHumanAssets } from './human-points.js?v=20261130-1';
+import { init as initHuman, loadHumanAssets } from './human-points.js?v=20261208-1';
 
 const SAMPLE_INTERVAL = 0.2;
 const ACTORS = 6;
@@ -96,13 +96,13 @@ function updateProps(props, data, frame, mix) {
   }
 }
 
-export async function createMasterclassPoints({ renderer, mobile, propMat }) {
+export async function createMasterclassPoints({ renderer, mobile, propMat, seasonalHat }) {
   const group = new THREE.Group();
   const asset = name => new URL(name, import.meta.url).href;
   const assets = loadHumanAssets(asset('products-specialists.glb'), asset('human-samples-25k.bin'));
   const [data] = await Promise.all([loadWorkshop(), assets]);
   const figures = await Promise.all(Array.from({ length: ACTORS }, (_, i) => initHuman({
-    renderer, scene: group, mobile, assets, bakedPose: true,
+    renderer, scene: group, mobile, assets, bakedPose: true, seasonalHat,
     preset: 'зерно-8k', n: mobile ? (i === 0 ? 3.6 : 3.3) : (i === 0 ? 5.2 : 4.7),
     refDist: 5,
   })));
@@ -113,7 +113,7 @@ export async function createMasterclassPoints({ renderer, mobile, propMat }) {
   const stride = data.bones * 16;
   const pose = new Float32Array(stride);
   const duration = (data.frames - 1) * SAMPLE_INTERVAL;
-  let elapsed = 0, previous = -1;
+  let elapsed = 0, previous = -1, previousSeason;
 
   return {
     group,
@@ -129,7 +129,9 @@ export async function createMasterclassPoints({ renderer, mobile, propMat }) {
       elapsed = (elapsed + dt) % duration;
       // Текстуры с деформацией обновляются на 30 Гц; камера и прокрутка идут в основном кадре.
       const tick = Math.floor(elapsed * 30);
-      if (tick === previous) return;
+      const winter = seasonalHat?.();
+      if (tick === previous && previousSeason === winter) return;
+      previousSeason = winter;
       previous = tick;
       const sample = tick / 30 / SAMPLE_INTERVAL;
       const frame = Math.min(data.frames - 2, Math.floor(sample));
@@ -140,6 +142,7 @@ export async function createMasterclassPoints({ renderer, mobile, propMat }) {
         for (let j = 0; j < stride; j++) {
           pose[j] = THREE.MathUtils.lerp(data.poses[a + j], data.poses[b + j], mix);
         }
+        figure.winterHat?.update(winter, pose);
         figure.update(pose);
       }
       updateProps(props, data, frame, mix);

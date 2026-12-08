@@ -4,17 +4,19 @@
 import * as THREE from 'three';
 import { SVGLoader } from '../_assets/vendor/three/loaders/SVGLoader.js';
 import { createSpinePoints } from '../_assets/3d/spine-page.js?v=20261130-1';
-import { init as initHuman, loadHumanAssets } from '../_assets/3d/human-points.js?v=20261130-1';
+import { init as initHuman, loadHumanAssets } from '../_assets/3d/human-points.js?v=20261208-1';
+import { catalogWinterDetail, isWinter } from './catalog-winter.js?v=1';
 import { clone as cloneSkeleton } from '../_assets/vendor/three/utils/SkeletonUtils.js';
 import { featureScenes, setDecorationTheme } from './catalog-choreography.js?v=20261130-2';
 import { catalogPose, neutralGaze } from './catalog-poses.js?v=20261122';
-import { createMasterclassPoints } from '../_assets/3d/masterclass-points.js?v=20261130-2';
+import { createMasterclassPoints } from '../_assets/3d/masterclass-points.js?v=20261208-1';
 import { NOTEBOOK_PAGES, PENCIL_TIP, palmFrame, constrainWriting } from '../_assets/3d/coach-writing.js?v=20261112-6';
 
 const STAT_TURN = 12;                 // с на оборот логотипа
 const SPINE_TURN = 20;                // с на оборот позвоночника (как на странице анализа)
 const THEME_T = 0.6;                  // с, переход темы
 const DARK = [10 / 255, 10 / 255, 8 / 255], LIGHT = [242 / 255, 240 / 255, 235 / 255], PAPER = [1, 1, 1];
+const WINTER_STAGE = [24 / 255, 39 / 255, 69 / 255];
 const LOGO_DARK = new THREE.Color('#F2F0EB'), LOGO_LIGHT = new THREE.Color('#2B2A26');   // белый / графит (СТАТЬ-черный.svg)
 
 const root = document.documentElement;
@@ -120,6 +122,7 @@ export function createProductScenes({
     const sp = await createSpinePoints(asset('3d/'));
     const tilt = new THREE.Group(); tilt.add(sp.points);
     const g = new THREE.Group(); g.add(tilt); scene.add(g);
+    const seasonal = catalogWinterDetail(tilt, 'spine', [.55,.57,0]);
     const s = spin(el); s.rot = 0.6;
     objs.push({
       k: 'spine', el, g,
@@ -129,6 +132,7 @@ export function createProductScenes({
         sp.geo.setDrawRange(0, Math.min(sp.N, phone() ? 12000 : 30000));
       },
       frame(dt, a) {
+        seasonal();
         spinStep(s, dt, SPINE_TURN);
         g.rotation.y = s.rot; tilt.rotation.x = s.tilt;
         g.scale.setScalar(a.h * 0.86 / 2);                  // модель от -1 до 1 по высоте
@@ -166,7 +170,7 @@ export function createProductScenes({
     const inst = await initHuman({
       renderer, scene: parent, mobile, preset: 'зерно-8k',
       n: opt.n ?? (mobile ? 4.2 : 5.3), refDist: opt.portrait ? 5.1 : 4.65,
-      portrait: opt.portrait, assets: loadCharacter(opt),
+      portrait: opt.portrait, assets: loadCharacter(opt), seasonalHat: isWinter,
     });
     const bones = new Map(inst.mesh.skeleton.bones.map(b => [b.name.replace(/^mixamorig:?/, ''), b]));
     const gaze = opt.portrait || opt.gaze || !opt.clip ? neutralGaze(bones) : null;
@@ -338,6 +342,7 @@ export function createProductScenes({
     inner.rotation.x = tiltX;
     const hs = await Promise.all(figs.map(f => human(inner, f)));
     const motion = decorate?.(inner, hs, el);
+    const seasonal = catalogWinterDetail(inner, k, k === 'ai' ? [.22,.98,0] : undefined);
     const after = typeof motion === 'function' ? motion : motion?.after;
     const s = draggable ? spin(el) : { rot: 0, tilt: 0, drag: false };
     let t = 0, paperDecor;
@@ -355,6 +360,7 @@ export function createProductScenes({
           setDecorationTheme(inner, usePaper);
         }
         t += dt;
+        seasonal(reduce ? 0 : t);
         motion?.before?.(t, dt);
         for (const h of hs) h.frame(dt, a.vis, t);
         after?.(t);
@@ -381,7 +387,8 @@ export function createProductScenes({
   async function addClass() {
     // Новый ключ не даёт старому скрипту рисовать фигуры поверх статичного кадра.
     const el = stage('masterclass'); if (!el) return;
-    const workshop = await createMasterclassPoints({ renderer, mobile, propMat });
+    const workshop = await createMasterclassPoints({ renderer, mobile, propMat, seasonalHat: isWinter });
+    const seasonal = catalogWinterDetail(workshop.group, 'masterclass');
     const g = new THREE.Group();
     g.add(workshop.group); scene.add(g);
     const s = spin(el);
@@ -396,6 +403,7 @@ export function createProductScenes({
         s.rot = THREE.MathUtils.clamp(s.rot, -0.27, 0.27);
         workshop.group.rotation.set(s.tilt * 0.24, s.rot, 0);
         g.scale.setScalar(Math.min(a.w / 4.64, a.h / 3.32));
+        seasonal();
         workshop.frame(reduce ? 0 : dt, bg, lightInk.value);
       },
     });
@@ -416,9 +424,11 @@ export function createProductScenes({
     const tilt = new THREE.Group(); tilt.add(mesh);
     const g = new THREE.Group(); g.add(tilt); scene.add(g);
     const s = spin(el); s.rot = reduce ? 0 : -0.35;
+    const seasonal = catalogWinterDetail(tilt, 'stat', [.55,.58,0]);
     objs.push({
       k: 'stat', el, g,
       frame(dt, a, k) {
+        seasonal();
         spinStep(s, dt, STAT_TURN);
         g.rotation.y = s.rot; tilt.rotation.x = s.tilt;
         const sc = Math.min(a.w * 0.82 / LW, a.h * 0.5 / LH);
@@ -447,7 +457,7 @@ export function createProductScenes({
   }
 
   function resize() {
-    local = embedded || stageSurfaces.matches || !!scope.querySelector('.catalog-exhibit-stage .stage');
+    local = embedded || isWinter() || stageSurfaces.matches || !!scope.querySelector('.catalog-exhibit-stage .stage');
     if (!embedded) root.classList.toggle('products-local', local);
     const rect = canvas.getBoundingClientRect();
     W = rect.width || innerWidth; H = rect.height || innerHeight;
@@ -507,8 +517,9 @@ export function createProductScenes({
     tk = reduce || embedded ? target : target > tk ? Math.min(target, tk + dt / THEME_T) : Math.max(target, tk - dt / THEME_T);
     const k = ease(tk);
     const palette = paper ? PAPER : LIGHT;
+    const base = isWinter() ? WINTER_STAGE : DARK;
     lightInk.value = k;
-    for (let i = 0; i < 3; i++) bg.setComponent(i, DARK[i] + (palette[i] - DARK[i]) * k);
+    for (let i = 0; i < 3; i++) bg.setComponent(i, base[i] + (palette[i] - base[i]) * k);
     // reduced motion: перерисовка только при прокрутке, смене размера и темы
     const y = scrollY;
     if (reduce && !dirty && y === lastY && was === tk) return;

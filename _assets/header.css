@@ -174,6 +174,53 @@ html.hdr-solid:not([data-header="line"]) .hdr-in::before{-webkit-backdrop-filter
 [data-site-theme="light"] #acBar :is(a,.ok,.x:hover){color:var(--site-ink);border-color:var(--site-rule-strong);text-decoration-color:var(--site-rule-strong)}
 
 /* Новогодняя тема использует общие роли цвета, включая страницы без tokens.css. */
+.hdr-garland,.winter-branch{display:none}
+[data-site-theme="winter"] .hdr-garland{
+ display:block;position:absolute;inset:-1px 15px auto;height:12px;
+ z-index:1;pointer-events:none;
+}
+.hdr-garland::before{
+ content:"";position:absolute;inset:-5px 0 2px;
+ border:1px solid #536e6b;border-top:0;border-radius:0 0 65% 65%;
+ opacity:.65;
+}
+.hdr-garland i{
+ position:absolute;left:var(--x);top:var(--y);width:5px;height:7px;
+ border-radius:60%;color:#e6ab55;background:currentColor;
+ box-shadow:0 0 8px currentColor;transform:rotate(22deg);
+ animation:garland-breathe 5.2s ease-in-out var(--delay) infinite;
+}
+.hdr-garland i:nth-child(3n){color:#e76d80}
+.hdr-garland i:nth-child(4n){color:#769ffe}
+.hdr-garland i:nth-child(5n){color:#88b9a1}
+@keyframes garland-breathe{
+ 0%,100%{opacity:.79}
+ 48%,65%{opacity:.36}
+}
+[data-header="rail"] .hdr .hdr-garland{display:none}
+@media(max-width:860px){[data-header="rail"][data-site-theme="winter"] .hdr .hdr-garland{display:block}}
+@media(max-width:600px){.hdr-garland i:nth-child(even){display:none}}
+[data-site-theme="winter"] .winter-branch{
+ --branch-pivot:right top;
+ --branch-swing:-2.2deg;
+ transform-origin:var(--branch-pivot);
+}
+[data-site-theme="winter"] .winter-branch.is-swaying{animation:winter-branch-sway 1.65s ease-in-out both}
+@keyframes winter-branch-sway{
+ 0%,100%{rotate:0deg}
+ 29%{rotate:var(--branch-swing)}
+ 70%{rotate:calc(var(--branch-swing) * -.5)}
+}
+@media(prefers-reduced-motion:reduce){
+ .hdr-garland i,[data-site-theme="winter"] .winter-branch.is-swaying{animation:none}
+}
+[data-site-theme="winter"] :is(.catalog-brand-stage,.stage.fallback[data-obj],.catalog-exhibit-stage:not(:has(.stage)))::after{
+ content:"";
+ position:absolute;right:5%;top:9%;width:17px;aspect-ratio:1;
+ background:#e9bb78;
+ clip-path:polygon(50% 0,58% 40%,100% 50%,58% 60%,50% 100%,42% 60%,0 50%,42% 40%);
+ opacity:.82;pointer-events:none;
+}
 :root[data-site-theme="winter"]{
  --winter-fir:url("img/new-year/fir-ornaments.webp?v=1");
  --winter-fir-close:url("img/new-year/fir-cone.webp?v=1");
@@ -218,8 +265,8 @@ html.hdr-solid:not([data-header="line"]) .hdr-in::before{-webkit-backdrop-filter
 [data-site-theme="winter"] #acBar .row{background:#f8fafff5;border-color:var(--line)}
 [data-site-theme="winter"] #acBar,[data-site-theme="winter"] #acBar .x{color:var(--soft)}
 [data-site-theme="winter"] #acBar :is(a,.ok,.x:hover){color:var(--fg);border-color:var(--line-2)}
-[data-site-theme="winter"] body:has(:is(.catalog-intro,.landing-intro,main>#s01))::before{
- content:"";
+[data-site-theme="winter"] .winter-page-branch{
+ display:block;
  position:absolute;
  inset:0 0 auto auto;
  width:clamp(170px,29vw,490px);
@@ -238,7 +285,7 @@ html.hdr-solid:not([data-header="line"]) .hdr-in::before{-webkit-backdrop-filter
  pointer-events:none;
 }
 @media(max-width:600px){
- [data-site-theme="winter"] body:has(:is(.catalog-intro,.landing-intro,main>#s01))::before{
+ [data-site-theme="winter"] .winter-page-branch{
   width:172px;
   height:90px;
   background-image:var(--winter-fir-close);

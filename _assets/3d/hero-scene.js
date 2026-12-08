@@ -8,8 +8,8 @@
 // GLTFLoader — единственное реальное изменение в использовании API ниже.
 import * as THREE from 'three';
 import { GLTFLoader } from '../vendor/three/loaders/GLTFLoader.js';
-import * as HUMAN from './human-points.js?v=20261207-3';
-import {winterFlake} from './winter-details.js?v=20261207-2';
+import * as HUMAN from './human-points.js?v=20261208-1';
+import {winterFlake, createWinterHat} from './winter-details.js?v=20261208-1';
 import {sweepWinterIntro} from './winter-reveal.js?v=1';
 
 const winter = document.documentElement.dataset.siteTheme === 'winter';
@@ -312,6 +312,7 @@ function syncTheme(){
 syncTheme();
 addEventListener('site:theme',syncTheme);
 var FIGF=24,FIGP=null,LB=[null,null,null,null];
+var crowdCrowns=[];
 
 function skin(out,outL,list,count,applyXf,xf){
  // list: индексы в выборках
@@ -376,7 +377,16 @@ function setupModel(g,mx,ac,done){try{
   var sub=new Int32Array(KF);for(var q=0;q<KF;q++)sub[q]=Math.floor(rnd(q*17.3+.4)*NH);
   FIGP=[];acts.idle.setEffectiveWeight(0);acts.walk.setEffectiveWeight(1);var dur=acts.walk.getClip().duration;
   if(HUM)FOOTY=FOOTY_W;
-  for(var f=0;f<FIGF;f++){acts.walk.time=f/FIGF*dur;acts.idle.time=0;mixer.update(0);model.updateMatrixWorld(true);var arr=new Float32Array(KF*3);skin(arr,null,sub,KF,false);FIGP.push(arr)}
+  const head = winter ? model.getObjectByName('mixamorigHead') : null;
+  for(var f=0;f<FIGF;f++){
+   acts.walk.time=f/FIGF*dur;acts.idle.time=0;mixer.update(0);model.updateMatrixWorld(true);
+   var arr=new Float32Array(KF*3);skin(arr,null,sub,KF,false);FIGP.push(arr);
+   if(head){
+    const crown=head.localToWorld(new THREE.Vector3(0,.12,0));
+    crown.y-=FOOTY;
+    crowdCrowns.push(crown.multiplyScalar(S));
+   }
+  }
   if(HUM)FOOTY=FOOTY_I;
   acts.walk.time=0;acts.idle.setEffectiveWeight(1);acts.walk.setEffectiveWeight(0);mixer.update(0);
   if(HUM)walkCourse();
@@ -398,7 +408,9 @@ function loadLogo(done){var img=new Image();img.onerror=function(){fail(new Erro
    случайного разброса, видимость теперь по прогрессу главы 5, не по heroK. */
 var FC5={x:0,z:-7.5},FR5=6.2,FIG_ANG=[];
 var FG=[];for(var f=0;f<NF;f++){var ang=(-70+140*f/(NF-1))*D;FIG_ANG.push(ang);
- FG.push({x:FC5.x+Math.sin(ang)*FR5,z:FC5.z-Math.cos(ang)*FR5,ca:1,sa:0,ph:f/NF,sp:.5,sc:.92+rnd(f*6.1)*.12})}
+ const hat = winter ? createWinterHat(THREE) : null;
+ if(hat){hat.visible=false;scene.add(hat)}
+ FG.push({x:FC5.x+Math.sin(ang)*FR5,z:FC5.z-Math.cos(ang)*FR5,ca:1,sa:0,ph:f/NF,sp:.5,sc:.92+rnd(f*6.1)*.12,hat})}
 
 /* ---------- глава 6: кольцо из 9 узлов петли, человек идёт по кругу ---------- */
 /* Сцена-витрина, как глава 5: центр круга фиксирован в мире, не на треадмиле поля (тот
@@ -687,10 +699,20 @@ function frame(){
    for(var f=0;f<NF;f++){var F=FG[f];
      var wx0=F.x,wz0=F.z;
      var gy=-.04+(wave(wx0,wz0,tm)+.12)*(1+1.5*sm(-1,-13,wz0));
-     var fr=FIGP[Math.floor(((tm*F.sp+F.ph)%1)*FIGF)%FIGF];
+     var figureFrame=Math.floor(((tm*F.sp+F.ph)%1)*FIGF)%FIGF;
+     var fr=FIGP[figureFrame];
      var segC=(f+.5)*segW,near=ch5>0?cl(1-Math.abs(ch5-segC)/(segW*.85)):0;
      if(near>0.5)curIdx5=f;
      var al=ch5*(0.75+0.75*near);
+     if(F.hat){
+      const crown=crowdCrowns[figureFrame];
+      F.hat.visible=Boolean(crown&&al>.52);
+      if(F.hat.visible){
+       F.hat.position.set(wx0+(crown.x*F.ca+crown.z*F.sa)*F.sc,gy+crown.y*F.sc,wz0+(-crown.x*F.sa+crown.z*F.ca)*F.sc);
+       F.hat.rotation.y=Math.atan2(F.sa,F.ca);
+       F.hat.scale.setScalar(S*F.sc);
+      }
+     }
      for(var q=0;q<KF;q++){var o=f*KF+q,lx=fr[q*3]*F.sc,ly=fr[q*3+1]*F.sc,lz=fr[q*3+2]*F.sc;
        FIGS.P[o*3]=wx0+lx*F.ca+lz*F.sa;FIGS.P[o*3+1]=gy+ly;FIGS.P[o*3+2]=wz0-lx*F.sa+lz*F.ca;
        FIGS.A[o]=al;FIGS.B[o]=.8+.2*near;FIGS.S[o]=1.3+.9*near;FIGS.T[o]=.1+.6*near}}

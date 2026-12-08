@@ -61,7 +61,7 @@ function requestScene() {
   if (sceneRequested || root.matches('.no-webgl, .reduce') ||
       matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   sceneRequested = true;
-  import('./produkty-scene.js?v=20261130-2')
+  import('./produkty-scene.js?v=20261208-1')
     .then(module => module.startCatalogScenes())
     .catch(() => root.classList.add('no-webgl'));
 }

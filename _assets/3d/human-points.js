@@ -17,7 +17,7 @@
 // матрица placement (как в CPU-скиннинге сцены: x*S, (y-footY)*S, z*S, поворот, сдвиг).
 // CPU не трогает точки ни в одном кадре.
 import * as THREE from 'three';
-import {winterFlake, attachWinterHat} from './winter-details.js?v=20261207-2';
+import {winterFlake, attachWinterHat} from './winter-details.js?v=20261208-1';
 import { GLTFLoader } from '../vendor/three/loaders/GLTFLoader.js';
 
 // Пресеты материала (из лаборатории). Форма, свет и поведение - общие.
@@ -229,7 +229,8 @@ export async function init(cfg) {
   const measured = mixer ? measureClips({ model, mesh, mixer, actions, soles: soleVertices(mesh) }) : {};
 
   const placement = new THREE.Matrix4();
-  const winterHat = winter ? attachWinterHat(THREE, scene, mesh, placement) : null;
+  const season = cfg.seasonalHat;
+  const winterHat = winter || season ? attachWinterHat(THREE, scene, mesh, placement, {lighting:winter}) : null;
   const tmpM = new THREE.Matrix4(), tmpQ = new THREE.Quaternion(), tmpV = new THREE.Vector3(), tmpS = new THREE.Vector3(), YAX = new THREE.Vector3(0, 1, 0);
   let paused = false, alpha = 1, occOpacity = 1;
   const inst = {
@@ -273,13 +274,13 @@ export async function init(cfg) {
       pgeo.setDrawRange(0, pool);
       inst.preset = name; inst.n = n; inst.pool = pool;
     },
-    pause() { paused = true; points.visible = occ.visible = false; },
+    pause() { paused = true; points.visible = occ.visible = false; winterHat?.update(false); },
     resume() { paused = false; },
     /** После обновления mixer. Для сцены Blender можно передать готовые матрицы скиннинга. */
     update(poseMatrices) {
       const on = !paused && alpha > 0.002;
       points.visible = on; occ.visible = on && occOpacity > 0.002;
-      winterHat?.update(!paused && alpha > .67);
+      if (!cfg.bakedPose) winterHat?.update(!paused && alpha > .67 && (winter || season()));
       if (!on) return;
       if (poseMatrices) {
         skeleton.boneTexture.image.data.set(poseMatrices);

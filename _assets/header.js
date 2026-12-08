@@ -104,6 +104,56 @@
     menu.querySelector('.smenu-foot').append(menuTheme);
     d.dataset.seasonReady = '1';
 
+    function decorateWinter() {
+      if (currentTheme() !== 'winter' || hdr.querySelector('.hdr-garland')) return;
+      var garland = document.createElement('span');
+      garland.className = 'hdr-garland';
+      garland.setAttribute('aria-hidden', 'true');
+      for (var i = 0; i < 16; i++) {
+        var bulb = document.createElement('i');
+        var x = i / 15;
+        bulb.style.setProperty('--x', (x * 100) + '%');
+        bulb.style.setProperty('--y', (Math.cos(x * Math.PI * 4) * 2.4 + (Math.abs(x - .5) ** 5) * 140) + 'px');
+        bulb.style.setProperty('--delay', (-i * 1.37) + 's');
+        garland.append(bulb);
+      }
+      btn.parentElement.prepend(garland);
+      var branches = [
+        ['.home-opening', 'winter-canopy'],
+        ['.home-motion', 'winter-canopy-mobile'],
+        ['#novyy-god,#today,#collaboration,#contact', 'winter-section-branch'],
+        ['body:has(:is(.catalog-intro,.landing-intro,main>#s01))', 'winter-page-branch'],
+      ];
+      for (var [selector, name] of branches) {
+        for (var host of document.querySelectorAll(selector)) {
+          var branch = document.createElement('span');
+          branch.className = 'winter-branch ' + name;
+          branch.setAttribute('aria-hidden', 'true');
+          host.prepend(branch);
+        }
+      }
+      if (!matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) return;
+      var hovered;
+      document.addEventListener('pointermove', function (event) {
+        if (currentTheme() !== 'winter' || event.pointerType !== 'mouse') return;
+        var hit = Array.from(document.querySelectorAll('.winter-branch')).find(function (branch) {
+          var rect = branch.getBoundingClientRect();
+          return rect.width && event.clientX >= rect.left && event.clientX <= rect.right &&
+            event.clientY >= rect.top && event.clientY <= rect.bottom;
+        });
+        if (hit === hovered) return;
+        hovered?.classList.remove('is-swaying');
+        hovered = hit;
+        hovered?.classList.add('is-swaying');
+      }, {passive: true});
+      document.addEventListener('pointerleave', function () {
+        hovered?.classList.remove('is-swaying');
+        hovered = undefined;
+      });
+    }
+    decorateWinter();
+    addEventListener('site:theme', decorateWinter);
+
     var mobile = matchMedia('(max-width: 860px), (pointer: coarse)');
     var quick = btn.cloneNode(true);
     quick.removeAttribute('id');

@@ -7,8 +7,11 @@ float winterFlake(vec2 p) {
 }
 `;
 
-export function attachWinterHat(THREE, scene, mesh, placement) {
-  const head = mesh.skeleton.bones.find(bone => /^(?:mixamorig:?)?head$/i.test(bone.name));
+let hatParts;
+export function attachWinterHat(THREE, scene, mesh, placement, {lighting = true} = {}) {
+  const {bones, boneInverses} = mesh.skeleton;
+  const index = bones.findIndex(bone => /^(?:mixamorig:?)?head$/i.test(bone.name));
+  const head = bones[index];
   if (!head) return null;
 
   const position = mesh.geometry.getAttribute('position');
@@ -34,6 +37,42 @@ export function attachWinterHat(THREE, scene, mesh, placement) {
   const rest = head.getWorldQuaternion(new THREE.Quaternion()).invert();
   const facing = new THREE.Quaternion(), heading = new THREE.Quaternion();
   const translation = new THREE.Vector3(), scale = new THREE.Vector3();
+  const transform = new THREE.Matrix4();
+  const headBind = boneInverses[index].clone().invert();
+  const group = createWinterHat(THREE);
+  group.visible = false;
+  scene.add(group);
+  if (lighting) {
+    scene.add(new THREE.HemisphereLight(0xebf0ff,0xa27c89,1.35));
+    const key = new THREE.DirectionalLight(0xffe6d9,1.65);
+    key.position.set(1,3,4);
+    scene.add(key);
+  }
+  return {
+    update(visible, pose, surface = placement) {
+      group.visible = visible;
+      if (!visible) return;
+      if (pose) {
+        transform.fromArray(pose, index * 16).multiply(headBind)
+          .premultiply(mesh.bindMatrixInverse).premultiply(mesh.matrixWorld);
+      } else transform.copy(head.matrixWorld);
+      group.position.copy(anchor).applyMatrix4(transform).applyMatrix4(surface);
+      surface.decompose(translation, heading, scale);
+      facing.setFromRotationMatrix(transform.extractRotation(transform));
+      group.quaternion.copy(heading).multiply(facing).multiply(rest);
+      group.scale.set(scale.x * brimX, scale.y, scale.z * brimZ);
+    },
+  };
+}
+
+export function createWinterHat(THREE) {
+  if (!hatParts) hatParts = buildWinterHat(THREE);
+  const group = hatParts.clone();
+  group.name = 'winter-hat';
+  return group;
+}
+
+function buildWinterHat(THREE) {
   const group = new THREE.Group();
   const red = new THREE.MeshPhongMaterial({color:0xc02440, shininess:10});
   const fur = new THREE.MeshPhongMaterial({color:0xfff6e8, shininess:4});
@@ -52,22 +91,5 @@ export function attachWinterHat(THREE, scene, mesh, placement) {
   const pom = new THREE.Mesh(new THREE.SphereGeometry(.027,16,12),fur);
   pom.position.set(.061,.155,-.093);
   group.add(new THREE.Mesh(fabric,red),brim,pom);
-  group.name = 'winter-hat';
-  group.visible = false;
-  scene.add(group, new THREE.HemisphereLight(0xebf0ff,0xa27c89,1.35));
-  const key = new THREE.DirectionalLight(0xffe6d9,1.65);
-  key.position.set(1,3,4);
-  scene.add(key);
-
-  return {
-    update(visible) {
-      group.visible = visible;
-      if (!visible) return;
-      group.position.copy(anchor).applyMatrix4(head.matrixWorld).applyMatrix4(placement);
-      placement.decompose(translation, heading, scale);
-      head.getWorldQuaternion(facing);
-      group.quaternion.copy(heading).multiply(facing).multiply(rest);
-      group.scale.set(scale.x * brimX, scale.y, scale.z * brimZ);
-    },
-  };
+  return group;
 }

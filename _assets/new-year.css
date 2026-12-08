@@ -154,8 +154,8 @@
 }
 [data-site-theme="winter"] .winter-replay:hover { color: var(--on-surface); }
 [data-site-theme="winter"] .home { overflow-x: clip; }
-[data-site-theme="winter"]:not(.home-intro-active) .home-opening::before {
-  content: "";
+[data-site-theme="winter"]:not(.home-intro-active) .winter-canopy {
+  display: block;
   position: absolute;
   z-index: 0;
   inset: -56px clamp(-190px, -10vw, -100px) auto auto;
@@ -236,8 +236,8 @@
   background: radial-gradient(ellipse 29% 240px at var(--winter-edge,100%) 0%, var(--winter-highlight), transparent 100%);
 }
 [data-site-theme="winter"] :is(#novyy-god,#collaboration) { --winter-edge: 0%; }
-[data-site-theme="winter"] :is(#today,#contact,#novyy-god,#collaboration)::before {
-  content: "";
+[data-site-theme="winter"] .winter-section-branch {
+  display: block;
   position: absolute;
   top: -30px;
   right: -80px;
@@ -248,11 +248,13 @@
   mask-image: linear-gradient(90deg, transparent, #000 16%);
   pointer-events: none;
 }
-[data-site-theme="winter"] :is(#novyy-god,#collaboration)::before {
+[data-site-theme="winter"] :is(#novyy-god,#collaboration) .winter-section-branch {
   inset-inline: -125px auto;
   transform: scaleX(-1);
+  --branch-pivot: left top;
+  --branch-swing: 2.2deg;
 }
-[data-site-theme="winter"] #contact::before {
+[data-site-theme="winter"] #contact .winter-section-branch {
   top: -52px;
   background-image: var(--winter-fir);
   mask-image: none;
@@ -272,12 +274,12 @@
     transform: translateX(-50%);
     mask-image: radial-gradient(ellipse 52% 52%, #000 62%, transparent 98%);
   }
-  [data-site-theme="winter"]:not(.home-intro-active) .home-opening::before {
-    content: none;
+  [data-site-theme="winter"]:not(.home-intro-active) .winter-canopy {
+    display: none;
   }
   [data-site-theme="winter"]:not(.home-intro-active) .home-motion { position: relative; }
-  [data-site-theme="winter"]:not(.home-intro-active) .home-motion::before {
-    content: "";
+  [data-site-theme="winter"]:not(.home-intro-active) .winter-canopy-mobile {
+    display: block;
     position: absolute;
     z-index: 1;
     inset: 3px calc((100% - 100vw) / 2 - 33px) auto auto;
@@ -293,13 +295,13 @@
     filter: blur(1.4px);
     opacity: .48;
   }
-  [data-site-theme="winter"] :is(#today,#contact,#novyy-god,#collaboration)::before {
+  [data-site-theme="winter"] .winter-section-branch {
     top: -23px;
     width: 132px;
     height: 74px;
     right: -65px;
   }
-  [data-site-theme="winter"] :is(#novyy-god,#collaboration)::before {
+  [data-site-theme="winter"] :is(#novyy-god,#collaboration) .winter-section-branch {
     inset-inline: -63px auto;
   }
 }
