@@ -10,6 +10,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from '../vendor/three/loaders/GLTFLoader.js';
 import * as HUMAN from './human-points.js?v=20261207-3';
 import {winterFlake} from './winter-details.js?v=20261207-2';
+import {sweepWinterIntro} from './winter-reveal.js?v=1';
 
 const winter = document.documentElement.dataset.siteTheme === 'winter';
 const darkClear = winter ? 0x080f24 : 0x0a0a08;
@@ -547,7 +548,8 @@ function frame(){
  mx+=(tmx-mx)*.05;my+=(tmy-my)*.05;
  var heroK=sm(HERO0,HERO0+1.6,T);
  /* шапка и заголовок: проявляются, когда логотип ушёл в человека (человек собран к 7.4) */
- if(T>=REVEAL_T&&window.__reveal)window.__reveal(false);
+ var revealWinter=T>=REVEAL_T&&winter&&homeIntroActive()&&!reduce;
+ if(T>=REVEAL_T&&!revealWinter&&window.__reveal)window.__reveal(false);
  if(winter&&winterIntroPalette!==homeIntroActive())syncTheme();
  if(embedded&&fullscreenIntro!==homeIntroActive())resize();
  if(panoramic&&startedHomeIntro){
@@ -767,6 +769,10 @@ function frame(){
  cam.position.set(cc[0],cc[1],cc[2]);cam.lookAt(tt[0],tt[1],tt[2]);
  updateMask();
  R.render(scene,cam);
+ if(revealWinter&&window.__reveal){
+  try{sweepWinterIntro(cv)}catch(_){}
+  window.__reveal(false);
+ }
  if(embedded&&!cv.classList.contains('is-ready'))cv.classList.add('is-ready');
 
  /* Шапка и заголовок здесь не ведутся: видны с первой отрисовки по CSS (этап 0, п.2), уход

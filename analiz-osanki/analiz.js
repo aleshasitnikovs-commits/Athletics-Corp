@@ -68,6 +68,10 @@
   var form = document.getElementById("bookForm"), fStatus = document.getElementById("fStatus");
   var b = document.getElementById("fSubmit");
   var format = document.getElementById("fFormat");
+  var requestedFormat = new URLSearchParams(location.search).get("format");
+  if (requestedFormat && Array.from(format.options).some(function (option) {
+    return !option.disabled && option.value === requestedFormat;
+  })) format.value = requestedFormat;
   document.querySelectorAll("a[data-format]").forEach(function (link) {
     link.addEventListener("click", function () {
       format.value = link.dataset.format;

@@ -1,11 +1,9 @@
 const offer = document.getElementById('ac2027');
 const options = {
   analysis: {
-    online: ['Онлайн-анализ осанки', '2 000 ₽'],
-    local: ['Очный анализ осанки', '5 000 ₽'],
+    online: ['Онлайн-анализ осанки', '2 000 ₽', 'analiz-osanki/?format=online#zapis', 'Записаться онлайн'],
+    local: ['Очный анализ осанки', '5 000 ₽', 'analiz-osanki/?format=ochno#zapis', 'Записаться очно'],
     copy: 'Специалист объяснит измерения и обсудит, с чего начать.',
-    link: 'analiz-osanki/',
-    action: 'Выбрать формат анализа',
   },
   sessions: {
     online: ['Персональное занятие онлайн', '6 000 ₽ за занятие'],
@@ -27,10 +25,12 @@ offer.addEventListener('change', () => {
   const goal = offer.querySelector('[name="ac2027-goal"]:checked').value;
   const format = offer.querySelector('[name="ac2027-format"]:checked').value;
   const choice = options[goal];
-  [title.textContent, price.textContent] = choice[format];
+  const [name, cost, destination = choice.link, action = choice.action] = choice[format];
+  title.textContent = name;
+  price.textContent = cost;
   copy.textContent = choice.copy;
-  link.href = choice.link;
-  link.textContent = choice.action + ' ↗';
+  link.href = destination;
+  link.textContent = action + ' ↗';
   status.hidden = true;
 });
 

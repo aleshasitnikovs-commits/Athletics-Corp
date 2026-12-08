@@ -95,6 +95,45 @@
     radial-gradient(ellipse 45% 28rem at 9% 92%, #fff8f28f, transparent 82%);
 }
 [data-site-theme="winter"].home-intro-active :is(body,.home,.home-opening) { background:#080f24; }
+.winter-reveal {
+  position: fixed;
+  inset: 0;
+  z-index: 31;
+  overflow: hidden;
+  pointer-events: none;
+}
+.winter-reveal canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  mask: linear-gradient(104deg, transparent 42%, #000 51%) 100% 0 / 300% 100% no-repeat;
+  animation: winter-clear 1s ease-in-out both;
+}
+.winter-gust {
+  position: absolute;
+  top: -5%;
+  left: -39vw;
+  width: 43vw;
+  height: 110%;
+  animation: winter-gust 1s ease-in-out both;
+}
+.winter-gust i {
+  position: absolute;
+  width: var(--flake-size);
+  aspect-ratio: 1;
+  color: #eef7ff;
+  background: currentColor;
+  clip-path: polygon(46% 0,54% 0,54% 39%,89% 19%,93% 26%,58% 50%,93% 74%,89% 81%,54% 61%,54% 100%,46% 100%,46% 61%,11% 81%,7% 74%,42% 50%,7% 26%,11% 19%,46% 39%);
+  transform: rotate(var(--flake-angle));
+}
+.winter-gust i:nth-child(3n) { color: #7394c8; }
+@keyframes winter-clear { to { mask-position: 0 0; } }
+@keyframes winter-gust {
+  0% { opacity: 0; transform: translate(0, 7vh); }
+  20%, 72% { opacity: .9; }
+  100% { opacity: 0; transform: translate(144vw, -8vh); }
+}
+@media (prefers-reduced-motion: reduce) { .winter-reveal { display: none; } }
 [data-site-theme="winter"] .home-scene img { content: url("img/new-year/walk-light.webp?v=2"); mask-image: radial-gradient(ellipse 42% 52%, #000 61%, transparent 100%); }
 [data-site-theme="winter"] .home-panoramic .home-stage .home-scene img {
   inset: 50% 0 auto auto;
@@ -118,13 +157,14 @@
 [data-site-theme="winter"]:not(.home-intro-active) .home-opening::before {
   content: "";
   position: absolute;
-  z-index: -2;
+  z-index: 0;
   inset: -56px clamp(-190px, -10vw, -100px) auto auto;
   width: clamp(415px, 48vw, 740px);
   aspect-ratio: 752 / 382;
   background: var(--winter-fir) center / contain no-repeat;
   pointer-events: none;
 }
+[data-site-theme="winter"]:not(.home-intro-active) .home-hero { z-index: 1; }
 [data-site-theme="winter"]:not(.home-intro-active) .home-hero::after {
   content: "";
   position: absolute;
@@ -233,8 +273,18 @@
     mask-image: radial-gradient(ellipse 52% 52%, #000 62%, transparent 98%);
   }
   [data-site-theme="winter"]:not(.home-intro-active) .home-opening::before {
-    inset: -22px -26px auto auto;
-    width: clamp(205px, 46vw, 315px);
+    content: none;
+  }
+  [data-site-theme="winter"]:not(.home-intro-active) .home-motion { position: relative; }
+  [data-site-theme="winter"]:not(.home-intro-active) .home-motion::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 3px calc((100% - 100vw) / 2 - 33px) auto auto;
+    width: clamp(143px,39vw,260px);
+    aspect-ratio: 752 / 382;
+    background: var(--winter-fir) center / contain no-repeat;
+    pointer-events: none;
   }
   [data-site-theme="winter"]:not(.home-intro-active) .home-hero::after {
     inset-block: auto 24%;

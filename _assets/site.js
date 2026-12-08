@@ -7,7 +7,7 @@
 //     - cookie (как на старом сайте, cookie-consent.js): до нажатия «Понятно», запоминается в localStorage;
 //     - «Сайт обновляется» - на живых страницах (на <html> нет класса dev-page), после первой прокрутки,
 //       крестик закрывает до конца сессии (sessionStorage).
-//     Обе плашки - одна полоса снизу: сначала cookie, потом «обновляем». На телефоне страница получает отступ
+//     Плашки показываются по очереди: сначала cookie, потом «обновляем». На телефоне страница получает отступ
 //     снизу на высоту полосы - кнопки внизу не перекрываются.
 (function () {
   var ID = 110365930, TG = 'https://t.me/athleticscorpmsc';
@@ -46,40 +46,52 @@
       'background:rgba(10,10,8,.92);border-top:1px solid rgba(242,240,235,.12);position:relative;' +
       'transform:translateY(100%);opacity:0;transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .45s}' +
       '#acBar .row.show{transform:none;opacity:1}' +
+      '#acBar .row-cookie{padding-inline-end:20px}' +
       '#acBar p{margin:0;max-width:72ch;text-align:center}' +
       '#acBar a{color:#F2F0EB;text-decoration:underline;text-decoration-color:rgba(242,240,235,.4);text-underline-offset:.2em}' +
       '#acBar .ok{flex:none;font:600 12px/1 "Golos Text",system-ui,sans-serif;padding:8px 14px;border:1px solid rgba(242,240,235,.4);background:none;color:#F2F0EB;border-radius:2px;cursor:pointer}' +
       '#acBar .x{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:0;background:none;color:#C9C6BE;cursor:pointer;font-size:18px;line-height:1}' +
       '#acBar .x:hover,#acBar .ok:hover{color:#fff;border-color:#F2F0EB}' +
-      '@media (max-width:640px){#acBar .row{padding:10px 46px 10px 14px;gap:10px;font-size:12.5px}#acBar p{text-align:left}}' +
+      '@media (max-width:640px){#acBar .row{padding:10px 46px 10px 14px;gap:10px;font-size:12.5px}#acBar .row-cookie{padding:8px 14px}#acBar .ok{min-height:44px}#acBar p{text-align:left}}' +
       '@media (prefers-reduced-motion:reduce){#acBar .row{transition:none}}';
     d.head.appendChild(css);
     var bar = d.createElement('div'); bar.id = 'acBar'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', 'Уведомления сайта');
     d.body.appendChild(bar);
     function pad() { if (innerWidth < 861) d.body.style.paddingBottom = bar.offsetHeight + 'px'; else d.body.style.paddingBottom = ''; }
     function row(html, closeLabel, onClose, button) {
-      var r = d.createElement('div'); r.className = 'row';
+      var r = d.createElement('div'); r.className = button ? 'row row-cookie' : 'row';
       r.innerHTML = '<p>' + html + '</p>' + (button ? '<button class="ok" type="button">' + button + '</button>' : '<button class="x" type="button" aria-label="' + closeLabel + '">✕</button>');
-      r.querySelector('button').addEventListener('click', function () { onClose(); r.classList.remove('show'); setTimeout(function () { r.remove(); pad(); }, 450); });
+      r.querySelector('button').addEventListener('click', function () {
+        onClose();
+        r.classList.remove('show');
+        setTimeout(function () {
+          r.remove();
+          if (button) {
+            pendingCookie = false;
+            showUpdate();
+          }
+          pad();
+        }, 450);
+      }, { once: true });
       bar.appendChild(r);
       requestAnimationFrame(function () { requestAnimationFrame(function () { r.classList.add('show'); pad(); }); });
       return r;
     }
     // cookie - как на старом сайте: до подтверждения, на всех страницах
-    if (store('localStorage', 'ac_cookie_notice_seen') !== '1')
-      row('Сайт использует файлы cookie для аналитики (Яндекс.Метрика), чтобы улучшать сайт. Подробнее: <a href="' + COOKIES + '">политика cookie</a>.',
+    var pendingCookie = store('localStorage', 'ac_cookie_notice_seen') !== '1';
+    if (pendingCookie)
+      row('Используем cookie и Яндекс.Метрику для аналитики. Подробнее: <a href="' + COOKIES + '">политика cookie</a>.',
         '', function () { store('localStorage', 'ac_cookie_notice_seen', '1'); }, 'Понятно');
     // «Сайт обновляется» - только на живых страницах, после первой прокрутки
-    if (!root.classList.contains('dev-page') && store('sessionStorage', 'ac_update_notice_closed') !== '1') {
-      var shown = false;
-      var show = function () {
-        if (shown || (window.scrollY || 0) < 40) return; shown = true; removeEventListener('scroll', show);
-        var r = row('Мы обновляем сайт. Если что-то не работает, напишите нам в <a href="' + TG + '" target="_blank" rel="noopener">Telegram</a>.',
-          'Закрыть уведомление', function () { store('sessionStorage', 'ac_update_notice_closed', '1'); });
-        bar.insertBefore(r, bar.firstChild);
-      };
-      addEventListener('scroll', show, { passive: true });
+    var updateEnabled = !root.classList.contains('dev-page') && store('sessionStorage', 'ac_update_notice_closed') !== '1';
+    function showUpdate() {
+      if (!updateEnabled || pendingCookie || (window.scrollY || 0) < 40) return;
+      updateEnabled = false;
+      removeEventListener('scroll', showUpdate);
+      row('Мы обновляем сайт. Если что-то не работает, напишите нам в <a href="' + TG + '" target="_blank" rel="noopener">Telegram</a>.',
+        'Закрыть уведомление', function () { store('sessionStorage', 'ac_update_notice_closed', '1'); });
     }
+    if (updateEnabled) addEventListener('scroll', showUpdate, { passive: true });
     addEventListener('resize', pad);
   }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', mount); else mount();

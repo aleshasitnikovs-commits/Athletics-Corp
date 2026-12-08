@@ -81,9 +81,9 @@
 </script>
 <link rel="icon" type="image/png" href="../_assets/img/favicon-ac-64.png">
 <link rel="stylesheet" href="../_assets/tokens.css">
-<link rel="stylesheet" href="../_assets/header.css?v=20261207-6">
+<link rel="stylesheet" href="../_assets/header.css?v=20261208-1">
 <script src="../_assets/header.js?v=20261207-3"></script>
-<script src="../_assets/site.js"></script>
+<script src="../_assets/site.js?v=20261208-1"></script>
 <script>
 /* Режим страницы до загрузки скриптов: без WebGL или при reduced motion - статичная раскладка
    (без построчного выезда заголовков и без 3D), весь текст виден сразу. */
@@ -140,11 +140,14 @@ h2{margin-bottom:var(--sp-5)}
 .spine-hit{position:absolute;right:0;top:0;bottom:0;width:42%;z-index:2;touch-action:pan-y;cursor:grab}
 .spine-hit:active{cursor:grabbing}
 html.no-webgl .spine-hit,html.reduce .spine-hit{display:none}
+.spine-hero-visual{position:absolute;inset:0 0 0 auto;width:42%;pointer-events:none}
+#s01 .spine-hit{width:100%;pointer-events:auto}
 .spine-static{display:none}
-[data-site-theme=light] .spine-static{filter:brightness(.34)}
+:is([data-site-theme=light],[data-site-theme=winter]) .spine-static{filter:brightness(.34)}
+[data-site-theme=winter] #s01 .btn{background:var(--winter-action);border-color:var(--winter-action);color:#fff}
 .spine-stage{display:none}
 html.reduce #spine{display:none}
-html:is(.no-webgl,.reduce) .spine-static{display:block;position:absolute;right:21%;top:calc(50% + 14px);transform:translate(50%,-50%);height:min(80vh,1000px);width:auto;opacity:.9;pointer-events:none}
+html:is(.no-webgl,.reduce) .spine-static{display:block;position:absolute;right:50%;top:calc(50% + 14px);transform:translate(50%,-50%);height:min(80vh,1000px);width:auto;opacity:.9;pointer-events:none}
 
 /* 02 */
 .list{list-style:none;padding:0;margin:var(--sp-6) 0 0;max-width:640px}
@@ -213,7 +216,7 @@ html.lenis,html.lenis body{height:auto}
 @media (max-width:860px){
  .wrap{padding:0 18px}
  .scr{padding:var(--sp-9) 0}
- #s01{align-items:flex-start;padding-top:110px;min-height:auto}
+ #s01{display:block;padding-top:104px;min-height:auto}
  #s03{min-height:auto;padding-bottom:58svh}
  #s04{min-height:auto}
  .spine-hit{display:block;position:absolute;left:0;right:0;width:auto;top:auto;bottom:0;height:58svh}
@@ -221,16 +224,18 @@ html.lenis,html.lenis body{height:auto}
  /* 04: область позвоночника между заголовком и шагами, а не внизу экрана - так он успевает
     погаснуть до начала экрана 05 */
  #s04 .spine-stage{display:block;position:relative;height:52svh;margin:0 -18px var(--sp-5);pointer-events:none}
- /* 01: позвоночник над заголовком по центру (~38% высоты экрана), текст ниже - виден без прокрутки.
-    Вариант «за заголовком справа, яркость 40%» сравнивался 26.10 и отклонён: точки шли сквозь буквы
-    заголовка (скриншоты в _отчёты/скрины/анализ-осанки-2/). */
- #s01{padding-top:calc(80px + 26svh)}
- #s01 .spine-hit{top:72px;bottom:auto;height:26svh}
- html:is(.no-webgl,.reduce) .spine-static{right:50%;top:calc(72px + 2svh);transform:translateX(50%);height:22svh}
+ #s01 .spine-hero-visual{position:relative;inset:auto;width:auto;height:clamp(150px,25svh,235px);margin-top:24px}
+ #s01 .spine-hit{inset:0;height:100%}
+ html:is(.no-webgl,.reduce) .spine-static{top:50%;height:90%}
  #s01 h1{font-size:clamp(29px,8.8vw,36px)}
  #s01 .lead{font-size:clamp(16px,4.6vw,18px);line-height:1.55}
  #s01 .btns{margin-top:var(--sp-5)}
  .ftr{padding:var(--sp-7) 18px var(--sp-8)}
+}
+@media (max-width:360px){
+ #s01{padding-top:96px}
+ #s01 h1{font-size:27px;margin-top:16px}
+ #s01 .lead,#s01 .btns{margin-top:16px}
 }
 html.reduce *{scroll-behavior:auto!important}
 </style>
@@ -293,8 +298,10 @@ html.reduce *{scroll-behavior:auto!important}
       </div>
     </div>
   </div>
-  <div class="spine-hit" data-hit data-stage-box></div>
-  <img class="spine-static" src="../_assets/img/spine-static.png" alt="" width="304" height="1440" loading="lazy">
+  <div class="spine-hero-visual" aria-hidden="true">
+    <div class="spine-hit" data-hit data-stage-box></div>
+    <img class="spine-static" src="../_assets/img/spine-static.png" alt="" width="304" height="1440">
+  </div>
 </section>
 
 <!-- 02 · узнаёте себя -->
@@ -460,7 +467,7 @@ html.reduce *{scroll-behavior:auto!important}
 <script src="../_assets/vendor/ScrollTrigger.min.js"></script>
 <script src="../_assets/vendor/SplitText.min.js"></script>
 <script src="../_assets/vendor/lenis.min.js"></script>
-<script src="analiz.js?v=20261116-formats"></script>
+<script src="analiz.js?v=20261208-1"></script>
 <script type="module" src="../_assets/3d/spine-page.js?v=20261207-2"></script>
 </body>
 </html>

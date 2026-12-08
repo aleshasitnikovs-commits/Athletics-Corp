@@ -103,7 +103,7 @@
     }
     document.head.append(link);
   }
-  preload('modulepreload', '_assets/3d/hero-scene.js?v=20261207-6');
+  preload('modulepreload', '_assets/3d/hero-scene.js?v=20261208-1');
   preload('modulepreload', '_assets/vendor/three/three.core.min.js');
   preload('preload', '_assets/3d/human.glb', 'fetch');
   preload('preload', '_assets/3d/human-samples-25k.bin', 'fetch');
@@ -126,14 +126,14 @@
   }, replayRequested ? 12000 : (winter ? 4500 : 3000));
 })();
 </script>
-<script type="module" src="_assets/home-motion.js?v=20261207-6"
+<script type="module" src="_assets/home-motion.js?v=20261208-1"
         onerror="document.documentElement.classList.add('no-webgl', 'story-static'); window.__reveal(true)"></script>
 <link rel="stylesheet" href="_assets/tokens.css">
-<link rel="stylesheet" href="_assets/header.css?v=20261207-6">
-<script src="_assets/site.js?v=20261207-1"></script>
+<link rel="stylesheet" href="_assets/header.css?v=20261208-1">
+<script src="_assets/site.js?v=20261208-1"></script>
 <link rel="stylesheet" href="_assets/home.css?v=20261207-1">
 <link rel="stylesheet" href="_assets/brand-marks.css?v=20261122-4">
-<link rel="stylesheet" href="_assets/new-year.css?v=20261207-7">
+<link rel="stylesheet" href="_assets/new-year.css?v=20261208-2">
 </head>
 <body>
 <!-- header:start - шаблон _assets/_header-template.mjs, правки там, затем node _assets/_header-apply.mjs -->
@@ -252,7 +252,7 @@
       <div class="ny-postcard-art" aria-hidden="true"><span>2027</span></div>
     </div>
     <div class="ny-result-actions">
-      <a class="home-button is-primary" data-ny-link href="analiz-osanki/">Выбрать формат анализа ↗</a>
+      <a class="home-button is-primary" data-ny-link href="analiz-osanki/?format=online#zapis">Записаться онлайн ↗</a>
       <button class="home-button ny-save" type="button" data-ny-save hidden>Сохранить открытку</button>
     </div>
     <p class="ny-save-status" data-ny-status role="status" hidden></p>
@@ -423,7 +423,7 @@
 
 <script type="module" src="_assets/home-showcase.js?v=20261130-2"></script>
 
-<script type="module" src="_assets/new-year.js?v=20261207-1"></script>
+<script type="module" src="_assets/new-year.js?v=20261208-1"></script>
 
 <script type="module">
 const replay = document.querySelector('.winter-replay');

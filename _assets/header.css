@@ -194,7 +194,8 @@ html.hdr-solid:not([data-header="line"]) .hdr-in::before{-webkit-backdrop-filter
 }
 [data-site-theme="winter"] :is(.hdr,.hdr-menu-fab,.smenu){color:var(--fg)}
 [data-site-theme="winter"] :is(.hdr-menu-fab,.smenu){background:var(--bg)}
-[data-site-theme="winter"] :is(.hdr-in::before,.hdr-menu-fab){border-color:var(--line)}
+[data-site-theme="winter"] .hdr-in::before,
+[data-site-theme="winter"] .hdr-menu-fab{border-color:var(--line)}
 [data-site-theme="winter"].hdr-solid:not([data-header="line"]) .hdr-in::before,
 [data-site-theme="winter"][data-header="line"] .hdr-in::before,
 [data-site-theme="winter"] .hdr-in::before{background:var(--hdr-bg)}
@@ -238,10 +239,11 @@ html.hdr-solid:not([data-header="line"]) .hdr-in::before{-webkit-backdrop-filter
 }
 @media(max-width:600px){
  [data-site-theme="winter"] body:has(:is(.catalog-intro,.landing-intro,main>#s01))::before{
-  width:129px;
+  width:172px;
   height:90px;
-  background-size:155% auto;
-  background-position:0 -22px;
+  background-image:var(--winter-fir-close);
+  background-size:115% auto;
+  background-position:left -20px;
   opacity:.75;
  }
 }
