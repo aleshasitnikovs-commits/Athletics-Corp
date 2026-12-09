@@ -9,9 +9,18 @@ const fields = [
   ['name', 'Имя'], ['studio', 'Студия или компания'], ['contact', 'Телефон или Telegram'],
   ['branches', 'Число филиалов'], ['comment', 'Комментарий'],
 ];
+function goal(name, params) {
+  window.acGoal?.(name, undefined, params);
+}
+
+document.querySelectorAll('a[href="#pilot"]').forEach((link) => {
+  link.addEventListener('click', () => goal('pilot_cta_click', {placement: link.closest('#case') ? 'case' : 'intro'}));
+});
+contact.addEventListener('click', () => goal('pilot_email_click'));
 
 form.addEventListener('input', ({target}) => {
   target.removeAttribute('aria-invalid');
+  if (target.getAttribute('aria-describedby') === status.id) target.removeAttribute('aria-describedby');
   draft.hidden = true;
   copy.hidden = true;
   draftText.value = '';
@@ -30,11 +39,14 @@ function invalidField() {
 
 form.addEventListener('submit', event => {
   event.preventDefault();
+  goal('pilot_form_attempt');
   const invalid = invalidField();
   if (invalid) {
     const [field, error] = invalid;
     status.textContent = error;
     field.setAttribute('aria-invalid', 'true');
+    if (!field.hasAttribute('aria-describedby')) field.setAttribute('aria-describedby', status.id);
+    goal('pilot_form_error', {kind: 'validation'});
     field.focus();
     return;
   }
@@ -43,10 +55,18 @@ form.addEventListener('submit', event => {
     .filter(([, value]) => value)
     .map(([label, value]) => label + ': ' + value);
   lines.push('', 'Согласие на обработку персональных данных для ответа на запрос: подтверждено.');
+  const entry = window.acEntry;
+  if (entry) {
+    lines.push('', 'Страница: /biznes/', 'Страница входа: ' + entry.page);
+    for (const [key, value] of Object.entries(entry.tags || {})) lines.push(key + ': ' + value);
+  }
   draftText.value = lines.join('\r\n');
+  draft.hidden = false;
   copy.hidden = false;
+  goal('pilot_mail_prepared');
   try {
-    const uri = contact.href + '&body=' + encodeURIComponent(lines.join('\r\n').toWellFormed());
+    const body = draftText.value;
+    const uri = contact.href + '&body=' + encodeURIComponent(body.toWellFormed ? body.toWellFormed() : body);
     if (uri.length > 1800) {
       draft.hidden = false;
       status.textContent = 'Письмо получилось длинным. Скопируйте текст и вставьте его в письмо на ac@athleticscorp.ru.';
@@ -55,6 +75,7 @@ form.addEventListener('submit', event => {
     status.textContent = 'Отправьте письмо в почтовом приложении. Если оно не открылось, скопируйте текст и напишите на ac@athleticscorp.ru.';
     window.location.href = uri;
   } catch {
+    goal('pilot_form_error', {kind: 'mail_link'});
     draft.hidden = false;
     status.textContent = 'Не удалось открыть почту. Скопируйте текст и напишите на ac@athleticscorp.ru.';
   }
@@ -63,6 +84,7 @@ form.addEventListener('submit', event => {
 copy.addEventListener('click', async () => {
   try {
     await navigator.clipboard.writeText(draftText.value);
+    goal('pilot_mail_copy');
     status.textContent = 'Текст скопирован. Вставьте его в письмо на ac@athleticscorp.ru с темой «Пилот для студии».';
   } catch {
     draft.hidden = false;

@@ -95,6 +95,7 @@
 }
 .studio-case-copy p { margin: 0; max-width: 30ch; color: var(--soft); line-height: 1.6; }
 .studio-landing .studio-case-copy .btns { align-items: center; gap: 10px 18px; margin-top: 6px; }
+.studio-case-watch { display:inline-flex; align-items:center; gap:8px; min-height:44px; }
 .studio-case-watch::before {
   content: '';
   border-block: 5px solid transparent;

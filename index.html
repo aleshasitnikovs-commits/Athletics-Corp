@@ -91,6 +91,9 @@
   };
 
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const replayRequested = new URLSearchParams(location.search).has('snow-intro');
+  // First visits get the readable page immediately. The full-screen winter intro is opt-in.
+  if (!replayRequested) return;
   root.classList.add('home-scene-loading');
 
   function preload(rel, href, as) {
@@ -108,32 +111,26 @@
   preload('preload', '_assets/3d/human.glb', 'fetch');
   preload('preload', '_assets/3d/human-samples-25k.bin', 'fetch');
 
-  const winter = root.dataset.siteTheme === 'winter';
-  const introKey = winter ? 'ac-winter-intro-v2' : 'ac-home-intro';
-  const replayRequested = winter && new URLSearchParams(location.search).has('snow-intro');
-  if (location.hash && !replayRequested) return;
   try {
-    if (!replayRequested && sessionStorage.getItem(introKey)) return;
     const context = document.createElement('canvas').getContext('webgl2');
     if (!context) return;
     context.getExtension('WEBGL_lose_context')?.loseContext();
-    sessionStorage.setItem(introKey, '1');
   } catch (_) { return; }
   root.classList.add('home-intro-active');
   for (const event of events) addEventListener(event, skip, {capture: true, passive: true});
   startupTimeout = setTimeout(function () {
     if (!document.getElementById('cv')?.classList.contains('is-ready')) skip();
-  }, replayRequested ? 12000 : (winter ? 4500 : 3000));
+  }, 12000);
 })();
 </script>
-<script type="module" src="_assets/home-motion.js?v=20261208-2"
+<script type="module" src="_assets/home-motion.js?v=20261209-1"
         onerror="document.documentElement.classList.add('no-webgl', 'story-static'); window.__reveal(true)"></script>
 <link rel="stylesheet" href="_assets/tokens.css">
 <link rel="stylesheet" href="_assets/header.css?v=20261208-2">
-<script src="_assets/site.js?v=20261208-1"></script>
-<link rel="stylesheet" href="_assets/home.css?v=20261207-1">
+<script src="_assets/site.js?v=20261209-1"></script>
+<link rel="stylesheet" href="_assets/home.css?v=20261209-1">
 <link rel="stylesheet" href="_assets/brand-marks.css?v=20261122-4">
-<link rel="stylesheet" href="_assets/new-year.css?v=20261208-3">
+<link rel="stylesheet" href="_assets/new-year.css?v=20261209-1">
 </head>
 <body>
 <!-- header:start - шаблон _assets/_header-template.mjs, правки там, затем node _assets/_header-apply.mjs -->
@@ -185,7 +182,7 @@
           <a class="home-button" href="investoram/">Инвесторам</a>
         </div>
         <a class="home-link" href="produkty/">Посмотреть продукты и услуги <span aria-hidden="true">↗</span></a>
-        <div class="winter-hero-action"><a class="home-button is-primary" href="#novyy-god">Первый шаг в 2027 <span aria-hidden="true">↓</span></a> <button class="winter-replay" type="button" hidden>Повторить заставку</button></div>
+        <div class="winter-hero-action"><a class="home-button is-primary" href="#novyy-god">Первый шаг в 2027 <span aria-hidden="true">↓</span></a> <button class="winter-replay" type="button" hidden>Посмотреть заставку</button></div>
       </div>
     </div>
     <figure class="home-motion">
@@ -196,6 +193,14 @@
       <figcaption><span class="home-tagline">Понимать человека. Через движение.</span></figcaption>
     </figure>
   </section>
+
+  <script>
+    if (matchMedia('(min-width: 861px)').matches) {
+      const opening = document.querySelector('.home-opening');
+      opening.classList.add('home-panoramic');
+      opening.querySelector('.home-stage').append(opening.querySelector('.home-scene'));
+    }
+  </script>
 
   <section class="home-section home-company" id="ch2read" aria-labelledby="home-company">
     <div class="home-wrap">
@@ -427,7 +432,7 @@
 
 <script type="module">
 const replay = document.querySelector('.winter-replay');
-if (document.documentElement.dataset.siteTheme === 'winter' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   replay.hidden = false;
   replay.addEventListener('click', () => {
     location.replace(location.pathname + '?snow-intro=1');

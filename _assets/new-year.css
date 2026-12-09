@@ -147,12 +147,12 @@
 [data-site-theme="winter"] .winter-hero-action .home-button.is-primary,
 [data-site-theme="winter"] #ac2027 .home-button.is-primary { gap:7px; background:var(--winter-action); border-color:var(--winter-action); color:#fff; }
 [data-site-theme="winter"] :is(.winter-hero-action,#ac2027) .home-button.is-primary:hover { background:#2339b2; border-color:#2339b2; }
-[data-site-theme="winter"] .winter-replay:not([hidden]) {
+.winter-replay:not([hidden]) {
   display: inline-flex; align-items: center; min-height: 44px;
   padding: 4px 12px; color: var(--mute); font: inherit; background: transparent; border: 0;
   text-decoration: underline; text-underline-offset: .22em; cursor: pointer;
 }
-[data-site-theme="winter"] .winter-replay:hover { color: var(--on-surface); }
+.winter-replay:hover { color: var(--on-surface); }
 [data-site-theme="winter"] .home { overflow-x: clip; }
 [data-site-theme="winter"]:not(.home-intro-active) .winter-canopy {
   display: block;
@@ -309,7 +309,7 @@
   [data-site-theme="winter"] #ac2027 .ny-intro img { max-width:225px; }
 }
 
-.has-season-scene:not([data-site-theme="winter"]) :is(.winter-hero-action,#novyy-god) { display:none; }
+.has-season-scene:not([data-site-theme="winter"]) :is(.winter-hero-action > a,#novyy-god) { display:none; }
 [data-site-theme="winter"] .home-opening {
   background: radial-gradient(ellipse 55% 26rem at 78% 6%,#d1dcff85,transparent 83%);
 }

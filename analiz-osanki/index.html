@@ -83,7 +83,7 @@
 <link rel="stylesheet" href="../_assets/tokens.css">
 <link rel="stylesheet" href="../_assets/header.css?v=20261208-2">
 <script src="../_assets/header.js?v=20261208-2"></script>
-<script src="../_assets/site.js?v=20261208-1"></script>
+<script src="../_assets/site.js?v=20261209-1"></script>
 <script>
 /* Режим страницы до загрузки скриптов: без WebGL или при reduced motion - статичная раскладка
    (без построчного выезда заголовков и без 3D), весь текст виден сразу. */
@@ -417,7 +417,7 @@ html.reduce *{scroll-behavior:auto!important}
     <span class="eyebrow">09 · запись</span>
     <h2 class="rv">Записаться на анализ</h2>
     <p class="txt">Выберите формат и оставьте имя и телефон или Telegram. Команда свяжется с вами и уточнит детали записи.</p>
-    <form class="form" id="bookForm" novalidate>
+    <form class="form ym-hide-content ym-disable-submit" id="bookForm" novalidate>
       <div class="field">
         <label for="fFormat">Формат анализа</label>
         <select id="fFormat" name="format" required>
@@ -427,8 +427,8 @@ html.reduce *{scroll-behavior:auto!important}
           <option value="vyezd" data-price-rub="15000">Анализ с выездом · 15 000 ₽</option>
         </select>
       </div>
-      <div class="field"><label for="fName">Имя</label><input id="fName" name="name" type="text" autocomplete="name" required></div>
-      <div class="field"><label for="fContact">Телефон или Telegram</label><input id="fContact" name="contact" type="text" autocomplete="tel" required></div>
+      <div class="field"><label for="fName">Имя</label><input class="ym-disable-keys" id="fName" name="name" type="text" autocomplete="name" required></div>
+      <div class="field"><label for="fContact">Телефон или Telegram</label><input class="ym-disable-keys" id="fContact" name="contact" type="text" autocomplete="tel" required></div>
       <label class="check"><input type="checkbox" id="fConsentData" required><span>Я согласен(на) на <a href="../personal-data-policy/" target="_blank" rel="noopener">обработку персональных данных</a></span></label>
       <label class="check"><input type="checkbox" id="fConsentAds"><span>Я согласен(на) на <a href="../advertising-consent/" target="_blank" rel="noopener">получение рекламных сообщений</a></span></label>
       <div class="btns">

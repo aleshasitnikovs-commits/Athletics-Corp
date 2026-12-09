@@ -87,8 +87,32 @@ if (!reduceMotion.matches) {
   prepareSectionWaves(reduceMotion);
   prepareSectionMotion();
   prepareObservation();
-  import('./3d/hero-scene.js?v=20261208-2').catch(() => {
+  const startScene = () => import('./3d/hero-scene.js?v=20261208-2').catch(() => {
     root.classList.add('no-webgl', 'story-static');
     window.__reveal(true);
   });
+  if (root.classList.contains('home-intro-active')) startScene();
+  else {
+    // Leave the first content paint and initial interaction ahead of WebGL setup.
+    let scheduled = false;
+    const schedule = () => {
+      if (scheduled) return;
+      scheduled = true;
+      setTimeout(() => {
+        if (typeof requestIdleCallback === 'function') requestIdleCallback(startScene, {timeout: 1000});
+        else startScene();
+      }, 800);
+    };
+    try {
+      const observer = new PerformanceObserver(list => {
+        if (list.getEntries().some(entry => entry.name === 'first-contentful-paint')) {
+          observer.disconnect();
+          schedule();
+        }
+      });
+      observer.observe({type: 'paint', buffered: true});
+      // On a slow first paint don't let a short timer start WebGL before the text.
+      setTimeout(() => { observer.disconnect(); schedule(); }, 6000);
+    } catch (_) { schedule(); }
+  }
 }

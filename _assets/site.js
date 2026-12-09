@@ -24,12 +24,29 @@
   })(window, d, 'script', 'https://mc.yandex.ru/metrika/tag.js?id=' + ID, 'ym');
   ym(ID, 'init', { ssr: true, webvisor: true, clickmap: true, ecommerce: 'dataLayer', referrer: d.referrer, url: location.href, accurateTrackBounce: true, trackLinks: true });
 
-  window.acGoal = function (name, then) {
+  window.acGoal = function (name, then, params) {
     var done = false;
     function go() { if (!done) { done = true; if (then) then(); } }
-    try { ym(ID, 'reachGoal', name, {}, go); } catch (e) { }
+    try { ym(ID, 'reachGoal', name, params || {}, go); } catch (e) { }
     if (then) setTimeout(go, 600); else go();
   };
+  // Only campaign codes from the known UTM keys and the canonical page path.
+  // Never store actual form values or arbitrary URL parameters.
+  var sourceKey = 'ac-entry-v1';
+  var tags = {};
+  var query = new URLSearchParams(location.search);
+  ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function (key) {
+    var value = query.get(key);
+    if (value && /^[A-Za-z0-9._-]{1,80}$/.test(value) && !/\d{7,}/.test(value)) tags[key] = value;
+  });
+  var canonical = d.querySelector('link[rel="canonical"]');
+  var entry = {page: canonical ? new URL(canonical.href).pathname : '/', tags: tags};
+  try {
+    var previous = sessionStorage.getItem(sourceKey);
+    if (previous && !Object.keys(tags).length) entry = JSON.parse(previous);
+    else sessionStorage.setItem(sourceKey, JSON.stringify(entry));
+  } catch (_) {}
+  window.acEntry = entry;
   d.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href*="t.me/"]:not([data-author-telegram])');
     if (a) window.acGoal('telegram_click');
