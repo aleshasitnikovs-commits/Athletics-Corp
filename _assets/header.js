@@ -109,15 +109,70 @@
       var garland = document.createElement('span');
       garland.className = 'hdr-garland';
       garland.setAttribute('aria-hidden', 'true');
-      for (var i = 0; i < 16; i++) {
-        var bulb = document.createElement('i');
-        var x = i / 15;
-        bulb.style.setProperty('--x', (x * 100) + '%');
-        bulb.style.setProperty('--y', (Math.cos(x * Math.PI * 4) * 2.4 + (Math.abs(x - .5) ** 5) * 140) + 'px');
-        bulb.style.setProperty('--delay', (-i * 1.37) + 's');
-        garland.append(bulb);
-      }
       btn.parentElement.prepend(garland);
+      var svgNS = 'http://www.w3.org/2000/svg';
+      var lastWidth = 0, lastHeight = 0;
+      function layGarland() {
+        var w = Math.round(garland.clientWidth), h = Math.round(garland.clientHeight);
+        if (w < 130 || !h || (w === lastWidth && h === lastHeight)) return;
+        lastWidth = w; lastHeight = h;
+        var svg = document.createElementNS(svgNS, 'svg');
+        svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+        svg.setAttribute('focusable', 'false');
+        var segments = Math.max(3, Math.round((w - 66) / 95));
+        var step = (w - 66) / segments;
+        var cord = 'M 33 ' + (h + 1) + ' C 9 ' + (h + 4) + ' -3 ' + (h - 8) + ' 3 27 C 7 10 16 3 33 3';
+        for (var n = 0; n < segments; n++) {
+          var x = 33 + n * step;
+          cord += ' C ' + (x + step * .33) + ' -1 ' + (x + step * .66) + ' 9 ' + (x + step) + ' 3';
+        }
+        cord += ' C ' + (w - 16) + ' 3 ' + (w - 7) + ' 10 ' + (w - 3) + ' 27 C ' + (w + 3) + ' ' + (h - 8) + ' ' + (w - 9) + ' ' + (h + 4) + ' ' + (w - 33) + ' ' + (h + 1);
+        for (var layer of ['garland-wire-shadow', 'garland-wire', 'garland-wire-highlight']) {
+          var path = document.createElementNS(svgNS, 'path');
+          path.setAttribute('d', cord);
+          path.setAttribute('class', layer);
+          svg.append(path);
+        }
+        garland.replaceChildren(svg);
+        var colors = [
+          ['#d34653','#8d1829','#ffb6a7'],
+          ['#f3be57','#a26618','#fff2b0'],
+          ['#719ded','#2d54ac','#d3e8ff'],
+          ['#62b28c','#246646','#c6f5cf']
+        ];
+        // The glass hangs radially out from the capsule, including its rounded ends.
+        function cubic(a, b, c, d, t) {
+          var u = 1 - t;
+          return u*u*u*a + 3*u*u*t*b + 3*u*t*t*c + t*t*t*d;
+        }
+        var lower = [cubic(33,9,-3,3,.66),cubic(h+1,h+4,h-8,27,.66)];
+        var upper = [cubic(3,7,16,33,.45),cubic(27,10,3,3,.45)];
+        var positions = [[lower[0],lower[1],-120],[upper[0],upper[1],-45]];
+        var count = Math.max(3, Math.round((w - 78) / 55));
+        for (var j = 0; j <= count; j++) {
+          var bx = 39 + (w - 78) * j / count;
+          var phase = ((bx - 33) / step) % 1;
+          var by = cubic(3,-1,9,3,phase);
+          positions.push([bx,by,j % 2 ? 12 : -12]);
+        }
+        positions.push([w-upper[0],upper[1],45],[w-lower[0],lower[1],120]);
+        positions.forEach(function (point, i) {
+          var bulb = document.createElement('i');
+          var color = colors[i % colors.length];
+          bulb.style.setProperty('--x', point[0] + 'px');
+          bulb.style.setProperty('--y', point[1] + 'px');
+          bulb.style.setProperty('--angle', point[2] + 'deg');
+          bulb.style.setProperty('--glass', color[0]);
+          bulb.style.setProperty('--glass-shadow', color[1]);
+          bulb.style.setProperty('--glass-highlight', color[2]);
+          bulb.style.setProperty('--delay', (-i * 1.37) + 's');
+          garland.append(bulb);
+        });
+      }
+      layGarland();
+      if ('ResizeObserver' in window) new ResizeObserver(layGarland).observe(garland);
+      else addEventListener('resize', layGarland, { passive: true });
+      addEventListener('site:theme', layGarland);
       var branches = [
         ['.home-opening', 'winter-canopy'],
         ['.home-motion', 'winter-canopy-mobile'],
