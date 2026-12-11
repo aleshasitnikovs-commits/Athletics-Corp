@@ -1,0 +1,73 @@
+/* Mobile composition pass: existing tokens, content and 3D scenes are retained.
+   Scoped to the four commercial pages; desktop composition is unchanged. */
+@media (max-width: 620px) {
+  /* Consistent touch targets inside the existing navigation pill. */
+  .hdr .hdr-menu { width: 44px; height: 44px; }
+  .hdr .hdr-cta { min-height: 44px; padding-inline: 14px; }
+
+  /* A clear rhythm: label, heading, explanation, scene, primary action. */
+  .home .home-hero { padding-block: 104px 36px; }
+  .home-hero h1 { font-size: clamp(1.48rem, 6.5vw, 1.75rem); font-weight: 270; margin-block: 10px 14px; line-height: 1.15; }
+  .home-hero .home-lead { font-size: 1.025rem; line-height: 1.5; }
+  .home-hero .home-motion { margin-top: 12px; }
+  .home-hero .home-scene { height: clamp(168px, 24svh, 220px); }
+  .home-motion figcaption { margin-top: 5px; line-height: 1.5; }
+  .home-hero-actions { display: grid; gap: 6px; margin-top: 18px; }
+  .home-hero-actions .home-actions { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 8px; }
+  .home-hero-actions .home-button { min-height: 48px; }
+  .home-hero-actions > .home-link { min-height: 44px; margin-top: 0; align-items: center; }
+  [data-site-theme="winter"] .winter-hero-action { margin-top: 0; }
+  [data-site-theme="winter"] .winter-hero-action .home-button.is-primary {
+    min-height: 44px; padding: 4px 0; border: 0; background: transparent;
+    color: var(--winter-action, var(--site-accent)); font-weight: 500;
+    text-decoration: underline; text-underline-offset: .25em;
+  }
+  [data-site-theme="winter"] .winter-hero-action .home-button.is-primary:hover { background: transparent; }
+  .home .home-section { padding-block: 48px; scroll-margin-top: 98px; }
+  .home-section .home-kicker + h2, .home-section .home-kicker + .home-intro { margin-top: 12px; }
+  .home-section .home-intro { gap: 14px; }
+  .home-section .home-intro p { font-size: 1.025rem; line-height: 1.55; }
+  .home-system { margin-block: 28px 12px; gap: 20px; }
+  .home-system li { padding-top: 12px; }
+  .home-system h3 { font-weight: 340; }
+  .home-showcase-heading .home-link { min-height: 44px; }
+
+  /* Studio: less vertical copy before the pilot CTA, stronger section hierarchy. */
+  .studio-landing.landing { padding-top: 104px; }
+  .studio-landing .landing-intro h1 {
+    font-size: clamp(1.78rem, 7.5vw, 2rem); line-height: 1.16;
+    font-weight: 300; text-wrap: balance; overflow-wrap: break-word;
+  }
+  .studio-landing .landing-intro .lead { font-size: 1.0625rem; line-height: 1.58; margin-top: 20px; }
+  .studio-landing .landing-intro .btns { margin-top: 24px; gap: 8px 16px; }
+  .studio-landing .landing-intro .studio-link { display: inline-flex; min-height: 44px; align-items: center; }
+  .studio-landing .landing-intro { margin-bottom: 32px; }
+  .studio-landing .landing-sections { gap: 24px; }
+  .studio-landing .landing-sections h2 { font-size: 1.2rem; font-weight: 340; }
+  .studio-landing .studio-section { scroll-margin-top: 106px; }
+  .studio-landing .studio-case-watch { min-height: 44px; display: inline-flex; align-items: center; }
+
+  /* Analysis: avoid the oversized leading text block and near-invisible static fallback. */
+  #s01 h1 { font-size: clamp(1.78rem, 7.7vw, 2rem); line-height: 1.14; font-weight: 300; margin-top: 18px; }
+  #s01 .lead { font-size: 1.0625rem; line-height: 1.55; margin-top: 18px; }
+  #s01 .btns { margin-top: 20px; }
+  #s01 .spine-hero-visual { margin-top: 16px; }
+  [data-site-theme="winter"]:is(.no-webgl,.reduce) #s01 .spine-static,
+  [data-site-theme="light"]:is(.no-webgl,.reduce) #s01 .spine-static {
+    filter: brightness(.2) drop-shadow(0 0 .55px currentColor); opacity: 1;
+  }
+
+  /* Catalogue: coherent, balanced status grid and comfortable selector. */
+  .catalog-filters { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; padding-bottom: 16px; }
+  .catalog-filters a { justify-content: space-between; min-height: 48px; gap: 4px; font-size: .87rem; line-height: 1.3; padding: 8px 10px; }
+  .catalog-filters span { flex: none; }
+  .catalog-exhibit-picker select { min-height: 48px; }
+  .catalog-exhibit-actions .btn { min-height: 44px; }
+  [data-site-theme="winter"] .catalog-exhibit-stage .stage[data-obj="spine"] img.static { filter: brightness(1.8) contrast(1.12); }
+}
+
+@media (max-width: 350px) {
+  .home-hero-actions .home-actions { grid-template-columns: 1fr; }
+  .catalog-filters a { padding-inline: 8px; font-size: .81rem; }
+  .hdr .hdr-cta { padding-inline: 10px; }
+}
