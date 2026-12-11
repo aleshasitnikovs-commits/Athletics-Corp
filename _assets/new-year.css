@@ -15,42 +15,9 @@
   :where(#ac2027) .ny-intro h2 { font:400 clamp(1.7rem,5vw,3.35rem)/1.04 system-ui,sans-serif; letter-spacing:-.06em; text-wrap:balance; }
   :where(#ac2027) .ny-intro p { margin-top:12px; color:#ccd7f5; }
   :where(#ac2027) :is(.ny-toys,.ny-fruit) { position:absolute; pointer-events:none; }
-  :where(#ac2027) .ny-toys { inset:0 clamp(16px,5%,48px) auto auto; width:100px; height:108px; }
-  :where(#ac2027) .ny-toy { position:absolute; display:block; top:58px; border-radius:50%; }
-  :where(#ac2027) .ny-toy::before {
-    content:"";
-    position:absolute;
-    bottom:100%;
-    left:calc(50% - .5px);
-    height:70px;
-    border-left:1px solid #d6bd8b;
-  }
-  :where(#ac2027) .ny-toy::after {
-    content:"";
-    position:absolute;
-    bottom:91%;
-    left:calc(50% - 4px);
-    width:8px;
-    height:5px;
-    border-radius:2px;
-    background:#e2c48e;
-  }
-  :where(#ac2027) .ny-toy-red {
-    right:5px;
-    width:38px;
-    height:38px;
-    background:
-      radial-gradient(ellipse at 33% 24%,#fff5ceba,transparent 30%),
-      linear-gradient(155deg,transparent 46%,#d19e59 47% 50%,transparent 51% 58%,#eac88c 59% 61%,transparent 62%),
-      radial-gradient(circle at 40% 36%,#d55257,#941d35 57%,#410e28);
-  }
-  :where(#ac2027) .ny-toy-silver {
-    top:44px;
-    left:19px;
-    width:26px;
-    height:32px;
-    background:radial-gradient(ellipse at 35% 22%,#fff,transparent 35%),repeating-linear-gradient(90deg,#c8dfef,#557995 4px,#bfd5eb 7px);
-  }
+  :where(#ac2027) .ny-toys { inset:0 clamp(16px,5%,48px) auto auto; width:clamp(108px,10vw,145px); height:132px; z-index:1; }
+  :where(#ac2027) .ny-toy-ac { --orb:clamp(37px,4.1vw,58px); --cord:clamp(39px,5.2vw,72px); top:-2px; right:4px; }
+  :where(#ac2027) .ny-toy-ac-silver { --orb:clamp(29px,3.2vw,45px); --cord:clamp(28px,3.3vw,46px); top:-2px; left:12px; }
   :where(#ac2027) .ny-fruit { inset:auto 24px -8px auto; width:114px; height:62px; }
   :where(#ac2027) .ny-fruit i {
     position:absolute;

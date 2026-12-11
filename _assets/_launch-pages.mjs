@@ -21,9 +21,9 @@ function head({ rel, title, desc, path, noindex = false, extra = '' }) {
 <title>${esc(title)}</title>
 ${desc ? `<meta name="description" content="${esc(desc)}">\n` : ''}${noindex ? '<meta name="robots" content="noindex">\n' : ''}${path !== null ? `<link rel="canonical" href="https://athleticscorp.ru/${path}">\n` : ''}<link rel="icon" type="image/png" href="${rel}_assets/img/favicon-ac-64.png">
 <link rel="stylesheet" href="${rel}_assets/tokens.css">
-<link rel="stylesheet" href="${rel}_assets/header.css?v=20261211-5">
+<link rel="stylesheet" href="${rel}_assets/header.css?v=20261211-6">
 <link rel="stylesheet" href="${rel}_assets/page.css">
-<script src="${rel}_assets/header.js?v=20261211-5"></script>
+<script src="${rel}_assets/header.js?v=20261211-6"></script>
 <script src="${rel}_assets/site.js?v=20261209-1"></script>
 ${extra}</head>
 <body>
@@ -81,8 +81,8 @@ for (const [k, [txt, href, btn]] of Object.entries(THANKS)) {
 // Стили и скрипты пишет тот же скрипт после <base>: иначе браузер успевает заранее запросить их по
 // относительным путям от адреса ошибки (лишние 404 в консоли).
 const BASE = `<script>(function(){var h=location.hostname,p=location.pathname.split('/');document.write('<base href="'+(/github\\.io$/.test(h)&&p[1]?'/'+p[1]+'/':'/')+'">'
- +'<link rel="icon" type="image/png" href="_assets/img/favicon-ac-64.png"><link rel="stylesheet" href="_assets/tokens.css"><link rel="stylesheet" href="_assets/header.css?v=20261211-5"><link rel="stylesheet" href="_assets/page.css">'
- +'<scr'+'ipt src="_assets/header.js?v=20261211-5"></scr'+'ipt><scr'+'ipt src="_assets/site.js?v=20261209-1"></scr'+'ipt>')})();</script>\n`;
+ +'<link rel="icon" type="image/png" href="_assets/img/favicon-ac-64.png"><link rel="stylesheet" href="_assets/tokens.css"><link rel="stylesheet" href="_assets/header.css?v=20261211-6"><link rel="stylesheet" href="_assets/page.css">'
+ +'<scr'+'ipt src="_assets/header.js?v=20261211-6"></scr'+'ipt><scr'+'ipt src="_assets/site.js?v=20261209-1"></scr'+'ipt>')})();</script>\n`;
 const head404 = head({ rel: '', title: 'Страница не найдена | Атлетикс Корп', desc: '', path: null, extra: '<meta name="robots" content="noindex">\n' })
   .replace(/<link rel="(icon|stylesheet)"[^>]*>\n|<script src="_assets\/[^"]*"><\/script>\n/g, '').replace('<meta charset="utf-8">\n', '<meta charset="utf-8">\n<!-- head:manual -->\n' + BASE);   // пометка для _header-apply.mjs
 W('404.html', head404 + `<main class="center">

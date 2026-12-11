@@ -84,7 +84,9 @@ arrangeScene();
 desktop.addEventListener('change', arrangeScene);
 prepareInstituteMarks();
 if (!reduceMotion.matches) {
-  prepareSectionWaves(reduceMotion);
+  // The winter shell reveals sections with its own snow particles. Other
+  // themes keep the original point-field wave unchanged.
+  if (root.dataset.siteTheme !== 'winter') prepareSectionWaves(reduceMotion);
   prepareSectionMotion();
   prepareObservation();
   const startScene = () => import('./3d/hero-scene.js?v=20261208-2').catch(() => {

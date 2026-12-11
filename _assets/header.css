@@ -179,6 +179,11 @@ html.hdr-solid:not([data-header="line"]) .hdr-in::before{-webkit-backdrop-filter
  display:block;position:absolute;inset:0;
  z-index:1;pointer-events:none;overflow:visible;
 }
+/* The hanging glass extends past the usual header height. Hide the full
+   silhouette when the floating navigation moves offscreen. */
+[data-site-theme="winter"][data-header="pill"] .hdr.is-hidden{transform:translateY(-120px)}
+[data-site-theme="winter"][data-header="line"] .hdr.is-hidden{transform:translateY(calc(-100% - 44px))}
+@media(max-width:860px){[data-site-theme="winter"][data-header="rail"] .hdr.is-hidden{transform:translateY(calc(-100% - 44px))}}
 .hdr-garland .garland-physical{display:block;position:absolute;left:-10px;top:-14px;width:calc(100% + 20px);height:calc(100% + 30px);max-width:none;object-fit:fill;filter:drop-shadow(0 1.5px 1.2px #172c3150);pointer-events:none}
 .hdr-garland i{
  position:absolute;left:var(--x);top:var(--y);width:4px;height:4px;border-radius:50%;
@@ -312,7 +317,7 @@ html.hdr-solid:not([data-header="line"]) .hdr-in::before{-webkit-backdrop-filter
 }
 
 /* Winter 2027 — silver frost, tactile glass and warm light. All decor is theme-scoped. */
-.winter-finale,.winter-snow-button,.winter-snow-wave{display:none}
+.winter-finale,.winter-snow-wave{display:none}
 [data-site-theme="winter"]:not([data-header="line"]) .hdr-in::before{
  background:radial-gradient(ellipse 88px 15px at 5% 0%,#fff 3%,#e4eeff96 46%,transparent 92%),radial-gradient(ellipse 88px 15px at 95% 0%,#fff 3%,#e4eeff96 46%,transparent 92%),linear-gradient(180deg,#fffdf5ef 0%,#f8fafff2 20%,#eef3ffe8 100%);
  box-shadow:inset 0 1px 1px #fff,inset 0 -1px 2px #c3d3ec70,0 5px 20px #24375c0b;
@@ -333,15 +338,15 @@ html.hdr-solid:not([data-header="line"]) .hdr-in::before{-webkit-backdrop-filter
 .hdr-garland .winter-ornament{--orb:24px;--cord:8px;top:calc(100% - 5px);z-index:3}
 .garland-ornament--left{left:17px}
 .garland-ornament--right{right:19px}
-.ny-toy-ac{--orb:39px;--cord:55px;top:-1px;right:4px}
-
-[data-site-theme="winter"] .winter-snow-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid #9db2d765;background:#f8faff90;border-radius:999px;min-height:44px;padding:0 12px;color:#3048c7;font:500 13px/1.2 'Golos Text',system-ui,sans-serif;cursor:pointer;touch-action:manipulation;white-space:nowrap}
-.winter-snow-icon{font-size:19px;line-height:1;display:inline-block;transition:transform .45s ease}
-.winter-snow-button:hover .winter-snow-icon{transform:rotate(60deg)}
-.winter-snow-button:focus-visible,.winter-finale-link:focus-visible{outline:2px solid #6e8aff;outline-offset:3px}
+.winter-finale-link:focus-visible{outline:2px solid #6e8aff;outline-offset:3px}
 [data-site-theme="winter"] .winter-hero-action{display:flex;align-items:center;flex-wrap:wrap;gap:7px 12px}
-[data-site-theme="winter"] .winter-snow-wave{display:block;position:fixed;inset:0;z-index:50;pointer-events:none;overflow:hidden;contain:strict}
+[data-site-theme="winter"] .winter-snow-host{position:relative}
+[data-site-theme="winter"] .winter-snow-wave{display:block;position:absolute;inset:0 0 auto;z-index:5;height:min(100%,clamp(192px,24vw,330px));pointer-events:none;overflow:hidden;contain:strict}
 .winter-snow-wave canvas{display:block;width:100%;height:100%;pointer-events:none}
+[data-site-theme="winter"] .winter-section-entering > :is(.home-kicker,.home-intro,.home-system,.home-cards,.home-showcase,.home-method,.home-handoff,.home-routes,#ac2027,.winter-finale-copy,.studio-case-chapter,h2:not(.rv),p:not(.rv),.catalog-filters){animation:winter-section-in .82s cubic-bezier(.22,.61,.36,1) both}
+[data-site-theme="winter"] .winter-section-entering > :is(.home-showcase,.home-system,.home-cards,.home-method,.home-handoff){animation-delay:.08s}
+@keyframes winter-section-in{from{opacity:.73;transform:translateY(9px)}to{opacity:1;transform:none}}
+[data-site-theme="winter"] .winter-section-entering:focus-within > :not(.winter-snow-wave){animation:none}
 
 [data-site-theme="winter"] .winter-finale{
  display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);position:relative;isolation:isolate;overflow:hidden;
@@ -357,7 +362,6 @@ html.hdr-solid:not([data-header="line"]) .hdr-in::before{-webkit-backdrop-filter
 .winter-finale p{margin:0;color:#c4d3f1;max-width:40ch;text-wrap:pretty}
 .winter-finale-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:20px}
 .winter-finale-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#f6e5bd;text-decoration:underline;text-underline-offset:4px;font-weight:500}
-[data-site-theme="winter"] .winter-finale .winter-snow-button{color:#eaf2ff;border-color:#a8c3ff47;background:#b5cfff14}
 .winter-finale-art{position:relative;min-height:220px;pointer-events:auto;touch-action:pan-y}
 .winter-finale-fir{position:absolute;inset:-48px -25px auto auto;width:min(120%,530px);aspect-ratio:1280/530;background:var(--winter-fir-close) center/contain no-repeat;rotate:-3deg;opacity:.95;filter:drop-shadow(0 8px 8px #03112d66)}
 .winter-finale-glow{position:absolute;inset:20% 8% 0 2%;background:radial-gradient(ellipse at 47% 57%,#6e96ff30,transparent 66%)}
@@ -387,5 +391,6 @@ html.hdr-solid:not([data-header="line"]) .hdr-in::before{-webkit-backdrop-filter
  [data-site-theme="winter"] .winter-hero-action{gap:6px 8px}
 }
 @media(prefers-reduced-motion:reduce){
- .winter-snow-icon{transition:none}.winter-snow-button:hover .winter-snow-icon{transform:none}
+ [data-site-theme="winter"] .winter-snow-wave{display:none}
+ [data-site-theme="winter"] .winter-section-entering > :not(.winter-snow-wave){animation:none}
 }
