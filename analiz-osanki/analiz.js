@@ -68,6 +68,20 @@
   var form = document.getElementById("bookForm"), fStatus = document.getElementById("fStatus");
   var b = document.getElementById("fSubmit");
   var format = document.getElementById("fFormat");
+  var validFormats = ["online", "ochno", "vyezd"];
+  function goal(name, params) {
+    if (window.acGoal) window.acGoal(name, undefined, params);
+  }
+  var started = false;
+  function markStarted() {
+    if (started) return;
+    started = true;
+    goal("analysis_form_start");
+  }
+  form.addEventListener("input", markStarted);
+  document.querySelectorAll('a[href="#zapis"]:not([data-format])').forEach(function (link) {
+    link.addEventListener("click", function () { goal("analysis_cta_click", { format: "unspecified" }); });
+  });
   var requestedFormat = new URLSearchParams(location.search).get("format");
   if (requestedFormat && Array.from(format.options).some(function (option) {
     return !option.disabled && option.value === requestedFormat;
@@ -75,12 +89,18 @@
   document.querySelectorAll("a[data-format]").forEach(function (link) {
     link.addEventListener("click", function () {
       format.value = link.dataset.format;
+      if (validFormats.indexOf(format.value) !== -1) goal("analysis_cta_click", { format: format.value });
     });
   });
-  function fErr(t) { fStatus.textContent = t; fStatus.classList.add("err"); }
+  function fErr(t, kind) {
+    fStatus.textContent = t; fStatus.classList.add("err");
+    goal("analysis_form_error", { kind: kind });
+  }
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     if (b.disabled) return;
+    markStarted();
+    goal("analysis_form_attempt");
     fStatus.textContent = "";
     fStatus.classList.remove("err");
     var name = document.getElementById("fName").value.trim();
@@ -91,33 +111,41 @@
     var price = Number(option && option.dataset.priceRub);
     if (!format.value || !Number.isFinite(price) || price <= 0) {
       format.focus();
-      return fErr("Выберите формат анализа.");
+      return fErr("Выберите формат анализа.", "format");
     }
-    if (!name || !contact) return fErr("Заполните имя и телефон или Telegram.");
-    if (!consentData) return fErr("Подтвердите согласие на обработку персональных данных.");
+    if (!name || !contact) return fErr("Заполните имя и телефон или Telegram.", "required");
+    if (!consentData) return fErr("Подтвердите согласие на обработку персональных данных.", "consent");
     var submitLabel = b.textContent;
     b.disabled = true; b.textContent = "Отправляем…";
+    var payload = {
+      name: name, contact: contact, format: option.value,
+      price: price, currency: "RUB", consent_ads: consentAds ? "да" : "нет",
+      page: "analiz-osanki", _subject: "Запись на анализ осанки, Атлетикс Корп"
+    };
+    // Preserve campaign attribution in the existing request, not in analytics goals.
+    var entry = window.acEntry;
+    if (entry && typeof entry.page === "string" && /^\/[a-z0-9/-]*$/.test(entry.page)) payload.entry_page = entry.page;
+    ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"].forEach(function (key) {
+      var value = entry && entry.tags && entry.tags[key];
+      if (typeof value === "string" && /^[A-Za-z0-9._-]{1,80}$/.test(value) && !/\d{7,}/.test(value)) payload[key] = value;
+    });
     fetch(FORMSPREE, {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({
-        name: name, contact: contact, format: option.value,
-        price: price, currency: "RUB", consent_ads: consentAds ? "да" : "нет",
-        page: "analiz-osanki", _subject: "Запись на анализ осанки, Атлетикс Корп",
-      }),
+      body: JSON.stringify(payload),
     }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { r: r, d: d }; }); })
       .then(function (x) {
         if (x.r.ok && x.d.ok !== false && (x.d.ok === true || x.d.next)) {
           // цель Метрики «заявка на анализ» (_assets/site.js), переход - после её отправки
           var go = function () { location.href = "../spasibo-analiz/"; };
-          if (window.acGoal) window.acGoal("full_request", go); else go();
+          if (window.acGoal) window.acGoal("full_request", go, { format: option.value }); else go();
           return;
         }
         throw new Error("formspree " + x.r.status);
       })
       .catch(function () {
         b.disabled = false; b.textContent = submitLabel;
-        fErr("Не получилось отправить. Напишите напрямую: ac@athleticscorp.ru");
+        fErr("Не получилось отправить. Напишите напрямую: ac@athleticscorp.ru", "delivery");
       });
   });
 

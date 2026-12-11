@@ -18,7 +18,15 @@ document.querySelectorAll('a[href="#pilot"]').forEach((link) => {
 });
 contact.addEventListener('click', () => goal('pilot_email_click'));
 
+let started = false;
+function markStarted() {
+  if (started) return;
+  started = true;
+  goal('pilot_form_start');
+}
+
 form.addEventListener('input', ({target}) => {
+  if (target !== draftText) markStarted();
   target.removeAttribute('aria-invalid');
   if (target.getAttribute('aria-describedby') === status.id) target.removeAttribute('aria-describedby');
   draft.hidden = true;
@@ -39,6 +47,7 @@ function invalidField() {
 
 form.addEventListener('submit', event => {
   event.preventDefault();
+  markStarted();
   goal('pilot_form_attempt');
   const invalid = invalidField();
   if (invalid) {
