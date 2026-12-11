@@ -179,49 +179,40 @@ html.hdr-solid:not([data-header="line"]) .hdr-in::before{-webkit-backdrop-filter
  display:block;position:absolute;inset:0;
  z-index:1;pointer-events:none;overflow:visible;
 }
-.hdr-garland svg{
- position:absolute;inset:0;width:100%;height:100%;overflow:visible;
- fill:none;stroke-linecap:round;stroke-linejoin:round;
-}
-.garland-wire-shadow{stroke:#17362edf;stroke-width:3.8;transform:translateY(1px);opacity:.26}
-.garland-wire{stroke:#31594e;stroke-width:2.5}
-.garland-wire-highlight{stroke:#9bb9a9;stroke-width:.72;transform:translateY(-.62px);opacity:.85}
+.hdr-garland .garland-physical{display:block;position:absolute;left:-10px;top:-14px;width:calc(100% + 20px);height:calc(100% + 30px);max-width:none;object-fit:fill;filter:drop-shadow(0 1.5px 1.2px #172c3150);pointer-events:none}
 .hdr-garland i{
- position:absolute;left:var(--x);top:var(--y);width:12px;height:15px;
- border-radius:52% 52% 42% 42% / 64% 64% 35% 35%;
- transform:translate(-50%,calc(-100% - 2px)) rotate(var(--angle));
- transform-origin:center calc(100% + 2px);
- color:var(--glass);
- background:
-  radial-gradient(ellipse 24% 36% at 30% 24%,#fff9 5%,transparent 95%),
-  radial-gradient(ellipse 62% 63% at 36% 30%,var(--glass-highlight),transparent 92%),
-  linear-gradient(115deg,var(--glass) 28%,var(--glass-shadow) 100%);
- border:1px solid color-mix(in srgb,var(--glass-shadow) 55%,transparent);
- box-shadow:inset 0 -2px 3px #121b3242,0 1px 3px #111b3250;
-}
-.hdr-garland i::before{
- content:"";position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);
- width:8px;height:5px;border-radius:1px 1px 2px 2px;
- background:repeating-linear-gradient(0deg,#456056 0 1px,#80968c 1px 2px);
- box-shadow:0 1px 1px #122d2a61;
+ position:absolute;left:var(--x);top:var(--y);width:4px;height:4px;border-radius:50%;
+ transform:translate(-50%,-50%);background:transparent;
 }
 .hdr-garland i::after{
- content:"";position:absolute;inset:-5px;
- border-radius:50%;background:radial-gradient(ellipse,currentColor,transparent 67%);
- opacity:.36;pointer-events:none;
- animation:garland-breathe 5.2s ease-in-out var(--delay) infinite;
+ content:"";position:absolute;inset:-9px;border-radius:50%;
+ background:radial-gradient(ellipse,#fff6dcce 0%,#ffe4a074 24%,#f0c87832 48%,transparent 72%);
+ opacity:.8;pointer-events:none;animation:garland-breathe 6.4s ease-in-out var(--delay) infinite;
 }
 @keyframes garland-breathe{
- 0%,100%{opacity:.45}
- 48%,65%{opacity:.09}
+ 0%,100%{opacity:.95}
+ 48%,65%{opacity:.47}
+}
+.hdr-garland .garland-reflection{position:absolute;left:var(--x);top:var(--y);width:19px;height:9px;transform:translate(-50%,-20%);background:radial-gradient(ellipse,#f2ce7d80,transparent 72%);border-radius:50%;opacity:.48;animation:garland-reflect 6.4s ease-in-out var(--delay) infinite}
+@keyframes garland-reflect{0%,100%{opacity:.55}48%,65%{opacity:.2}}
+[data-site-theme="winter"]:not(.home-intro-active) .hdr-garland.is-illuminating i{animation:garland-light-run .9s ease-out var(--pulse-delay) 1 both}
+@keyframes garland-light-run{0%,100%{box-shadow:none;background:transparent}35%{box-shadow:0 0 7px 3px #e9f6ff,0 0 17px 3px #527cec92;background:#f6fbff}}
+.garland-sprig{position:absolute;top:-3px;width:110px;height:36px;background:var(--winter-header-fir) center/contain no-repeat;pointer-events:none;filter:drop-shadow(0 2px 2px #18382745);z-index:2}
+.garland-sprig--left{left:-88px;transform:rotate(7deg)}
+.garland-sprig--right{right:-88px;transform:scaleX(-1) rotate(7deg)}
+@media(min-width:861px) and (max-width:1020px){
+ .garland-sprig{width:83px;height:32px}
+ .garland-sprig--left{left:-65px}.garland-sprig--right{right:-65px}
 }
 [data-header="rail"] .hdr .hdr-garland{display:none}
 [data-header="line"] .hdr-garland{inset:10px 16px 3px}
 @media(max-width:860px){
  [data-header="pill"][data-site-theme="winter"] .hdr-garland{inset:0 5px}
  [data-header="rail"][data-site-theme="winter"] .hdr .hdr-garland{display:block;inset:9px 14px 3px}
- .hdr-garland i{width:10px;height:13px}
- .hdr-garland i::before{width:7px}
+ .hdr-garland i{width:3px;height:3px}
+ .garland-sprig{width:66px;height:23px;top:-12px}
+ .garland-sprig--left{left:0;transform:scaleX(-1)}
+ .garland-sprig--right{right:0;transform:none}
 }
 [data-site-theme="winter"] .winter-branch{
  --branch-pivot:right top;
@@ -235,7 +226,7 @@ html.hdr-solid:not([data-header="line"]) .hdr-in::before{-webkit-backdrop-filter
  70%{rotate:calc(var(--branch-swing) * -.5)}
 }
 @media(prefers-reduced-motion:reduce){
- .hdr-garland i::after,[data-site-theme="winter"] .winter-branch.is-swaying{animation:none}
+ .hdr-garland i::after,.hdr-garland .garland-reflection,[data-site-theme="winter"]:not(.home-intro-active) .hdr-garland.is-illuminating i,[data-site-theme="winter"] .winter-branch.is-swaying{animation:none}
 }
 [data-site-theme="winter"] :is(.catalog-brand-stage,.stage.fallback[data-obj],.catalog-exhibit-stage:not(:has(.stage)))::after{
  content:"";
@@ -245,8 +236,9 @@ html.hdr-solid:not([data-header="line"]) .hdr-in::before{-webkit-backdrop-filter
  opacity:.82;pointer-events:none;
 }
 :root[data-site-theme="winter"]{
- --winter-fir:url("img/new-year/fir-ornaments.webp?v=1");
- --winter-fir-close:url("img/new-year/fir-cone.webp?v=1");
+ --winter-fir:url("img/new-year/fir-luxe.webp");
+ --winter-fir-close:url("img/new-year/fir-luxe.webp");
+ --winter-header-fir:url("img/new-year/fir-sprig.webp");
  --winter-surface:#f3f6ff;--winter-fg:#151d38;--winter-soft:#344565;--winter-muted:#4f6080;
  --winter-line:#29498a2b;--winter-line-strong:#29498a66;--winter-accent:#354dc7;
  --winter-action:#3048c7;--winter-scene:#101c38;
@@ -269,7 +261,8 @@ html.hdr-solid:not([data-header="line"]) .hdr-in::before{-webkit-backdrop-filter
 [data-site-theme="winter"].hdr-solid:not([data-header="line"]) .hdr-in::before,
 [data-site-theme="winter"][data-header="line"] .hdr-in::before,
 [data-site-theme="winter"] .hdr-in::before{background:var(--hdr-bg)}
-[data-site-theme="winter"] :is(.hdr-logo,.hdr-menu-fab) img{filter:brightness(0) saturate(100%) invert(25%) sepia(89%) saturate(1863%) hue-rotate(225deg) brightness(90%)}
+/* Используем исходный фирменный синий, а не зависящую от браузера цепочку фильтров. */
+[data-site-theme="winter"] :is(.hdr-logo,.hdr-menu-fab) img{content:url('img/logo-ac-winter.svg');filter:none}
 [data-site-theme="winter"] .hdr .hdr-cta{background:var(--winter-action);color:#fff}
 [data-site-theme="winter"] :is(.hdr-nav a,.smenu-nav a[aria-current] span,.smenu-foot){color:var(--soft)}
 [data-site-theme="winter"] :is(.hdr-nav a:hover,.hdr-nav a[aria-current],.smenu-nav a:hover span,.smenu-foot a:hover){color:var(--fg)}
@@ -316,4 +309,83 @@ html.hdr-solid:not([data-header="line"]) .hdr-in::before{-webkit-backdrop-filter
   background-position:left -20px;
   opacity:.75;
  }
+}
+
+/* Winter 2027 — silver frost, tactile glass and warm light. All decor is theme-scoped. */
+.winter-finale,.winter-snow-button,.winter-snow-wave{display:none}
+[data-site-theme="winter"]:not([data-header="line"]) .hdr-in::before{
+ background:radial-gradient(ellipse 88px 15px at 5% 0%,#fff 3%,#e4eeff96 46%,transparent 92%),radial-gradient(ellipse 88px 15px at 95% 0%,#fff 3%,#e4eeff96 46%,transparent 92%),linear-gradient(180deg,#fffdf5ef 0%,#f8fafff2 20%,#eef3ffe8 100%);
+ box-shadow:inset 0 1px 1px #fff,inset 0 -1px 2px #c3d3ec70,0 5px 20px #24375c0b;
+}
+[data-site-theme="winter"].hdr-solid:not([data-header="line"]) .hdr-in::before{
+ background:radial-gradient(ellipse 88px 15px at 5% 0%,#fff 3%,#e4eeff96 46%,transparent 92%),radial-gradient(ellipse 88px 15px at 95% 0%,#fff 3%,#e4eeff96 46%,transparent 92%),linear-gradient(180deg,#fffdf5f2 0%,#f9fafff4 20%,#eef3fff2 100%);
+}
+[data-site-theme="winter"] :is(.home-button:not(.is-primary),.btn.ghost,.ny-postcard){box-shadow:inset 0 1px 1px #fffd,0 1px 0 #c7d9ef4d}
+
+.winter-ornament{
+ --orb:28px;--cord:8px;--glass-img:url('img/new-year/glass-blue.webp?v=2');
+ display:block;position:absolute;width:var(--orb);height:calc(var(--orb) * 1.114 + var(--cord));pointer-events:none;transform-origin:center top;
+}
+.winter-ornament--silver{--glass-img:url('img/new-year/glass-silver.webp?v=2')}
+.winter-ornament--gold{--glass-img:url('img/new-year/glass-gold.webp?v=2')}
+.winter-ornament::before{content:"";position:absolute;top:0;left:50%;width:clamp(.6px,calc(var(--orb) * .013),1.4px);height:calc(var(--cord) + 1px);background:linear-gradient(90deg,#776548,#d7c090 58%,#8f7747);transform:translateX(-50%)}
+.winter-glass{position:absolute;bottom:0;left:0;width:var(--orb);height:calc(var(--orb) * 1.114);display:block;background:var(--glass-img) center top / contain no-repeat;filter:drop-shadow(0 calc(var(--orb) * .035) calc(var(--orb) * .045) #172d4c2b)}
+.hdr-garland .winter-ornament{--orb:24px;--cord:8px;top:calc(100% - 5px);z-index:3}
+.garland-ornament--left{left:17px}
+.garland-ornament--right{right:19px}
+.ny-toy-ac{--orb:39px;--cord:55px;top:-1px;right:4px}
+
+[data-site-theme="winter"] .winter-snow-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid #9db2d765;background:#f8faff90;border-radius:999px;min-height:44px;padding:0 12px;color:#3048c7;font:500 13px/1.2 'Golos Text',system-ui,sans-serif;cursor:pointer;touch-action:manipulation;white-space:nowrap}
+.winter-snow-icon{font-size:19px;line-height:1;display:inline-block;transition:transform .45s ease}
+.winter-snow-button:hover .winter-snow-icon{transform:rotate(60deg)}
+.winter-snow-button:focus-visible,.winter-finale-link:focus-visible{outline:2px solid #6e8aff;outline-offset:3px}
+[data-site-theme="winter"] .winter-hero-action{display:flex;align-items:center;flex-wrap:wrap;gap:7px 12px}
+[data-site-theme="winter"] .winter-snow-wave{display:block;position:fixed;inset:0;z-index:50;pointer-events:none;overflow:hidden;contain:strict}
+.winter-snow-wave canvas{display:block;width:100%;height:100%;pointer-events:none}
+
+[data-site-theme="winter"] .winter-finale{
+ display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);position:relative;isolation:isolate;overflow:hidden;
+ box-sizing:border-box;width:min(100% - 2 * clamp(18px,5vw,76px),1264px);margin:clamp(20px,4vw,48px) auto 24px;
+ min-height:220px;border:1px solid #6680b543;border-radius:8px;
+ color:#f4f7ff;background:radial-gradient(ellipse at 76% 34%,#344f9c 0%,#142b5e 28%,#0a1737 60%,#07132e 100%);
+ box-shadow:0 12px 32px #19284919;font:400 15px/1.5 'Golos Text',system-ui,sans-serif;
+}
+.winter-finale::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.58;pointer-events:none;background:radial-gradient(circle at 73% 24%,#f3f7ff 0 1px,transparent 2.4px),radial-gradient(circle at 89% 58%,#ebdbb8 0 1px,transparent 2px),radial-gradient(circle at 65% 83%,#b2caff 0 1.4px,transparent 2.5px),radial-gradient(circle at 94% 22%,#fff 0 1.4px,transparent 3px),radial-gradient(circle at 58% 15%,#edf3ff 0 .6px,transparent 2px),radial-gradient(circle at 83% 75%,#fff 0 .8px,transparent 2px)}
+.winter-finale-copy{position:relative;z-index:2;padding:clamp(24px,5vw,54px);align-self:center}
+.winter-finale-kicker{display:block;font:400 11px/1.5 'JetBrains Mono',monospace;letter-spacing:.14em;color:#bacdf4;margin-bottom:12px}
+.winter-finale h2{margin:0 0 10px;font:400 clamp(24px,3.9vw,46px)/1.16 'Unbounded',system-ui,sans-serif;letter-spacing:-.05em;color:#f4f7ff;text-wrap:balance}
+.winter-finale p{margin:0;color:#c4d3f1;max-width:40ch;text-wrap:pretty}
+.winter-finale-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:20px}
+.winter-finale-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#f6e5bd;text-decoration:underline;text-underline-offset:4px;font-weight:500}
+[data-site-theme="winter"] .winter-finale .winter-snow-button{color:#eaf2ff;border-color:#a8c3ff47;background:#b5cfff14}
+.winter-finale-art{position:relative;min-height:220px;pointer-events:auto;touch-action:pan-y}
+.winter-finale-fir{position:absolute;inset:-48px -25px auto auto;width:min(120%,530px);aspect-ratio:1280/530;background:var(--winter-fir-close) center/contain no-repeat;rotate:-3deg;opacity:.95;filter:drop-shadow(0 8px 8px #03112d66)}
+.winter-finale-glow{position:absolute;inset:20% 8% 0 2%;background:radial-gradient(ellipse at 47% 57%,#6e96ff30,transparent 66%)}
+.winter-finale-main{--orb:clamp(78px,11vw,152px);--cord:44px;top:16%;left:26%}
+.winter-finale-small{--orb:clamp(44px,6.1vw,86px);--cord:35px;top:28%;left:5%}
+.winter-finale-third{--orb:clamp(34px,4.9vw,64px);--cord:62px;top:9%;right:15%}
+.winter-finale--compact{min-height:190px}
+.winter-finale--compact .winter-finale-copy{padding:clamp(20px,3.6vw,40px)}
+.winter-finale--compact .winter-finale-art{min-height:190px}
+.winter-finale--compact .winter-finale-main{--orb:clamp(65px,8vw,108px);--cord:37px}
+.winter-finale--compact .winter-finale-small{--orb:clamp(34px,5vw,64px);--cord:30px}
+.winter-finale--compact .winter-finale-third{--orb:clamp(30px,4vw,52px);--cord:33px}
+[data-site-theme="winter"] .winter-finale+.ftr::before{display:none}
+@media(max-width:860px){
+ .hdr-garland .winter-ornament{--orb:18px;--cord:5px;top:calc(100% - 4px)}
+ .garland-ornament--left{left:11px}.garland-ornament--right{right:11px}
+ .hdr-garland .garland-reflection{width:13px;height:7px}
+}
+@media(max-width:600px){
+ [data-site-theme="winter"] .winter-finale{grid-template-columns:minmax(0,1fr);min-height:0}
+ .winter-finale-copy{padding:25px 20px 12px}
+ .winter-finale-art,.winter-finale--compact .winter-finale-art{min-height:170px;margin-top:1px}
+ .winter-finale-fir{inset:-32px -20px auto auto;width:110%;max-width:375px;rotate:12deg;opacity:.82}
+ .winter-finale-main{--orb:84px;--cord:25px;left:35%;top:24%}
+ .winter-finale-small{--orb:48px;--cord:18px;left:15%;top:30%}
+ .winter-finale-third{--orb:38px;--cord:27px;right:15%;top:13%}
+ [data-site-theme="winter"] .winter-hero-action{gap:6px 8px}
+}
+@media(prefers-reduced-motion:reduce){
+ .winter-snow-icon{transition:none}.winter-snow-button:hover .winter-snow-icon{transform:none}
 }

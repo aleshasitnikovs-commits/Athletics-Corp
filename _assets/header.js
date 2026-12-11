@@ -104,75 +104,232 @@
     menu.querySelector('.smenu-foot').append(menuTheme);
     d.dataset.seasonReady = '1';
 
+    function winterOrnament(tone, extraClass) {
+      var ornament = document.createElement('span');
+      ornament.className = 'winter-ornament winter-ornament--' + tone + (extraClass ? ' ' + extraClass : '');
+      ornament.setAttribute('aria-hidden', 'true');
+      ornament.innerHTML = '<span class="winter-glass"></span>';
+      return ornament;
+    }
+
+    // The hanging point stays fixed. Each ball is a damped pendulum, with
+    // its period derived from the length of the thread and its radius.
+    var ornamentMotions = new WeakMap();
+    function swingOrnaments(host, direction) {
+      if (reduce || currentTheme() !== 'winter' || !host) return;
+      host.querySelectorAll('.winter-ornament').forEach(function (ornament, index) {
+        if (ornamentMotions.has(ornament) || typeof ornament.animate !== 'function') return;
+        var bounds = ornament.getBoundingClientRect();
+        if (!bounds.width || !bounds.height) return;
+        var lengthMetres = Math.max(.035,(bounds.height - bounds.width*.43)*.004);
+        var period = Math.max(.78,Math.min(1.75,2*Math.PI*Math.sqrt(lengthMetres/9.81)));
+        var duration = 2.7, damping = 1.65;
+        var amplitude = (bounds.width < 40 ? 3.6 : 5.1)*(index%2 ? -.84 : 1)*(direction || 1);
+        var frames = [];
+        for (var i=0;i<=60;i++) {
+          var t = i/60*duration;
+          var angle = i===60 ? 0 : amplitude*Math.exp(-damping*t)*Math.sin(2*Math.PI*t/period);
+          frames.push({offset:i/60,transform:'rotate('+angle.toFixed(3)+'deg)'});
+        }
+        var animation = ornament.animate(frames,{duration:duration*1000,delay:index*80,easing:'linear'});
+        ornamentMotions.set(ornament,animation);
+        animation.onfinish = animation.oncancel = function(){ornamentMotions.delete(ornament);};
+      });
+    }
+
+    // A single, short atmospheric gust. Cached crystal sprites give the snow
+    // different depths without dozens of animated DOM elements or another WebGL scene.
+    function snowCrystal(kind) {
+      var tile = document.createElement('canvas');
+      tile.width = tile.height = 72;
+      var c = tile.getContext('2d');
+      c.translate(36,36);
+      if (kind < 2) {
+        var r = kind === 0 ? 10 : 22;
+        var g = c.createRadialGradient(-2,-2,0,0,0,r);
+        g.addColorStop(0,'rgba(255,255,255,.98)');
+        g.addColorStop(.38,'rgba(235,248,255,.9)');
+        g.addColorStop(.66,'rgba(132,172,217,.38)');
+        g.addColorStop(1,'rgba(132,172,217,0)');
+        c.fillStyle=g;c.fillRect(-r,-r,r*2,r*2);
+        return tile;
+      }
+      function arms() {
+        c.beginPath();
+        for (var j=0;j<6;j++) {
+          c.save();c.rotate(j*Math.PI/3);
+          c.moveTo(0,0);c.lineTo(0,-29);
+          for (var k=0;k<3;k++) {
+            var y=-(10+k*6.8),len=(8-k*1.8)*(kind===2?1:1.24);
+            c.moveTo(0,y);c.lineTo(-len,y-len*.72);
+            c.moveTo(0,y);c.lineTo(len,y-len*.72);
+          }
+          c.restore();
+        }
+        c.stroke();
+      }
+      c.lineCap='round';c.lineJoin='round';
+      c.strokeStyle='#658bbcaa';c.lineWidth=3.1;arms();
+      c.strokeStyle='#f5fcff';c.lineWidth=1.55;arms();
+      c.fillStyle='#fff';c.beginPath();c.arc(0,0,2.1,0,2*Math.PI);c.fill();
+      return tile;
+    }
+    function launchSnow(control) {
+      if (currentTheme() !== 'winter' || d.querySelector('.winter-snow-wave')) return;
+      var wave = document.createElement('span');
+      wave.className='winter-snow-wave';wave.setAttribute('aria-hidden','true');
+      var canvas=document.createElement('canvas');wave.append(canvas);document.body.append(wave);
+      var ctx=canvas.getContext('2d');if(!ctx){wave.remove();return;}
+      var w=innerWidth,h=innerHeight,pr=Math.min(devicePixelRatio||1,1.65);
+      canvas.width=Math.round(w*pr);canvas.height=Math.round(h*pr);ctx.scale(pr,pr);
+      var box=control.getBoundingClientRect(),anchor=Math.max(h*.18,Math.min(h*.82,box.top+box.height*.5));
+      var tiles=[0,1,2,3].map(snowCrystal),particles=[];
+      var n=reduce?15:(w<700?94:176),duration=reduce?.48:2.55;
+      for(var j=0;j<n;j++) {
+        var depth=Math.random(),large=depth>.88,crystal=depth>.64;
+        particles.push({depth:depth,kind:large&&j%3===0?1:crystal?(j%3===0?3:2):(depth>.37?1:0),
+          y:(Math.random()-.5)*h*.94,x:-Math.random()*w*.46,lag:Math.random()*.48,
+          size:large?20+Math.random()*18:crystal?7+Math.random()*9:2+Math.random()*6,
+          speed:w*(.61+depth*.36+Math.random()*.13),drift:(Math.random()-.58)*h*.18,
+          phase:Math.random()*Math.PI*2,spin:(Math.random()-.5)*2.3,rot:Math.random()*Math.PI*2});
+      }
+      function frame(now) {
+        if(!wave.isConnected)return;
+        if(currentTheme()!=='winter'||innerWidth!==w||innerHeight!==h){wave.remove();return;}
+        var t=(now-start)/1000;ctx.clearRect(0,0,w,h);
+        if(t>=duration){wave.remove();return;}
+        var envelope=Math.sin(Math.PI*Math.min(1,t/duration));
+        if(!reduce){
+          var cx=-w*.33+w*1.65*(t/duration),cy=anchor-h*.23*(t/duration);
+          var mist=ctx.createRadialGradient(cx,cy,0,cx,cy,w*.48);
+          mist.addColorStop(0,'rgba(244,250,255,'+(.11*envelope)+')');mist.addColorStop(.66,'rgba(212,233,253,'+(.04*envelope)+')');mist.addColorStop(1,'rgba(244,250,255,0)');
+          ctx.fillStyle=mist;ctx.fillRect(0,0,w,h);
+        }
+        particles.forEach(function(p,i){
+          var age=t-p.lag;if(age<0&&!reduce)return;
+          var progress=reduce?0:age;
+          var x=reduce?box.left+box.width*.5+Math.cos(p.phase)*p.size*2:p.x+progress*p.speed;
+          var y=reduce?anchor+Math.sin(p.phase)*p.size*2:anchor+p.y+p.drift*progress-h*.11*progress+Math.sin(progress*3.2+p.phase)*(8+25*p.depth);
+          if(x<-40||x>w+40||y<-40||y>h+40)return;
+          var fade=reduce?envelope:Math.min(1,age*3.5)*Math.min(1,(duration-t)*2.3);
+          ctx.save();ctx.globalAlpha=Math.max(0,fade)*(.32+.59*p.depth);ctx.translate(x,y);ctx.rotate(p.rot+progress*p.spin);
+          var size=p.size*(p.kind===0?1.75:1);ctx.drawImage(tiles[p.kind],-size/2,-size/2,size,size);ctx.restore();
+          if(!reduce&&p.kind===0&&p.depth<.32){ctx.save();ctx.globalAlpha=fade*.14;ctx.strokeStyle='#b8d2eb';ctx.lineWidth=.65;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-8-p.depth*10,y+1.5);ctx.stroke();ctx.restore();}
+        });
+        requestAnimationFrame(frame);
+      }
+      var start=performance.now();requestAnimationFrame(frame);
+      // Failsafe for background tabs (RAF may be suspended).
+      setTimeout(function(){wave.remove();},Math.ceil(duration*1000)+150);
+    }
+
+    function winterSnowButton() {
+      var control = document.createElement('button');
+      control.type = 'button';
+      control.className = 'winter-snow-button';
+      control.setAttribute('aria-label', 'Запустить снежную волну');
+      control.innerHTML = '<span class="winter-snow-icon" aria-hidden="true">❄</span><span>Снежная волна</span>';
+      control.addEventListener('click', function () {
+        if (currentTheme() !== 'winter' || d.querySelector('.winter-snow-wave')) return;
+        launchSnow(control);
+        var garland = hdr.querySelector('.hdr-garland');
+        if (garland && !reduce) {
+          garland.classList.remove('is-illuminating');
+          requestAnimationFrame(function () { requestAnimationFrame(function () { garland.classList.add('is-illuminating'); }); });
+        }
+      });
+      return control;
+    }
+
+    function winterFinale() {
+      var footer = d.querySelector('footer.home-footer, footer.ftr');
+      if (!footer || d.querySelector('.winter-finale')) return;
+      var home = footer.classList.contains('home-footer');
+      if (!home && !d.querySelector('.catalog-intro,.landing-intro,main>#s01')) return;
+      var finale = document.createElement('section');
+      finale.className = 'winter-finale' + (home ? ' winter-finale--home home-wrap' : ' winter-finale--compact');
+      finale.setAttribute('aria-label', 'Новогоднее поздравление Атлетикс Корп');
+      var homeURL = new URL('#novyy-god', hdr.querySelector('.hdr-logo').href).href;
+      finale.innerHTML = '<div class="winter-finale-copy"><span class="winter-finale-kicker">АТЛЕТИКС КОРП · 2027</span><h2>С Новым годом!</h2><p>Пусть в новом году будет больше движения и времени для себя.</p><div class="winter-finale-actions"><a class="winter-finale-link" href="' + homeURL + '">Выбрать первый шаг <span aria-hidden="true">↗</span></a></div></div><div class="winter-finale-art" aria-hidden="true"><span class="winter-finale-fir"></span><span class="winter-finale-glow"></span></div>';
+      var art = finale.querySelector('.winter-finale-art');
+      art.append(winterOrnament('blue','winter-finale-main'), winterOrnament('silver','winter-finale-small'), winterOrnament('gold','winter-finale-third'));
+      art.addEventListener('pointerenter',function(event){if(event.pointerType==='mouse')swingOrnaments(art,1);});
+      art.addEventListener('pointerdown',function(event){if(event.pointerType==='touch')swingOrnaments(art,1);},{passive:true});
+      finale.querySelector('.winter-finale-actions').append(winterSnowButton());
+      footer.before(finale);
+    }
+
     function decorateWinter() {
       if (currentTheme() !== 'winter' || hdr.querySelector('.hdr-garland')) return;
       var garland = document.createElement('span');
-      garland.className = 'hdr-garland';
+      garland.className = 'hdr-garland is-illuminating';
       garland.setAttribute('aria-hidden', 'true');
       btn.parentElement.prepend(garland);
-      var svgNS = 'http://www.w3.org/2000/svg';
       var lastWidth = 0, lastHeight = 0;
+      var imageRoot = new URL('new-year/', hdr.querySelector('.hdr-logo img').src);
       function layGarland() {
         var w = Math.round(garland.clientWidth), h = Math.round(garland.clientHeight);
         if (w < 130 || !h || (w === lastWidth && h === lastHeight)) return;
         lastWidth = w; lastHeight = h;
-        var svg = document.createElementNS(svgNS, 'svg');
-        svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
-        svg.setAttribute('focusable', 'false');
-        var segments = Math.max(3, Math.round((w - 66) / 95));
-        var step = (w - 66) / segments;
-        var cord = 'M 33 ' + (h + 1) + ' C 9 ' + (h + 4) + ' -3 ' + (h - 8) + ' 3 27 C 7 10 16 3 33 3';
-        for (var n = 0; n < segments; n++) {
-          var x = 33 + n * step;
-          cord += ' C ' + (x + step * .33) + ' -1 ' + (x + step * .66) + ' 9 ' + (x + step) + ' 3';
-        }
-        cord += ' C ' + (w - 16) + ' 3 ' + (w - 7) + ' 10 ' + (w - 3) + ' 27 C ' + (w + 3) + ' ' + (h - 8) + ' ' + (w - 9) + ' ' + (h + 4) + ' ' + (w - 33) + ' ' + (h + 1);
-        for (var layer of ['garland-wire-shadow', 'garland-wire', 'garland-wire-highlight']) {
-          var path = document.createElementNS(svgNS, 'path');
-          path.setAttribute('d', cord);
-          path.setAttribute('class', layer);
-          svg.append(path);
-        }
-        garland.replaceChildren(svg);
-        var colors = [
-          ['#d34653','#8d1829','#ffb6a7'],
-          ['#f3be57','#a26618','#fff2b0'],
-          ['#719ded','#2d54ac','#d3e8ff'],
-          ['#62b28c','#246646','#c6f5cf']
-        ];
-        // The glass hangs radially out from the capsule, including its rounded ends.
+        // The conductors and lamps are rendered geometry. Only their light and
+        // reflections are animated in CSS, using the same coordinates as Blender.
+        var renderWidth = w < 430 ? 350 : w < 630 ? 540 : 720, renderHeight = 52;
+        var image = document.createElement('img');
+        image.className = 'garland-physical';image.alt = '';image.decoding = 'async';
+        image.src = new URL('garland-' + renderWidth + '.webp', imageRoot).href;
+        garland.replaceChildren(image);
+        var xScale = (w+20)/(renderWidth+20), yScale = (h+30)/(renderHeight+30);
+        var segments = Math.max(3, Math.round((renderWidth - 66) / 95));
+        var step = (renderWidth - 66) / segments;
         function cubic(a, b, c, d, t) {
           var u = 1 - t;
           return u*u*u*a + 3*u*u*t*b + 3*u*t*t*c + t*t*t*d;
         }
-        var lower = [cubic(33,9,-3,3,.66),cubic(h+1,h+4,h-8,27,.66)];
+        var lower = [cubic(33,9,-3,3,.66),cubic(renderHeight+1,renderHeight+4,renderHeight-8,27,.66)];
         var upper = [cubic(3,7,16,33,.45),cubic(27,10,3,3,.45)];
-        var positions = [[lower[0],lower[1],-120],[upper[0],upper[1],-45]];
-        var count = Math.max(3, Math.round((w - 78) / 55));
+        var positions = [[lower[0],lower[1],-120],[upper[0],upper[1],-50]];
+        var count = renderWidth === 350 ? 8 : renderWidth === 540 ? 14 : 19;
         for (var j = 0; j <= count; j++) {
-          var bx = 39 + (w - 78) * j / count;
+          var bx = 39 + (renderWidth - 78) * j / count;
           var phase = ((bx - 33) / step) % 1;
           var by = cubic(3,-1,9,3,phase);
-          positions.push([bx,by,j % 2 ? 12 : -12]);
+          positions.push([bx,by,(j%2?1:-1)*(4+(j*7%11))]);
         }
-        positions.push([w-upper[0],upper[1],45],[w-lower[0],lower[1],120]);
+        positions.push([renderWidth-upper[0],upper[1],50],[renderWidth-lower[0],lower[1],120]);
         positions.forEach(function (point, i) {
           var bulb = document.createElement('i');
-          var color = colors[i % colors.length];
-          bulb.style.setProperty('--x', point[0] + 'px');
-          bulb.style.setProperty('--y', point[1] + 'px');
-          bulb.style.setProperty('--angle', point[2] + 'deg');
-          bulb.style.setProperty('--glass', color[0]);
-          bulb.style.setProperty('--glass-shadow', color[1]);
-          bulb.style.setProperty('--glass-highlight', color[2]);
-          bulb.style.setProperty('--delay', (-i * 1.37) + 's');
+          var angle=point[2]*Math.PI/180, bulbLength=renderWidth===350?5:6;
+          var x=(point[0]+10)*xScale-10,y=(point[1]+14)*yScale-14;
+          var bx=x+Math.sin(angle)*bulbLength*xScale,by=y-Math.cos(angle)*bulbLength*yScale;
+          var reflection = document.createElement('span');
+          reflection.className = 'garland-reflection';
+          reflection.style.setProperty('--x', x + 'px');
+          reflection.style.setProperty('--y', Math.max(7,Math.min(h-8,y+7)) + 'px');
+          reflection.style.setProperty('--delay', (-i * .63) + 's');
+          garland.append(reflection);
+          bulb.style.setProperty('--x', bx + 'px');
+          bulb.style.setProperty('--y', by + 'px');
+          bulb.style.setProperty('--delay', (-i * .63) + 's');
+          bulb.style.setProperty('--pulse-delay', (i * .033) + 's');
           garland.append(bulb);
         });
+        for (var side of ['left','right']) {
+          var sprig = document.createElement('span');
+          sprig.className = 'garland-sprig garland-sprig--' + side;
+          garland.append(sprig);
+        }
+        garland.append(winterOrnament('blue','garland-ornament--left'), winterOrnament('silver','garland-ornament--right'));
       }
       layGarland();
       if ('ResizeObserver' in window) new ResizeObserver(layGarland).observe(garland);
       else addEventListener('resize', layGarland, { passive: true });
       addEventListener('site:theme', layGarland);
+      btn.parentElement.addEventListener('pointerenter',function(event){if(event.pointerType==='mouse')swingOrnaments(garland,1);});
+      var heroActions = d.querySelector('.winter-hero-action');
+      if (heroActions) heroActions.append(winterSnowButton());
+      var seasonalToy = d.querySelector('.ny-toy-red');
+      if (seasonalToy) seasonalToy.replaceWith(winterOrnament('blue','ny-toy-ac'));
+      winterFinale();
       var branches = [
         ['.home-opening', 'winter-canopy'],
         ['.home-motion', 'winter-canopy-mobile'],
@@ -184,6 +341,12 @@
           var branch = document.createElement('span');
           branch.className = 'winter-branch ' + name;
           branch.setAttribute('aria-hidden', 'true');
+          branch.addEventListener('animationend',function(event){
+            if(event.target===branch&&event.animationName==='winter-branch-sway') branch.classList.remove('is-swaying');
+          });
+          if (name === 'winter-canopy' || name === 'winter-canopy-mobile') {
+            branch.append(winterOrnament('blue','winter-canopy-ornament--first'),winterOrnament('silver','winter-canopy-ornament--second'));
+          }
           host.prepend(branch);
         }
       }
@@ -192,17 +355,18 @@
       document.addEventListener('pointermove', function (event) {
         if (currentTheme() !== 'winter' || event.pointerType !== 'mouse') return;
         var hit = Array.from(document.querySelectorAll('.winter-branch')).find(function (branch) {
-          var rect = branch.getBoundingClientRect();
-          return rect.width && event.clientX >= rect.left && event.clientX <= rect.right &&
-            event.clientY >= rect.top && event.clientY <= rect.bottom;
+          return [branch].concat(Array.from(branch.querySelectorAll('.winter-ornament'))).some(function (part) {
+            var rect = part.getBoundingClientRect();
+            return rect.width && event.clientX >= rect.left && event.clientX <= rect.right &&
+              event.clientY >= rect.top && event.clientY <= rect.bottom;
+          });
         });
         if (hit === hovered) return;
-        hovered?.classList.remove('is-swaying');
         hovered = hit;
         hovered?.classList.add('is-swaying');
+        if(hovered)swingOrnaments(hovered,1);
       }, {passive: true});
       document.addEventListener('pointerleave', function () {
-        hovered?.classList.remove('is-swaying');
         hovered = undefined;
       });
     }
@@ -224,6 +388,25 @@
       var icon = logo.cloneNode(false);
       icon.alt = '';
       quick.prepend(icon);
+      // Set the real image source as well as the CSS fallback: mobile browsers
+      // must not recolor or select the original white high-DPI source in winter.
+      var originalSrc = logo.getAttribute('src');
+      var originalSrcset = logo.getAttribute('srcset');
+      var winterSrc = new URL('logo-ac-winter.svg', logo.src).href;
+      function syncLogo() {
+        var winter = currentTheme() === 'winter';
+        [logo, icon].forEach(function (img) {
+          if (winter) {
+            img.removeAttribute('srcset');
+            img.src = winterSrc;
+          } else {
+            img.setAttribute('src', originalSrc);
+            if (originalSrcset) img.setAttribute('srcset', originalSrcset);
+          }
+        });
+      }
+      syncLogo();
+      addEventListener('site:theme', syncLogo);
     }
     menu.before(quick);
     // Полоса уведомлений создаётся site.js после разметки и меняет высоту.
