@@ -92,33 +92,19 @@
 
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const replayRequested = new URLSearchParams(location.search).has('snow-intro');
-  // A short, independent mobile intro runs once per tab session. The original
-  // cinematic 3D story remains available separately and never delays a deep link.
+  const introKey = 'ac-home-particle-intro-v1';
   if (!replayRequested) {
-    if (matchMedia('(max-width: 860px)').matches && !location.hash) {
-      let shown = false;
-      try { shown = sessionStorage.getItem('ac-mobile-intro-2027') === '1'; } catch (_) {}
-      if (!shown) {
-        try { sessionStorage.setItem('ac-mobile-intro-2027', '1'); } catch (_) {}
-        root.classList.add('mobile-intro-active');
-        let leaving = false;
-        let failSafe;
-        window.__finishMobileIntro = function (immediate) {
-          if (!root.classList.contains('mobile-intro-active')) return;
-          clearTimeout(failSafe);
-          if (!immediate && !leaving) {
-            leaving = true; root.classList.add('mobile-intro-leaving');
-            setTimeout(() => window.__finishMobileIntro(true), 420);
-            return;
-          }
-          root.classList.remove('mobile-intro-active','mobile-intro-leaving');
-          dispatchEvent(new Event('mobile-intro:done'));
-        };
-        failSafe = setTimeout(() => window.__finishMobileIntro(true), 2600);
-      }
-    }
-    return;
+    if (!matchMedia('(max-width: 860px)').matches || location.hash) return;
+    try { if (sessionStorage.getItem(introKey)) return; } catch (_) {}
   }
+
+  try {
+    const context = document.createElement('canvas').getContext('webgl2');
+    if (!context) return;
+    context.getExtension('WEBGL_lose_context')?.loseContext();
+  } catch (_) { return; }
+  try { sessionStorage.setItem(introKey, '1'); } catch (_) {}
+
   root.classList.add('home-scene-loading');
 
   function preload(rel, href, as) {
@@ -136,11 +122,6 @@
   preload('preload', '_assets/3d/human.glb', 'fetch');
   preload('preload', '_assets/3d/human-samples-25k.bin', 'fetch');
 
-  try {
-    const context = document.createElement('canvas').getContext('webgl2');
-    if (!context) return;
-    context.getExtension('WEBGL_lose_context')?.loseContext();
-  } catch (_) { return; }
   root.classList.add('home-intro-active');
   for (const event of events) addEventListener(event, skip, {capture: true, passive: true});
   startupTimeout = setTimeout(function () {
@@ -148,23 +129,17 @@
   }, 12000);
 })();
 </script>
-<script src="_assets/mobile-intro.js?v=20261212-1" defer></script>
 <script type="module" src="_assets/home-motion.js?v=20261211-6"
         onerror="document.documentElement.classList.add('no-webgl', 'story-static'); window.__reveal(true)"></script>
 <link rel="stylesheet" href="_assets/tokens.css">
 <link rel="stylesheet" href="_assets/header.css?v=20261211-6">
 <script src="_assets/site.js?v=20261209-1"></script>
-<link rel="stylesheet" href="_assets/home.css?v=20261212-1">
+<link rel="stylesheet" href="_assets/home.css?v=20261212-2">
 <link rel="stylesheet" href="_assets/brand-marks.css?v=20261122-4">
 <link rel="stylesheet" href="_assets/new-year.css?v=20261211-6">
 <link rel="stylesheet" href="_assets/mobile-ux.css?v=20261212-1">
 </head>
 <body>
-  <div class="mobile-intro" aria-label="Заставка Атлетикс Корп">
-    <canvas aria-hidden="true"></canvas>
-    <div class="mobile-intro-mark" aria-hidden="true"><img src="_assets/img/logo-ac-light@3x.png" alt="" width="205" height="102"><span>АТЛЕТИКС КОРП</span><small>2027</small></div>
-    <button type="button" class="mobile-intro-skip">Пропустить <span aria-hidden="true">↗</span></button>
-  </div>
 <!-- header:start - шаблон _assets/_header-template.mjs, правки там, затем node _assets/_header-apply.mjs -->
 <header id="hdr" class="hdr">
   <div class="hdr-in">
