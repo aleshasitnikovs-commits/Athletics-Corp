@@ -94,7 +94,7 @@
   const replayRequested = new URLSearchParams(location.search).has('snow-intro');
   const introKey = 'ac-home-particle-intro-v1';
   if (!replayRequested) {
-    if (!matchMedia('(max-width: 860px)').matches || location.hash) return;
+    if (location.hash) return;
     try { if (sessionStorage.getItem(introKey)) return; } catch (_) {}
   }
 
