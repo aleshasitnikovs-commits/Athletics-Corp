@@ -314,6 +314,10 @@
   border:0;background:none;border-radius:50%;cursor:pointer;padding:0;touch-action:manipulation;
   transition:bottom .24s ease;
 }
+/* Keep the lower right corner free for the floating navigation. */
+@media (max-width:860px), (pointer:coarse){
+  #ny-gift{right:auto;left:max(12px,env(safe-area-inset-left,0px))}
+}
 html:not([data-site-theme=winter]) #ny-gift,.home-intro-active #ny-gift,html:has(#siteMenu:not([hidden])) #ny-gift{display:none}
 #ny-gift:focus-visible{outline:2px solid #344ac9;outline-offset:3px}
 #ny-gift::before{content:"";position:absolute;inset:79% 0 -4%;background:radial-gradient(ellipse,#0c207c55,transparent 69%)}
