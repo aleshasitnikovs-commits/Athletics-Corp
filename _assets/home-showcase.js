@@ -72,9 +72,37 @@ function createStage(key) {
   return node;
 }
 
+// Expose both groups on small screens, including direct #technology visits.
+const groupSwitch = document.createElement('div');
+groupSwitch.className = 'showcase-switch';
+groupSwitch.setAttribute('role','group');
+groupSwitch.setAttribute('aria-label','Статус продукта');
+const productGroups = [...showcase.querySelectorAll('.home-showcase-group')];
+const switches = productGroups.map(group => {
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.textContent = group.querySelector('h3').textContent;
+  toggle.addEventListener('click', () => {
+    if (toggle.getAttribute('aria-pressed') !== 'true') select(group.querySelector('[data-preview]'));
+  });
+  groupSwitch.append(toggle);
+  return toggle;
+});
+showcase.prepend(groupSwitch);
+
+const productLink = showcase.querySelector('[data-product-link]');
+const routes = {
+  spine: 'analiz-osanki/', studio: 'biznes/', duo: 'produkty/#p-spec',
+  masterclass: 'produkty/#p-workshops', seminar: 'produkty/#p-mk',
+};
+
 function select(button) {
   const key = button.dataset.preview;
   const group = button.closest('.home-showcase-group');
+  productGroups.forEach((section, index) => {
+    section.classList.toggle('is-current', section === group);
+    switches[index].setAttribute('aria-pressed', String(section === group));
+  });
   stage.hidden = true;
   stage = stages.get(key) || createStage(key);
   stage.hidden = false;
@@ -85,6 +113,8 @@ function select(button) {
   caption.name.textContent = button.textContent;
   caption.status.textContent = button.dataset.status || group.querySelector('h3').textContent;
   caption.description.textContent = button.dataset.summary;
+  productLink.href = routes[key] || 'produkty/#p-' + key;
+  productLink.setAttribute('aria-label', 'Подробнее о продукте «' + button.textContent + '»');
   showScene();
 }
 

@@ -38,6 +38,22 @@
       },
       "publisher": {
         "@id": "https://athleticscorp.ru/#organization"
+      },
+      "mainEntity": {
+        "@id": "https://athleticscorp.ru/biznes/#service"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://athleticscorp.ru/biznes/#service",
+      "name": "Анализ осанки для фитнес-студий",
+      "description": "Помогаем фитнес-студиям внедрить анализ осанки и обучаем команду работать с результатами измерений.",
+      "url": "https://athleticscorp.ru/biznes/",
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://athleticscorp.ru/#organization",
+        "name": "Атлетикс Корп",
+        "url": "https://athleticscorp.ru/"
       }
     }
   ]
@@ -48,9 +64,9 @@
 <link rel="stylesheet" href="../_assets/page.css">
 <link rel="stylesheet" href="../_assets/studio-case.css?v=1">
 <link rel="stylesheet" href="../_assets/studio-pilot.css?v=20261209-1">
-<link rel="stylesheet" href="../_assets/header.css?v=20261211-6">
+<link rel="stylesheet" href="../_assets/header.css?v=20261221-1">
 <script src="../_assets/header.js?v=20261211-6"></script>
-<script src="../_assets/site.js?v=20261209-1"></script>
+<script src="../_assets/site.js?v=20261221-3"></script>
 <link rel="stylesheet" href="../_assets/mobile-ux.css?v=20261212-1">
 </head>
 <body>
@@ -64,7 +80,7 @@
       <a href="../analiz-osanki/">Анализ осанки</a>
       <a href="../kompaniya/">Компания</a>
     </nav>
-    <a class="hdr-cta" href="../analiz-osanki/#zapis">Записаться</a>
+    <a class="hdr-cta" href="#pilot">Обсудить пилот</a>
     <button class="hdr-menu" id="menuBtn" type="button" aria-label="Меню" aria-expanded="false" aria-controls="siteMenu"><i></i><i></i></button>
   </div>
 </header>
@@ -91,23 +107,23 @@
 <main class="landing studio-landing">
   <header class="landing-intro">
     <h1>Анализ осанки для фитнес-студий</h1>
-    <p class="lead">Разрабатываем инструменты анализа осанки и помогаем фитнес-студиям применять их в работе с клиентами. На демо покажем, как провести оценку, объяснить результат и подготовить повторный замер.</p>
+    <p class="lead">Поможем тренерам внедрить анализ осанки в работу с клиентами. На демо покажем, как провести съёмку, объяснить результаты и подготовить повторный замер.</p>
     <div class="btns">
       <a class="btn" href="#pilot">Обсудить пилот</a>
-      <a class="studio-link" href="#case">Посмотреть кейс внедрения</a>
+      <a class="studio-link" href="#case">Кейс XSBody Варшавская</a>
     </div>
   </header>
 
   <div class="landing-sections">
     <section aria-labelledby="studio-benefit">
       <h2 id="studio-benefit">Что получает студия</h2>
-      <p>Единый порядок съёмки, измерений и разбора результатов. Тренер может обсудить наблюдения с клиентом, согласовать следующие шаги и при необходимости сравнить результаты повторной оценки.</p>
+      <p>Тренеры проводят съёмку и измерения по единым правилам. Клиенту можно показать, что заметили на снимке, обсудить следующий шаг и позже сравнить замеры.</p>
     </section>
     <section aria-labelledby="studio-pilot-steps">
       <h2 id="studio-pilot-steps">Как проходит пилот</h2>
       <ol class="studio-steps">
-        <li>Согласуем сценарий для филиала, участников и критерий завершения.</li>
-        <li>Студия работает с клиентом. Атлетикс Корп помогает с отчётами и их использованием.</li>
+        <li>Выбираем филиал и участников. Определяем порядок работы и критерии оценки пилота.</li>
+        <li>Тренер проводит оценку с клиентом. Помогаем подготовить отчёт и разобрать его с клиентом.</li>
         <li>По итогам обсуждаем продолжение. После обучения тренер может готовить отчёты самостоятельно.</li>
       </ol>
     </section>
@@ -118,10 +134,10 @@
       <div class="studio-case-copy">
         <span class="studio-case-label">Кейс внедрения</span>
         <h2 class="studio-case-name" id="studio-case-title">XSBody<br>Варшавская</h2>
-        <p>Внедрили анализ осанки и провели практическое обучение для команды студии.</p>
+        <p>Вместе с командой XSBody на Варшавской внедрили анализ осанки. На видео — фрагменты практического обучения в студии.</p>
         <div class="btns">
-          <a class="btn" href="#pilot">Обсудить пилот <span aria-hidden="true">↗</span></a>
-          <a class="studio-link studio-case-watch" href="../_assets/img/xsbody-case/training.mp4" data-case-watch>Смотреть видео</a>
+          <a class="btn" href="#pilot">Обсудить пилот</a>
+          <a class="studio-link studio-case-watch" href="../_assets/img/xsbody-case/training.mp4" data-case-watch>Смотреть обучение · 27 сек.</a>
         </div>
       </div>
       <div class="studio-case-photo">
@@ -145,12 +161,9 @@
   </section>
 
   <section class="studio-section" id="pilot" aria-labelledby="studio-pilot-title">
-    <h2 id="studio-pilot-title">Обсудить пилот</h2>
-    <p class="studio-contact-help">Можно написать напрямую на <a class="studio-link ym-disable-tracklink" href="mailto:ac@athleticscorp.ru?subject=%D0%9F%D0%B8%D0%BB%D0%BE%D1%82%20%D0%B4%D0%BB%D1%8F%20%D1%81%D1%82%D1%83%D0%B4%D0%B8%D0%B8" data-pilot-email>ac@athleticscorp.ru</a>. Тема письма «Пилот для студии».</p>
-    <p class="studio-policies"><a href="../privacy-policy/">Политика конфиденциальности</a> · <a href="../personal-data-policy/" id="pilot-data-terms">Согласие на обработку данных</a></p>
-
-    <form class="studio-pilot-form ym-hide-content ym-disable-submit" id="studio-pilot-form" aria-describedby="studio-pilot-help" novalidate hidden>
-      <p class="studio-contact-help" id="studio-pilot-help">Кнопка подготовит письмо. Чтобы передать запрос команде, отправьте его из почтового приложения.</p>
+    <h2 id="studio-pilot-title">Обсудить пилот для вашей студии</h2>
+    <form class="studio-pilot-form ym-hide-content ym-disable-submit" id="studio-pilot-form" data-delivery="email" method="post" action="/api/pilot" aria-describedby="studio-pilot-help" novalidate hidden>
+      <p class="studio-contact-help" id="studio-pilot-help">Расскажите, в какой студии хотите провести пилот. Для первого разговора достаточно названия студии, вашего имени и контакта. Фото клиентов не нужны.</p>
       <div class="studio-fields">
         <label>Имя<input class="ym-disable-keys" name="name" autocomplete="given-name" maxlength="70" required></label>
         <label>Студия или компания<input class="ym-disable-keys" name="studio" autocomplete="organization" maxlength="100" required></label>
@@ -160,12 +173,13 @@
       </div>
       <label class="studio-consent"><input class="ym-disable-keys" name="consent" type="checkbox" required aria-describedby="pilot-data-terms"><span>Соглашаюсь на обработку персональных данных для ответа на запрос.</span></label>
       <div class="btns">
-        <button class="btn" type="submit">Подготовить письмо</button>
-        <button class="btn ghost" type="button" data-copy-pilot hidden>Скопировать текст письма</button>
+        <button class="btn" type="submit">Отправить запрос</button>
       </div>
+      <label class="studio-draft" data-pilot-draft hidden>Текст письма для копирования<textarea readonly class="ym-disable-keys" rows="7"></textarea></label>
       <p class="studio-feedback" id="studio-pilot-status" data-pilot-status role="status"></p>
-      <label class="studio-draft" data-pilot-draft hidden>Текст письма для копирования<textarea class="ym-disable-keys" rows="7" readonly></textarea></label>
     </form>
+    <p class="studio-contact-help">Можно написать напрямую на <a class="studio-link ym-disable-tracklink" href="mailto:ac@athleticscorp.ru?subject=%D0%9F%D0%B8%D0%BB%D0%BE%D1%82%20%D0%B4%D0%BB%D1%8F%20%D1%81%D1%82%D1%83%D0%B4%D0%B8%D0%B8" data-pilot-email>ac@athleticscorp.ru</a>. Ссылка откроет почтовое приложение. Отправьте письмо вручную с темой «Пилот для студии».</p>
+    <p class="studio-policies"><a href="../privacy-policy/">Политика конфиденциальности</a> · <a href="../personal-data-policy/" id="pilot-data-terms">Согласие на обработку данных</a></p>
   </section>
 </main>
 <footer class="ftr">
@@ -174,7 +188,7 @@
   <span class="legal"><a href="../privacy-policy/">Политика конфиденциальности</a><a href="../personal-data-policy/">Согласие на обработку данных</a><a href="../consent-photo/">Согласие на обработку фото</a><a href="../oferta/">Публичная оферта</a><a href="../cookies/">Cookie</a><a href="../disclaimer/">Дисклеймер</a></span>
   <span class="contacts"><a href="https://t.me/athleticscorpmsc" target="_blank" rel="noopener">Telegram</a><a href="mailto:ac@athleticscorp.ru">ac@athleticscorp.ru</a></span>
 </footer>
-<script type="module" src="../_assets/studio-pilot.js?v=20261212-1"></script>
+<script type="module" src="../_assets/studio-pilot.js?v=20261221-5"></script>
 <script type="module">
   import { prepareSectionWaves } from '../_assets/home-waves.js?v=20261207-1';
 

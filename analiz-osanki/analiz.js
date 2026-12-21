@@ -28,7 +28,7 @@
           var t = document.querySelector(id);
           if (!t) return;
           e.preventDefault();
-          lenis.scrollTo(t, { duration: 1.4, offset: -40 });
+          lenis.scrollTo(t, { duration: 0.65, offset: -100 });
         });
       });
     }
@@ -79,6 +79,11 @@
     goal("analysis_form_start");
   }
   form.addEventListener("input", markStarted);
+  document.querySelectorAll('.price-strip a, #s01 a[href="#s06"], .sample-link').forEach(function (link) {
+    link.addEventListener("click", function () {
+      goal(link.hash === "#s05" ? "analysis_example_click" : "analysis_prices_click");
+    });
+  });
   document.querySelectorAll('a[href="#zapis"]:not([data-format])').forEach(function (link) {
     link.addEventListener("click", function () { goal("analysis_cta_click", { format: "unspecified" }); });
   });
@@ -149,4 +154,6 @@
       });
   });
 
+  document.getElementById('booking-fallback').hidden = true;
+  form.hidden = false;
 })();

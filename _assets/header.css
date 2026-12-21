@@ -246,7 +246,7 @@ html.hdr-solid:not([data-header="line"]) .hdr-in::before{-webkit-backdrop-filter
  --winter-header-fir:url("img/new-year/fir-sprig.webp");
  --winter-surface:#f3f6ff;--winter-fg:#151d38;--winter-soft:#344565;--winter-muted:#4f6080;
  --winter-line:#29498a2b;--winter-line-strong:#29498a66;--winter-accent:#354dc7;
- --winter-action:#3048c7;--winter-scene:#101c38;
+ --winter-action:#3048c7;--winter-scene:#101c38;--site-accent:var(--winter-action);
  --surface:var(--winter-surface);--on-surface:var(--winter-fg);
  --bg:var(--winter-surface);--fg:var(--winter-fg);--ink:var(--winter-fg);
  --soft:var(--winter-soft);--mute:var(--winter-muted);
@@ -393,4 +393,43 @@ html.hdr-solid:not([data-header="line"]) .hdr-in::before{-webkit-backdrop-filter
 @media(prefers-reduced-motion:reduce){
  [data-site-theme="winter"] .winter-snow-wave{display:none}
  [data-site-theme="winter"] .winter-section-entering > :not(.winter-snow-wave){animation:none}
+}
+
+/* Общие поля, действия и читаемость внутренних страниц */
+main:is(.landing,.doc,.center) h1, main .catalog-intro h1, main .scr h1 {
+  text-wrap:balance; overflow-wrap:anywhere; line-height:1.12;
+}
+main.doc { overflow-wrap:anywhere; }
+main.doc h1 { font-size:clamp(1.34rem,5.8vw,3rem); }
+main.doc a { text-underline-offset:.2em; text-decoration-color:currentColor; }
+main:is(.landing,.doc,.center) :is(.eyebrow,.doc-eyebrow),
+main .catalog-intro .eyebrow { color:var(--site-accent,var(--c-brass)); }
+main :is(a,button).btn {
+  border-radius:999px; min-height:46px; text-align:center; justify-content:center;
+}
+main :is(a,button,input,select,textarea):focus-visible {
+  outline:2px solid var(--site-accent,var(--c-brass)); outline-offset:3px;
+}
+[data-site-theme="winter"] main .btn:not(.ghost):not(:disabled) {
+  background:var(--winter-action); border-color:var(--winter-action); color:white;
+}
+[data-site-theme="winter"] main .btn.ghost { border-color:var(--line-2); color:var(--fg); }
+main.landing:not(.studio-landing) { max-width:1264px; padding-inline:0; width:min(90%,1264px); }
+main .landing-sections h2 { text-wrap:pretty; }
+main .landing-sections p, main .lead { text-wrap:pretty; }
+@media(max-width:700px) {
+  main:is(.doc,.center,.landing.studio-landing), main .scr .wrap, main .catalog-intro.wrap {
+    padding-inline:clamp(18px,5vw,26px);
+  }
+  main.landing:not(.studio-landing) { width:calc(100% - 2 * clamp(18px,5vw,26px)); }
+  main.doc { padding-top:112px; }
+  main.landing h1, main .catalog-intro#top h1 { font-size:clamp(1.55rem,7.2vw,2.4rem); }
+  main.landing .btns { gap:10px; }
+  main.landing .btns .btn { width:100%; }
+  main :is(input:not([type=checkbox],[type=radio]),select,textarea) { font-size:1rem; }
+  main :is(section,form)[id] { scroll-margin-top:96px; }
+}
+
+@media(min-width:901px) {
+  .smenu .smenu-nav a { font-size:clamp(28px,min(3.2vw,4.7vh),46px); padding-block:4px; }
 }

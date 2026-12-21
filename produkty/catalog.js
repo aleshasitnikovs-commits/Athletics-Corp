@@ -42,7 +42,7 @@ const catalogue = new Map(groups.map(group => [group.id, {
     name.textContent = title;
     const arrow = document.createElement('span');
     arrow.setAttribute('aria-hidden', 'true');
-    arrow.textContent = '→';
+    arrow.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 8h13M9 3l5 5-5 5"/></svg>';
     button.append(name, arrow);
     heading.replaceChildren(button);
 
@@ -183,7 +183,10 @@ function applyRoute(scroll) {
     });
   } else if (wasDetail) {
     const target = picker.getClientRects().length ? picker : item.button;
-    target.focus();
+    target.focus({preventScroll:true});
+    requestAnimationFrame(() => {
+      if (!layout.hidden) document.querySelector('.catalog-filters').scrollIntoView({block:'start', behavior:'instant'});
+    });
   }
 }
 
@@ -225,6 +228,16 @@ for (const button of [gameLaunch, detailGameLaunch]) {
     }
   });
 }
+// Keep the other paused projects reachable from a direct detail link.
+const paused = catalogue.get('catalog-paused').products;
+paused.forEach((product, index) => {
+  const next = paused[(index + 1) % paused.length];
+  const link = document.createElement('a');
+  link.href = '#' + next.id;
+  link.className = 'catalog-link catalog-next';
+  link.textContent = 'Далее · ' + next.title;
+  detailById.get(product.id).querySelector('.col').append(link);
+});
 detailGameLaunch.hidden = false;
 exhibit.hidden = false;
 layout.classList.add('is-exhibit');

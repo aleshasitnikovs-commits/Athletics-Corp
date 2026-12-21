@@ -22,8 +22,6 @@
     for (var j = 0; j < d.scripts.length; j++) { if (d.scripts[j].src === r) { return; } }
     k = e.createElement(t), a = e.getElementsByTagName(t)[0], k.async = 1, k.src = r, a.parentNode.insertBefore(k, a);
   })(window, d, 'script', 'https://mc.yandex.ru/metrika/tag.js?id=' + ID, 'ym');
-  ym(ID, 'init', { ssr: true, webvisor: true, clickmap: true, ecommerce: 'dataLayer', referrer: d.referrer, url: location.href, accurateTrackBounce: true, trackLinks: true });
-
   window.acGoal = function (name, then, params) {
     var done = false;
     function go() { if (!done) { done = true; if (then) then(); } }
@@ -39,6 +37,11 @@
     var value = query.get(key);
     if (value && /^[A-Za-z0-9._-]{1,80}$/.test(value) && !/\d{7,}/.test(value)) tags[key] = value;
   });
+  var pilotUrl = new URL(location.origin + location.pathname);
+  Object.keys(tags).forEach(function (key) { pilotUrl.searchParams.set(key, tags[key]); });
+  var pilotPage = /^\/(?:biznes|analiz-osanki)(?:\/|$)/.test(location.pathname);
+  ym(ID, 'init', { ssr: true, webvisor: !pilotPage, clickmap: true, ecommerce: 'dataLayer', referrer: pilotPage ? d.referrer.split(/[?#]/)[0] : d.referrer, url: pilotPage ? pilotUrl.href : location.href, accurateTrackBounce: true, trackLinks: true });
+
   var canonical = d.querySelector('link[rel="canonical"]');
   var entry = {page: canonical ? new URL(canonical.href).pathname : '/', tags: tags};
   try {
@@ -50,6 +53,12 @@
   d.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href*="t.me/"]:not([data-author-telegram])');
     if (a) window.acGoal('telegram_click');
+    var link = e.target.closest && e.target.closest('a');
+    if (!link) return;
+    if (link.dataset.route === 'personal' || link.dataset.route === 'studio')
+      window.acGoal('home_route_click', undefined, {route:link.dataset.route});
+    if (link.matches('[data-case-watch]')) window.acGoal('pilot_video_click');
+    if (link.matches('.studio-landing a[href="#case"]')) window.acGoal('pilot_case_click');
   }, true);
 
   // ---------------------------------------------------------- плашки
@@ -74,7 +83,11 @@
     d.head.appendChild(css);
     var bar = d.createElement('div'); bar.id = 'acBar'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', 'Уведомления сайта');
     d.body.appendChild(bar);
-    function pad() { if (innerWidth < 861) d.body.style.paddingBottom = bar.offsetHeight + 'px'; else d.body.style.paddingBottom = ''; }
+    function pad() {
+      var space = bar.offsetHeight + 'px';
+      d.body.style.paddingBottom = space;
+      root.style.scrollPaddingBottom = space;
+    }
     function row(html, closeLabel, onClose, button) {
       var r = d.createElement('div'); r.className = button ? 'row row-cookie' : 'row';
       r.innerHTML = '<p>' + html + '</p>' + (button ? '<button class="ok" type="button">' + button + '</button>' : '<button class="x" type="button" aria-label="' + closeLabel + '">✕</button>');
@@ -100,7 +113,7 @@
       row('Используем cookie и Яндекс.Метрику для аналитики. Подробнее: <a href="' + COOKIES + '">политика cookie</a>.',
         '', function () { store('localStorage', 'ac_cookie_notice_seen', '1'); }, 'Понятно');
     // «Сайт обновляется» - только на живых страницах, после первой прокрутки
-    var updateEnabled = !root.classList.contains('dev-page') && store('sessionStorage', 'ac_update_notice_closed') !== '1';
+    var updateEnabled = root.hasAttribute("data-maintenance") && !root.classList.contains('dev-page') && store('sessionStorage', 'ac_update_notice_closed') !== '1';
     function showUpdate() {
       if (!updateEnabled || pendingCookie || (window.scrollY || 0) < 40) return;
       updateEnabled = false;

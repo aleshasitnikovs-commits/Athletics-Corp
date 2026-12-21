@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Анализ осанки и движения | Атлетикс Корп</title>
-<meta name="description" content="Анализ осанки и движения с разбором специалиста. Выберите формат: онлайн, очно или с выездом.">
+<meta name="description" content="Анализ осанки и движения с разбором специалиста, отчётом и рекомендациями. Онлайн — 2 000 ₽, очно — 5 000 ₽, с выездом — 15 000 ₽.">
 <link rel="canonical" href="https://athleticscorp.ru/analiz-osanki/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:site_name" content="Атлетикс Корп">
 <meta property="og:title" content="Анализ осанки и движения · Атлетикс Корп">
-<meta property="og:description" content="Анализ осанки и движения с разбором специалиста. Выберите формат: онлайн, очно или с выездом.">
+<meta property="og:description" content="Анализ осанки и движения с разбором специалиста, отчётом и рекомендациями. Онлайн — 2 000 ₽, очно — 5 000 ₽, с выездом — 15 000 ₽.">
 <meta property="og:url" content="https://athleticscorp.ru/analiz-osanki/">
 <meta property="og:image" content="https://athleticscorp.ru/assets/share/analiz-osanki-v2.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="Анализ осанки. Точечная модель позвоночника">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Анализ осанки и движения · Атлетикс Корп">
-<meta name="twitter:description" content="Анализ осанки и движения с разбором специалиста. Выберите формат: онлайн, очно или с выездом.">
+<meta name="twitter:description" content="Анализ осанки и движения с разбором специалиста, отчётом и рекомендациями. Онлайн — 2 000 ₽, очно — 5 000 ₽, с выездом — 15 000 ₽.">
 <meta name="twitter:image" content="https://athleticscorp.ru/assets/share/analiz-osanki-v2.jpg">
 <meta name="twitter:image:alt" content="Анализ осанки. Точечная модель позвоночника">
 <script type="application/ld+json">
@@ -31,7 +31,7 @@
       "@id": "https://athleticscorp.ru/analiz-osanki/#webpage",
       "url": "https://athleticscorp.ru/analiz-osanki/",
       "name": "Анализ осанки и движения | Атлетикс Корп",
-      "description": "Анализ осанки и движения с разбором специалиста. Выберите формат: онлайн, очно или с выездом.",
+      "description": "Анализ осанки и движения с разбором специалиста, отчётом и рекомендациями. Онлайн — 2 000 ₽, очно — 5 000 ₽, с выездом — 15 000 ₽.",
       "inLanguage": "ru",
       "isPartOf": {
         "@id": "https://athleticscorp.ru/#website"
@@ -47,7 +47,7 @@
       "@type": "Service",
       "@id": "https://athleticscorp.ru/analiz-osanki/#service",
       "name": "Анализ осанки и движения",
-      "description": "Анализ осанки и движения с разбором специалиста. Выберите формат: онлайн, очно или с выездом.",
+      "description": "Анализ осанки и движения с разбором специалиста, отчётом и рекомендациями. Онлайн — 2 000 ₽, очно — 5 000 ₽, с выездом — 15 000 ₽.",
       "provider": {
         "@id": "https://athleticscorp.ru/#organization"
       },
@@ -81,9 +81,9 @@
 </script>
 <link rel="icon" type="image/png" href="../_assets/img/favicon-ac-64.png">
 <link rel="stylesheet" href="../_assets/tokens.css">
-<link rel="stylesheet" href="../_assets/header.css?v=20261211-6">
+<link rel="stylesheet" href="../_assets/header.css?v=20261221-1">
 <script src="../_assets/header.js?v=20261211-6"></script>
-<script src="../_assets/site.js?v=20261209-1"></script>
+<script src="../_assets/site.js?v=20261221-3"></script>
 <script>
 /* Режим страницы до загрузки скриптов: без WebGL или при reduced motion - статичная раскладка
    (без построчного выезда заголовков и без 3D), весь текст виден сразу. */
@@ -240,6 +240,36 @@ html.lenis,html.lenis body{height:auto}
 html.reduce *{scroll-behavior:auto!important}
 </style>
 <link rel="stylesheet" href="../_assets/mobile-ux.css?v=20261212-1">
+<style>
+.price-strip{display:flex;max-width:31rem;margin-top:22px;border-block:1px solid var(--line);font-size:clamp(.8rem,2vw,1rem)}
+.price-strip a{flex:auto;display:grid;gap:4px;padding:14px 0;color:var(--soft)}
+.price-strip strong{font:500 clamp(1rem,2.2vw,1.36rem)/1.3 var(--font-text);color:var(--fg);white-space:nowrap}
+.price-strip a:hover strong,.sample-link:hover{color:var(--site-accent,var(--c-brass))}
+.sample-link{display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:5px;min-height:44px}
+.sample-review{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:clamp(20px,5vw,72px);margin-top:24px}
+.sample-review figure{margin:0;padding:16px;border:1px solid var(--line);border-radius:18px;text-align:center}
+.sample-review svg{width:100%;color:var(--site-accent,var(--c-brass))}
+.sample-review figcaption{font-size:.84rem;color:var(--soft)}
+.sample-review p{margin-bottom:14px;line-height:1.55}
+#s01 .btns{display:flex;gap:8px 18px;flex-wrap:wrap;align-items:center}
+#s06 [id],#s05,#s06,#zapis{scroll-margin-top:94px}
+html:is(.reduce,.no-webgl) :is(#s03,#s04){min-height:0;padding-block:clamp(32px,5vw,68px)}
+html:is(.reduce,.no-webgl) #s04 .spine-stage{display:none}
+html:is(.reduce,.no-webgl) :is(#s03,#s04) .col{max-width:65ch;width:100%}
+#bookForm[hidden]{display:none!important}
+@media(max-width:860px){
+ .sample-review{grid-template-columns:1fr}
+ .scr:is(#s02,#s05,#s06,#s08,#s09,#zapis){padding-block:32px}
+ #s03{padding-top:32px;padding-bottom:38svh}
+ #s03 .spine-hit{height:36svh}
+ #s01 .btns{font-size:.9rem}
+ #s01 .btn{padding-inline:16px}
+}
+@media(max-width:365px){
+ #s01 .btns{gap:4px 10px;font-size:.81rem}
+ #s01 .btn{font-size:.81rem;padding-inline:10px}
+}
+</style>
 </head>
 <body>
 
@@ -293,9 +323,15 @@ html.reduce *{scroll-behavior:auto!important}
     <div class="col">
       <span class="kicker">Онлайн · очно · с выездом</span>
       <h1>Анализ осанки и движения с разбором специалиста</h1>
-      <p class="lead">Помогаем разобраться в особенностях положения тела и движения. Используем стандартизированные измерения, объясняем наблюдения и обсуждаем дальнейшие действия с учётом целей и привычек человека.</p>
+      <p class="lead">Специалист разберёт с вами снимки. Вы получите отчёт и рекомендации для повседневной жизни и тренировок.</p>
+      <nav class="price-strip" aria-label="Формат и цена анализа">
+        <a href="#format-online">Онлайн<strong>2 000 ₽</strong></a>
+        <a href="#format-ochno">Очно<strong>5 000 ₽</strong></a>
+        <a href="#format-vyezd">С выездом<strong>15 000 ₽</strong></a>
+      </nav>
       <div class="btns">
-        <a class="btn" href="#s06">Записаться на анализ</a>
+        <a class="btn" href="#s06">Сравнить форматы</a>
+        <a class="sample-link" href="#s05">Пример разбора</a>
       </div>
     </div>
   </div>
@@ -352,10 +388,27 @@ html.reduce *{scroll-behavior:auto!important}
 <section class="scr" id="s05">
   <div class="wrap">
     <span class="eyebrow">05 · разбор результатов</span>
-    <h2 class="rv">Как специалист объясняет результаты</h2>
-    <p class="txt">Специалист объясняет, что означают отметки и углы, и обсуждает наблюдения с учётом ваших целей и привычек. Измерения помогают сформулировать вопросы о движении, которые можно проверить дальше.</p>
-    <h2 class="rv">Что вы получите</h2>
-    <p class="txt">Объяснение измерений простым языком и понимание, что можно сделать дальше. Состав материалов специалист уточнит при записи.</p>
+    <h2 class="rv">Что видно на снимке плеч?</h2>
+    <div class="sample-review">
+      <figure>
+        <svg viewBox="0 0 320 180" role="img" aria-label="Условная схема. Правая точка выше левой относительно горизонтали">
+          <g fill="none" stroke="currentColor" opacity=".38" stroke-width="1.5">
+            <ellipse cx="160" cy="50" rx="29" ry="36"/>
+            <path d="M137 72Q143 99 104 104L66 116Q36 124 35 166M183 72Q179 89 214 90L250 94Q280 102 285 166M77 160L74 142M243 160L246 142"/>
+            <path stroke-dasharray="4 5" d="M16 105H304M160 4V176"/>
+          </g>
+          <path d="M66 116L250 94" stroke="currentColor" stroke-width="2"/>
+          <g fill="currentColor"><circle cx="66" cy="116" r="5"/><circle cx="250" cy="94" r="5"/></g>
+        </svg>
+        <figcaption>Схема измерения · условный пример</figcaption>
+      </figure>
+      <div>
+        <p><strong>Наблюдение.</strong> На снимке одна точка плечевого пояса выше другой. Пунктир показывает горизонталь.</p>
+        <p><strong>Вопрос специалиста.</strong> Вы обычно так стоите или перенесли вес на одну ногу для фото?</p>
+        <p><strong>Дальше.</strong> Обсудим, в каких ситуациях вы замечаете разницу. При необходимости повторим съёмку в тех же условиях. Одного фото недостаточно, чтобы определить причину боли.</p>
+        <a class="sample-link" href="#s06">Выбрать формат анализа</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -403,9 +456,9 @@ html.reduce *{scroll-behavior:auto!important}
     <span class="eyebrow">08 · вопросы</span>
     <h2 class="rv">Частые вопросы</h2>
     <div class="faq">
-      <details><summary>Нужно ли, если ничего не болит?</summary><p>Да. Разбор подходит тем, кто хочет лучше понять положение тела и обсудить привычки движения.</p></details>
+      <details><summary>Подойдёт ли разбор, если ничего не болит?</summary><p> Разбор подходит тем, кто хочет лучше понять положение тела и обсудить привычки движения.</p></details>
       <details><summary>Что нужно подготовить для онлайн-разбора?</summary><p>После заявки специалист объяснит, какие материалы и ракурсы нужны. Условия работы со снимками описаны в <a href="../consent-photo/">согласии на обработку фото</a>.</p></details>
-      <details><summary>Что делает специалист?</summary><p>Объясняет результаты измерений с учётом ваших целей и привычек и помогает определить дальнейшие шаги.</p></details>
+      <details><summary>Что входит в стоимость?</summary><p>Во всех трёх форматах вы получите разбор со специалистом, отчёт и рекомендации.</p></details>
       <details><summary>Что можно увидеть по фото?</summary><p>На двух снимках можно оценить положение тела в момент съёмки. Система отмечает точки и считает углы. Специалист объясняет измерения с учётом ваших привычек.</p></details>
       <details><summary>Что делать после разбора?</summary><p>Можно продолжить со специалистом или вернуться через несколько месяцев и сравнить замеры.</p></details>
     </div>
@@ -417,8 +470,13 @@ html.reduce *{scroll-behavior:auto!important}
   <div class="wrap">
     <span class="eyebrow">09 · запись</span>
     <h2 class="rv">Записаться на анализ</h2>
-    <p class="txt">Выберите формат и оставьте имя и телефон или Telegram. Команда свяжется с вами и уточнит детали записи.</p>
-    <form class="form ym-hide-content ym-disable-submit" id="bookForm" novalidate>
+    <noscript>
+      <style>#booking-fallback,#bookForm,#zapis .booking-instructions{display:none!important}</style>
+      <p class="txt">Для записи включите JavaScript или напишите на <a href="mailto:ac@athleticscorp.ru">ac@athleticscorp.ru</a>. Укажите удобный формат анализа.</p>
+    </noscript>
+    <p class="txt" id="booking-fallback">Для записи напишите на <a class="sample-link" href="mailto:ac@athleticscorp.ru">ac@athleticscorp.ru</a>.</p>
+    <p class="txt booking-instructions">Оставьте имя и телефон или Telegram. Команда уточнит детали записи. Прикладывать фотографии здесь не нужно.</p>
+    <form class="form ym-hide-content ym-disable-submit" id="bookForm" method="post" hidden novalidate>
       <div class="field">
         <label for="fFormat">Формат анализа</label>
         <select id="fFormat" name="format" required>
@@ -431,7 +489,7 @@ html.reduce *{scroll-behavior:auto!important}
       <div class="field"><label for="fName">Имя</label><input class="ym-disable-keys" id="fName" name="name" type="text" autocomplete="name" required></div>
       <div class="field"><label for="fContact">Телефон или Telegram</label><input class="ym-disable-keys" id="fContact" name="contact" type="text" autocomplete="tel" required></div>
       <label class="check"><input type="checkbox" id="fConsentData" required><span>Я согласен(на) на <a href="../personal-data-policy/" target="_blank" rel="noopener">обработку персональных данных</a></span></label>
-      <label class="check"><input type="checkbox" id="fConsentAds"><span>Я согласен(на) на <a href="../advertising-consent/" target="_blank" rel="noopener">получение рекламных сообщений</a></span></label>
+      <label class="check"><input type="checkbox" id="fConsentAds"><span>Я согласен(на) на <a href="../advertising-consent/" target="_blank" rel="noopener">получение рекламных сообщений</a> (необязательно)</span></label>
       <div class="btns">
         <button class="btn" type="submit" id="fSubmit">Отправить заявку</button>
       </div>
@@ -445,7 +503,7 @@ html.reduce *{scroll-behavior:auto!important}
   <div class="wrap">
     <span class="eyebrow">10 · дальше</span>
     <h2 class="rv">После разбора</h2>
-    <p class="txt">Можно продолжить со специалистом или вернуться через несколько месяцев и сравнить замеры. Анализ один из продуктов Атлетикс Корп.</p>
+    <p class="txt">Сохраните отчёт для сравнения. Можно обсудить рекомендации на персональных занятиях или вернуться через несколько месяцев и повторить замеры.</p>
     <div class="next">
       <a class="btn ghost" href="../produkty/#p-spec">Персональные занятия и сопровождение</a>
       <a class="btn ghost" href="../produkty/">Все продукты</a>
@@ -468,7 +526,12 @@ html.reduce *{scroll-behavior:auto!important}
 <script src="../_assets/vendor/ScrollTrigger.min.js"></script>
 <script src="../_assets/vendor/SplitText.min.js"></script>
 <script src="../_assets/vendor/lenis.min.js"></script>
-<script src="analiz.js?v=20261212-1"></script>
-<script type="module" src="../_assets/3d/spine-page.js?v=20261207-2"></script>
+<script src="analiz.js?v=20261221-2"></script>
+<script type="module">
+  const root = document.documentElement;
+  if (!root.matches('.reduce,.no-webgl')) {
+    import('../_assets/3d/spine-page.js?v=20261207-2').catch(() => root.classList.add('no-webgl'));
+  }
+</script>
 </body>
 </html>
