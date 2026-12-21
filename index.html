@@ -136,7 +136,7 @@
 <script src="_assets/site.js?v=20261221-3"></script>
 <link rel="stylesheet" href="_assets/home.css?v=20261221-4">
 <link rel="stylesheet" href="_assets/brand-marks.css?v=20261122-4">
-<link rel="stylesheet" href="_assets/new-year.css?v=gift1">
+<link rel="stylesheet" href="_assets/new-year.css?v=gift2">
 <link rel="stylesheet" href="_assets/mobile-ux.css?v=20261212-1">
 </head>
 <body>
@@ -382,22 +382,13 @@
   </section>
 </main>
 <button id="ny-gift" type="button" aria-label="Открыть подарок — первый шаг в 2027" aria-haspopup="dialog" aria-controls="novyy-god" hidden>
-<svg viewBox="0 0 80 80" aria-hidden="true">
-<defs>
-<linearGradient id="box"><stop stop-color="#657dff"/><stop offset=".48" stop-color="#354be5"/><stop offset="1" stop-color="#182990"/></linearGradient>
-<linearGradient id="silk"><stop stop-color="#c1d4ff"/><stop offset=".45" stop-color="white"/><stop offset="1" stop-color="#95adee"/></linearGradient>
-</defs>
-<g transform="rotate(-8 40 40)">
-<rect x="14" y="34" width="52" height="37" rx="6" fill="url(#box)"/>
-<path d="M14 37h52v9L14 41Z" fill="#121960" opacity=".5"/>
-<path d="M34 38h12v33H34z" fill="url(#silk)"/>
-<g class="gift-lid">
-<path d="M40 28C-1 27 23 -10 40 28C57 -10 81 27 40 28Z" stroke="url(#box)" stroke-width="6" fill="none"/>
-<rect x="9" y="26" width="62" height="14" rx="4" fill="url(#box)"/>
-<path d="M33 26h14v14H33z" fill="url(#silk)"/>
-<path d="M13 27h53" stroke="white" opacity=".65"/>
-</g></g><path fill="#fff" stroke="#6888ff" stroke-width=".6" d="M65 3l2 8 8 2-8 2-2 8-2-8-8-2 8-2z"/>
-</svg></button>
+<span class="parcel-view" aria-hidden="true">
+  <span class="parcel">
+    <i></i><i></i><i></i><i></i>
+    <span class="parcel-top"></span>
+    <span class="bow"></span><span class="bow cross"></span>
+  </span>
+</span></button>
 <dialog id="novyy-god" aria-labelledby="gift-title">
 <button type="button" class="gift-close" aria-label="Закрыть подарок" autofocus>×</button>
 <section id="ac2027" aria-label="Новогоднее предложение Атлетикс Корп">
@@ -469,7 +460,7 @@
 
 <script type="module" src="_assets/home-showcase.js?v=20261221-1"></script>
 
-<script type="module" src="_assets/new-year.js?v=gift1"></script>
+<script type="module" src="_assets/new-year.js?v=gift2"></script>
 
 <script type="module">
 const replay = document.querySelector('.winter-replay');

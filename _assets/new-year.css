@@ -308,10 +308,39 @@
   [data-site-theme="winter"] .ny-postcard { grid-template-columns:minmax(0,1fr) 65px; }
   [data-site-theme="winter"] .ny-postcard-art { padding:8px; }
 }
-#ny-gift{position:fixed;right:clamp(10px,2vw,30px);bottom:calc(var(--notice,0px) + 14px + env(safe-area-inset-bottom));width:clamp(54px,6vw,78px);aspect-ratio:1;z-index:45;border:0;background:radial-gradient(circle,#fff 15%,#ffffff90 50%,transparent 71%);border-radius:50%;cursor:pointer;padding:0;filter:drop-shadow(0 6px 6px #193ead38)}
+#ny-gift{
+  position:fixed;right:max(12px,env(safe-area-inset-right));bottom:calc(var(--notice,0px) + 14px + env(safe-area-inset-bottom));
+  font-size:clamp(38px,3.8vw,54px);width:1.55em;height:1.65em;z-index:45;
+  border:0;background:none;border-radius:50%;cursor:pointer;padding:0;touch-action:manipulation;
+  transition:bottom .24s ease;
+}
 html:not([data-site-theme=winter]) #ny-gift,.home-intro-active #ny-gift,html:has(#siteMenu:not([hidden])) #ny-gift{display:none}
-#ny-gift svg{display:block;width:100%}
-#ny-gift .gift-lid{transform-origin:40px 32px}
+#ny-gift:focus-visible{outline:2px solid #344ac9;outline-offset:3px}
+#ny-gift::before{content:"";position:absolute;inset:79% 0 -4%;background:radial-gradient(ellipse,#0c207c55,transparent 69%)}
+#ny-gift .parcel-view,#ny-gift .parcel{position:absolute;width:1em;height:1em;transform-style:preserve-3d;pointer-events:none}
+#ny-gift .parcel-view{left:calc(50% - .5em);top:calc(50% - .42em);transform:perspective(7em) rotateX(-20deg)}
+#ny-gift .parcel{inset:0;transform:rotateY(-32deg);--foil:linear-gradient(100deg,#a16b20,#ffeaac 30%,#fff5cd 49%,#dfb15d 75%,#9f6922)}
+#ny-gift .parcel i{
+  position:absolute;inset:0;transform:rotateY(var(--angle,0deg)) translateZ(.5em);backface-visibility:hidden;
+  background:var(--foil) center/21% 100% no-repeat,linear-gradient(155deg,#587aff,#273fd1 56%,#12207f);
+  box-shadow:inset 0 1px 2px #ffffff8c,inset 0 -2px 3px #04104355;
+}
+#ny-gift .parcel i:nth-child(2){--angle:90deg}
+#ny-gift .parcel i:nth-child(3){--angle:180deg}
+#ny-gift .parcel i:nth-child(4){--angle:270deg}
+#ny-gift .parcel i:nth-child(even){background:var(--foil) center/21% 100% no-repeat,linear-gradient(135deg,#324be0,#111963)}
+#ny-gift .parcel i::before{content:"";position:absolute;inset:0 -4% auto;height:24%;background:inherit;box-shadow:0 3px 4px #07104d80,inset 0 1px 1px #ffffff99}
+#ny-gift .parcel-top{position:absolute;inset:-4%;transform:translateY(-.5em) rotateX(90deg);background:var(--foil) center/21% 100% no-repeat,linear-gradient(#c99245,#fff3bf,#dca755) center/100% 21% no-repeat,linear-gradient(45deg,#3447e9,#839aff);border-radius:4%}
+#ny-gift .bow{position:absolute;inset:0;transform:translateY(-.04em);transform-style:preserve-3d}
+#ny-gift .bow.cross{transform:rotateY(90deg) scale(.8) translateY(-.06em)}
+#ny-gift .bow::before,#ny-gift .bow::after{content:"";position:absolute;bottom:100%;width:43%;height:28%;border-radius:60% 65% 12% 65%;background:radial-gradient(ellipse,#89501c 8%,#c18a32 38%,#fff3b7 44%,#e0ad58 67%,#865420);box-shadow:inset 1px 1px 1px #fff3bb;transform-origin:bottom right;right:50%;transform:rotate(17deg)}
+#ny-gift .bow::after{transform:scaleX(-1) rotate(17deg)}
+@media(prefers-reduced-motion:no-preference){
+  #ny-gift .parcel{animation:parcel-turn 10s linear infinite}
+  #ny-gift:hover .parcel,html:has(#novyy-god[open]) #ny-gift .parcel{animation-play-state:paused}
+  @keyframes parcel-turn{from{transform:rotateY(-32deg)}to{transform:rotateY(328deg)}}
+}
+@media(prefers-reduced-motion:reduce){#ny-gift{transition:none}}
 #novyy-god{position:fixed;inset:0;margin:auto;padding:clamp(16px,3vw,30px);width:min(540px,94vw);max-width:94vw;max-height:90dvh;overflow:auto;overscroll-behavior:contain;border:1px solid white;border-radius:26px;color:#152043;background:linear-gradient(145deg,#fff,#edf2ff);box-shadow:0 28px 100px #081e5655;--mute:#435578}
 #novyy-god::backdrop{background:#07183e75;backdrop-filter:blur(6px)}
 html:has(#novyy-god[open]){overflow:hidden}
@@ -331,11 +360,7 @@ html:has(#novyy-god[open]){overflow:hidden}
 #novyy-god .ny-postcard-copy h3{font-size:19px}
 #novyy-god .ny-result-actions .home-button{font-size:14px;padding:10px 14px;min-height:44px;border-radius:24px}
 @media(prefers-reduced-motion:no-preference){
- #ny-gift svg{animation:gift-glint 4s infinite}
- #ny-gift .gift-lid{animation:gift-peek 4s infinite}
  #novyy-god[open]{animation:gift-open .3s ease-out}
- @keyframes gift-glint{0%,55%,100%{filter:brightness(1)}67%,84%{filter:brightness(1.27)}76%{filter:brightness(1)}}
- @keyframes gift-peek{0%,55%,75%,100%{transform:none}65%{transform:translateY(-4px) rotate(6deg)}}
  @keyframes gift-open{from{opacity:0;transform:translateY(16px) scale(.95)}}
 }
 html[data-site-theme="winter"] body.home dialog#novyy-god[open],html[data-site-theme="winter"] dialog#novyy-god[open]{background:linear-gradient(145deg,#fff,#edf2ff)!important;color:#152043!important}

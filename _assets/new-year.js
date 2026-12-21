@@ -122,34 +122,16 @@ const gift = document.querySelector('#ny-gift');
 const panel = document.querySelector('#novyy-god');
 if (gift && panel?.showModal) {
   gift.hidden = false;
-  function positionGift() {
+  // The notice changes height when dismissed. Scrolling never moves the button.
+  function watchNotice() {
     const notice = document.querySelector('#acBar');
-    function place() {
-      const bottom = (notice?.offsetHeight || 0) + 12;
-      const size = gift.offsetWidth;
-      const left = gift.getBoundingClientRect().left;
-      let edge = innerHeight - bottom;
-      const targets = [...document.querySelectorAll('main a,main button,footer a,.home-motion figcaption')].map(e=>e.getBoundingClientRect()).filter(r=>r.right>left && r.width).sort((a,b)=>b.bottom-a.bottom);
-      for (const r of targets) {
-        if (r.bottom > edge-size && r.top < edge) edge = r.top - 6;
-      }
-      gift.style.bottom = 'calc('+Math.max(bottom,innerHeight-edge)+'px + env(safe-area-inset-bottom))';
-      gift.style.visibility = edge < innerHeight*.52 ? 'hidden' : '';
-    }
-    let pending = false;
-    function schedule(){
-      if (pending) return;
-      pending = true;
-      requestAnimationFrame(()=>{pending=false;place()});
-    }
-    if (notice) new ResizeObserver(schedule).observe(notice);
-    addEventListener('scroll',schedule,{passive:true});
-    addEventListener('resize',schedule);
-    addEventListener('site:theme',schedule);
-    place();
+    if (!notice) return;
+    const sync = () => gift.style.setProperty('--notice', notice.offsetHeight + 'px');
+    sync();
+    if ('ResizeObserver' in window) new ResizeObserver(sync).observe(notice);
   }
-  if (document.querySelector('#acBar')) positionGift();
-  else document.addEventListener('DOMContentLoaded',positionGift,{once:true});
+  if (!document.querySelector('#acBar')) document.addEventListener('DOMContentLoaded', watchNotice, {once:true});
+  else watchNotice();
   const close = () => panel.close();
   function openGift() {
     if (panel.open || document.documentElement.dataset.siteTheme !== 'winter') return;
