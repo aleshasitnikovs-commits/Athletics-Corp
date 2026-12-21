@@ -117,3 +117,65 @@ if (HTMLCanvasElement.prototype.toBlob && 'download' in document.createElement('
     }, 'image/png');
   });
 }
+
+const gift = document.querySelector('#ny-gift');
+const panel = document.querySelector('#novyy-god');
+if (gift && panel?.showModal) {
+  gift.hidden = false;
+  function positionGift() {
+    const notice = document.querySelector('#acBar');
+    function place() {
+      const bottom = (notice?.offsetHeight || 0) + 12;
+      const size = gift.offsetWidth;
+      const left = gift.getBoundingClientRect().left;
+      let edge = innerHeight - bottom;
+      const targets = [...document.querySelectorAll('main a,main button,footer a,.home-motion figcaption')].map(e=>e.getBoundingClientRect()).filter(r=>r.right>left && r.width).sort((a,b)=>b.bottom-a.bottom);
+      for (const r of targets) {
+        if (r.bottom > edge-size && r.top < edge) edge = r.top - 6;
+      }
+      gift.style.bottom = 'calc('+Math.max(bottom,innerHeight-edge)+'px + env(safe-area-inset-bottom))';
+      gift.style.visibility = edge < innerHeight*.52 ? 'hidden' : '';
+    }
+    let pending = false;
+    function schedule(){
+      if (pending) return;
+      pending = true;
+      requestAnimationFrame(()=>{pending=false;place()});
+    }
+    if (notice) new ResizeObserver(schedule).observe(notice);
+    addEventListener('scroll',schedule,{passive:true});
+    addEventListener('resize',schedule);
+    addEventListener('site:theme',schedule);
+    place();
+  }
+  if (document.querySelector('#acBar')) positionGift();
+  else document.addEventListener('DOMContentLoaded',positionGift,{once:true});
+  const close = () => panel.close();
+  function openGift() {
+    if (panel.open || document.documentElement.dataset.siteTheme !== 'winter') return;
+    panel.showModal();
+    panel.scrollTop = 0;
+    window.acGoal?.('ny_gift_open');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    for (let i=0;i<36;i++) {
+      const flake = document.createElement('i');
+      const sign = i%2 ? 1 : -1;
+      const x = sign*(20+Math.random()*panel.clientWidth*.44);
+      const y = 110+Math.random()*150;
+      flake.style.cssText = 'position:absolute;pointer-events:none;z-index:5;left:50%;top:40%;width:5px;height:10px;border-radius:2px;background:'+['#314ae3','#85b6ff','#d7ad58','#8494fc'][i%4];
+      panel.append(flake);
+      flake.animate([{transform:'scale(.3)'},{transform:'translate('+x*.68+'px,-'+y+'px) rotate(250deg)',offset:.42},{transform:'translate('+x+'px,130px) rotate(640deg)',opacity:0}],{duration:850+Math.random()*480,easing:'ease-out'}).onfinish=()=>flake.remove();
+    }
+  }
+  gift.addEventListener('click',openGift);
+  panel.querySelector('.gift-close').addEventListener('click',close);
+  panel.addEventListener('click',e=>{
+    const r=panel.getBoundingClientRect();
+    if(e.target===panel && (e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)) close();
+  });
+  document.addEventListener('click', e=>{
+    if(e.target.closest('.winter-finale-link[href$="#novyy-god"]')){e.preventDefault();openGift();}
+  });
+  if(location.hash==='#novyy-god') openGift();
+  panel.addEventListener('close',()=>{if(location.hash==='#novyy-god') history.replaceState(null,'',location.pathname+location.search);});
+}

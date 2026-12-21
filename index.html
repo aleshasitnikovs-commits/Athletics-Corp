@@ -136,7 +136,7 @@
 <script src="_assets/site.js?v=20261221-3"></script>
 <link rel="stylesheet" href="_assets/home.css?v=20261221-4">
 <link rel="stylesheet" href="_assets/brand-marks.css?v=20261122-4">
-<link rel="stylesheet" href="_assets/new-year.css?v=20261211-6">
+<link rel="stylesheet" href="_assets/new-year.css?v=gift1">
 <link rel="stylesheet" href="_assets/mobile-ux.css?v=20261212-1">
 </head>
 <body>
@@ -189,7 +189,6 @@
           <a class="home-button" href="biznes/" data-route="studio">Для студий</a>
         </div>
         <a class="home-link" href="produkty/">Посмотреть продукты и услуги <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
-        <div class="winter-hero-action"><a class="home-button is-primary" href="#novyy-god">Первый шаг в 2027 <span aria-hidden="true">↓</span></a></div>
       </div>
     </div>
     <figure class="home-motion">
@@ -225,53 +224,6 @@
     </div>
   </section>
  </div>
-
-  <section class="home-section" id="novyy-god" aria-label="Новогоднее предложение">
-    <div class="home-wrap">
-<section id="ac2027" aria-label="Новогоднее предложение Атлетикс Корп">
-  <div class="ny-intro">
-    <img alt="Атлетикс Корп, 2027" width="640" height="640" src="_assets/img/new-year/cover.webp" loading="lazy" decoding="async">
-    <div class="ny-toys" aria-hidden="true">
-      <span class="winter-ornament winter-ornament--silver ny-toy-ac-silver"><span class="winter-glass"></span></span>
-      <span class="winter-ornament winter-ornament--blue ny-toy-ac"><span class="winter-glass"></span></span>
-    </div>
-    <div class="ny-fruit" aria-hidden="true"><i></i><i></i><i></i></div>
-    <header>
-      <h2>С чего начнём<br><span class="home-emphasis">движение в&nbsp;2027?</span></h2>
-      <p>Выберите, чего хотите в новом году, и найдите первый шаг.</p>
-    </header>
-  </div>
-  <div class="ny-controls">
-    <fieldset>
-      <legend>Ваша цель</legend>
-      <label class="form-check"><input class="form-check-input" type="radio" name="ac2027-goal" value="analysis" checked> Разобраться с осанкой</label>
-      <label class="form-check"><input class="form-check-input" type="radio" name="ac2027-goal" value="sessions"> Вернуться к занятиям</label>
-    </fieldset>
-    <fieldset>
-      <legend>Где удобнее</legend>
-      <label class="form-check"><input class="form-check-input" type="radio" name="ac2027-format" value="online" checked> Онлайн</label>
-      <label class="form-check"><input class="form-check-input" type="radio" name="ac2027-format" value="local"> Очно</label>
-    </fieldset>
-  </div>
-  <div class="ny-result">
-    <div class="ny-postcard">
-      <div class="ny-postcard-copy" aria-live="polite">
-        <p class="home-kicker">Ваш первый шаг</p>
-        <h3 data-ny-title>Онлайн-анализ осанки</h3>
-        <p data-ny-copy>Специалист объяснит измерения и обсудит, с чего начать.</p>
-        <p class="ny-price" data-ny-price>2 000 ₽</p>
-      </div>
-      <div class="ny-postcard-art" aria-hidden="true"><span>2027</span></div>
-    </div>
-    <div class="ny-result-actions">
-      <a class="home-button is-primary" data-ny-link href="analiz-osanki/?format=online#zapis">Записаться онлайн ↗</a>
-      <button class="home-button ny-save" type="button" data-ny-save hidden>Сохранить открытку</button>
-    </div>
-    <p class="ny-save-status" data-ny-status role="status" hidden></p>
-  </div>
-</section>
-    </div>
-  </section>
 
   <section class="home-section" id="today" aria-labelledby="home-today">
     <div class="home-wrap">
@@ -429,6 +381,69 @@
     </div>
   </section>
 </main>
+<button id="ny-gift" type="button" aria-label="Открыть подарок — первый шаг в 2027" aria-haspopup="dialog" aria-controls="novyy-god" hidden>
+<svg viewBox="0 0 80 80" aria-hidden="true">
+<defs>
+<linearGradient id="box"><stop stop-color="#657dff"/><stop offset=".48" stop-color="#354be5"/><stop offset="1" stop-color="#182990"/></linearGradient>
+<linearGradient id="silk"><stop stop-color="#c1d4ff"/><stop offset=".45" stop-color="white"/><stop offset="1" stop-color="#95adee"/></linearGradient>
+</defs>
+<g transform="rotate(-8 40 40)">
+<rect x="14" y="34" width="52" height="37" rx="6" fill="url(#box)"/>
+<path d="M14 37h52v9L14 41Z" fill="#121960" opacity=".5"/>
+<path d="M34 38h12v33H34z" fill="url(#silk)"/>
+<g class="gift-lid">
+<path d="M40 28C-1 27 23 -10 40 28C57 -10 81 27 40 28Z" stroke="url(#box)" stroke-width="6" fill="none"/>
+<rect x="9" y="26" width="62" height="14" rx="4" fill="url(#box)"/>
+<path d="M33 26h14v14H33z" fill="url(#silk)"/>
+<path d="M13 27h53" stroke="white" opacity=".65"/>
+</g></g><path fill="#fff" stroke="#6888ff" stroke-width=".6" d="M65 3l2 8 8 2-8 2-2 8-2-8-8-2 8-2z"/>
+</svg></button>
+<dialog id="novyy-god" aria-labelledby="gift-title">
+<button type="button" class="gift-close" aria-label="Закрыть подарок" autofocus>×</button>
+<section id="ac2027" aria-label="Новогоднее предложение Атлетикс Корп">
+  <div class="ny-intro">
+    <img alt="Атлетикс Корп, 2027" width="640" height="640" src="_assets/img/new-year/cover.webp" loading="lazy" decoding="async">
+    <div class="ny-toys" aria-hidden="true">
+      <span class="winter-ornament winter-ornament--silver ny-toy-ac-silver"><span class="winter-glass"></span></span>
+      <span class="winter-ornament winter-ornament--blue ny-toy-ac"><span class="winter-glass"></span></span>
+    </div>
+    <div class="ny-fruit" aria-hidden="true"><i></i><i></i><i></i></div>
+    <header>
+      <h2 id="gift-title">Первый шаг в 2027</h2>
+      <p>Выберите, чего хотите в новом году, и найдите первый шаг.</p>
+    </header>
+  </div>
+  <div class="ny-controls">
+    <fieldset>
+      <legend>Ваша цель</legend>
+      <label class="form-check"><input class="form-check-input" type="radio" name="ac2027-goal" value="analysis" checked> Разобраться с осанкой</label>
+      <label class="form-check"><input class="form-check-input" type="radio" name="ac2027-goal" value="sessions"> Вернуться к занятиям</label>
+    </fieldset>
+    <fieldset>
+      <legend>Где удобнее</legend>
+      <label class="form-check"><input class="form-check-input" type="radio" name="ac2027-format" value="online" checked> Онлайн</label>
+      <label class="form-check"><input class="form-check-input" type="radio" name="ac2027-format" value="local"> Очно</label>
+    </fieldset>
+  </div>
+  <div class="ny-result">
+    <div class="ny-postcard">
+      <div class="ny-postcard-copy" aria-live="polite">
+        <p class="home-kicker">Ваш первый шаг</p>
+        <h3 data-ny-title>Онлайн-анализ осанки</h3>
+        <p data-ny-copy>Специалист объяснит измерения и обсудит, с чего начать.</p>
+        <p class="ny-price" data-ny-price>2 000 ₽</p>
+      </div>
+      <div class="ny-postcard-art" aria-hidden="true"><span>2027</span></div>
+    </div>
+    <div class="ny-result-actions">
+      <a class="home-button is-primary" data-ny-link href="analiz-osanki/?format=online#zapis">Записаться онлайн ↗</a>
+      <button class="home-button ny-save" type="button" data-ny-save hidden>Сохранить открытку</button>
+    </div>
+    <p class="ny-save-status" data-ny-status role="status" hidden></p>
+  </div>
+</section>
+</dialog>
+
 
 <footer class="home-wrap home-footer">
   <div class="home-footer-info">
@@ -454,7 +469,7 @@
 
 <script type="module" src="_assets/home-showcase.js?v=20261221-1"></script>
 
-<script type="module" src="_assets/new-year.js?v=20261208-1"></script>
+<script type="module" src="_assets/new-year.js?v=gift1"></script>
 
 <script type="module">
 const replay = document.querySelector('.winter-replay');
