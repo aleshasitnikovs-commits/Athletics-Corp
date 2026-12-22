@@ -270,6 +270,16 @@ html:is(.reduce,.no-webgl) :is(#s03,#s04) .col{max-width:65ch;width:100%}
  #s01 .btn{font-size:.81rem;padding-inline:10px}
 }
 </style>
+<style>
+#s03 video{display:block;width:100%;aspect-ratio:16/9;background:#101829;border-radius:18px;margin:20px 0 10px;object-fit:contain}
+.process-note{font-size:.92rem;line-height:1.5;color:var(--soft)}
+.markers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:24px}
+.markers img{display:block;width:100%;border-radius:10px}
+#s05 canvas{width:100%;height:clamp(280px,44vh,460px);display:block}
+#s05 button{color:inherit;background:transparent;border:1px solid var(--line);border-radius:30px;padding:12px 17px;font:inherit;margin:5px 2px 12px;cursor:pointer}
+#s05 button[aria-pressed=true]{background:rgba(110,140,220,.19);border-color:currentColor}
+@media(max-width:600px){.markers{grid-template-columns:1fr 1fr}.markers img:first-child{grid-column:span 2}}
+</style>
 </head>
 <body>
 
@@ -361,7 +371,9 @@ html:is(.reduce,.no-webgl) :is(#s03,#s04) .col{max-width:65ch;width:100%}
     <div class="col">
       <span class="eyebrow">03 · процесс</span>
       <h2 class="rv">Как проходит анализ</h2>
-      <p class="txt">Вы выбираете формат. Мы уточняем задачу и объясняем, как сделать снимки. Специалист проводит измерения, затем разбирает с вами отчёт и даёт рекомендации.</p>
+      <p class="txt">Сначала обсуждаем, что вы хотите понять. Например, почему к вечеру за рабочим столом хочется сменить позу. Затем готовим снимки и вместе разбираем измерения.</p>
+      <video controls playsinline preload="metadata" poster="marker-0.jpg" src="story.mp4" aria-label="Этапы очного анализа осанки" aria-describedby="procedure"></video>
+      <p class="process-note" id="procedure">Беседа за столом, нанесение меток и обсуждение у планшета. Кадры иллюстрируют ход встречи. Для онлайн-анализа вы получите инструкцию по съёмке.</p>
     </div>
   </div>
   <div class="spine-hit" data-hit data-stage-box></div>
@@ -372,13 +384,15 @@ html:is(.reduce,.no-webgl) :is(#s03,#s04) .col{max-width:65ch;width:100%}
   <div class="wrap">
     <div class="col">
       <span class="eyebrow">04 · измерения</span>
-      <h2 class="rv">Какие измерения могут применяться</h2>
+      <h2 class="rv">Что видит специалист</h2>
       <div class="spine-stage" data-stage-box></div>
       <ol class="steps">
         <li><b>Положение тела.</b> На стандартизированных снимках можно отметить опорные точки, например на голове, плечах и тазе.</li>
         <li><b>Углы.</b> По опорным точкам можно измерить углы и описать положение частей тела в момент съёмки.</li>
         <li><b>Выбор измерений.</b> Какие измерения и материалы нужны, специалист уточнит при записи с учётом вашей задачи и формата.</li>
       </ol>
+      <div class="markers"><img loading="lazy" src="marker-1.jpg" width="832" height="468" style="height:auto" alt="Ориентиры на плечах"><img loading="lazy" src="marker-2.jpg" width="832" height="468" style="height:auto" alt="Метки на одежде"><img loading="lazy" src="marker-3.jpg" width="832" height="468" style="height:auto" alt="Подготовка к съёмке"></div>
+      <p class="process-note">Метки помогают найти одни и те же ориентиры на снимке. Все три кадра сняты во время одной процедуры.</p>
     </div>
   </div>
 </section>
@@ -387,24 +401,18 @@ html:is(.reduce,.no-webgl) :is(#s03,#s04) .col{max-width:65ch;width:100%}
 <section class="scr" id="s05">
   <div class="wrap">
     <span class="eyebrow">05 · разбор результатов</span>
-    <h2 class="rv">Что видно на снимке плеч?</h2>
+    <h2 class="rv">От снимка к рекомендациям</h2>
     <div class="sample-review">
-      <figure>
-        <svg viewBox="0 0 320 180" role="img" aria-label="Условная схема. Правая точка выше левой относительно горизонтали">
-          <g fill="none" stroke="currentColor" opacity=".38" stroke-width="1.5">
-            <ellipse cx="160" cy="50" rx="29" ry="36"/>
-            <path d="M137 72Q143 99 104 104L66 116Q36 124 35 166M183 72Q179 89 214 90L250 94Q280 102 285 166M77 160L74 142M243 160L246 142"/>
-            <path stroke-dasharray="4 5" d="M16 105H304M160 4V176"/>
-          </g>
-          <path d="M66 116L250 94" stroke="currentColor" stroke-width="2"/>
-          <g fill="currentColor"><circle cx="66" cy="116" r="5"/><circle cx="250" cy="94" r="5"/></g>
-        </svg>
-        <figcaption>Условный пример к разбору отчёта</figcaption>
+      <figure id="human-view" hidden>
+        <canvas aria-label="Учебная модель человека"></canvas>
+        <button type="button" aria-pressed="true">Спереди</button>
+        <button type="button" aria-pressed="false">Сбоку</button>
+        <figcaption>Учебная модель для сравнения ракурсов</figcaption>
       </figure>
       <div>
-        <p><strong>Наблюдение.</strong> На снимке одна точка плечевого пояса выше другой. Пунктир показывает горизонталь.</p>
-        <p><strong>Вопрос специалиста.</strong> Вы обычно так стоите или перенесли вес на одну ногу для фото?</p>
-        <p><strong>Дальше.</strong> Обсудим, в каких ситуациях вы замечаете разницу. При необходимости повторим съёмку в тех же условиях. Одного фото недостаточно, чтобы определить причину боли.</p>
+        <p><strong>Отчёт.</strong> В нём собраны измерения на момент съёмки. Например, спереди можно сравнить высоту плеч, а сбоку посмотреть, как расположена голова относительно плеч.</p>
+        <p><strong>Разбор.</strong> Специалист объяснит наблюдения и уточнит, привычна ли для вас поза на фото. По одному снимку нельзя установить причину боли.</p>
+        <p><strong>Рекомендации.</strong> Обсудите, что попробовать самостоятельно и с чем обратиться к специалисту. Если решите повторить оценку, первые измерения станут точкой отсчёта для сравнения в тех же условиях.</p>
         <a class="sample-link" href="#s06">Выбрать формат анализа</a>
       </div>
     </div>
@@ -532,5 +540,6 @@ html:is(.reduce,.no-webgl) :is(#s03,#s04) .col{max-width:65ch;width:100%}
     import('../_assets/3d/spine-page.js?v=20261207-2').catch(() => root.classList.add('no-webgl'));
   }
 </script>
+<script type="module" src="human.js"></script>
 </body>
 </html>
