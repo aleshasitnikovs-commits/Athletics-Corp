@@ -275,10 +275,18 @@ html:is(.reduce,.no-webgl) :is(#s03,#s04) .col{max-width:65ch;width:100%}
 .process-note{font-size:.92rem;line-height:1.5;color:var(--soft)}
 .markers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:24px}
 .markers img{display:block;width:100%;border-radius:10px}
-#human-view{--mark:#efb962;--halo:#161614}
+#human-view{scroll-margin-top:106px;--mark:#efb962;--halo:#161614}
 [data-site-theme=light] #human-view{--mark:#94600d;--halo:white}
 [data-site-theme=winter] #human-view{--mark:#3146cb;--halo:#f2f6ff}
-#human-view .projection{position:relative;height:clamp(245px,38vh,390px);margin:12px 0;mask-image:linear-gradient(black 80%,transparent)}
+#human-view .projection{position:relative;height:clamp(370px,49svh,510px);margin:8px 0}
+#human-view .pin{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;border:0;padding:0;margin:0;touch-action:none;cursor:ns-resize;display:grid;place-items:center}
+#human-view .pin::after{content:"";width:13px;height:13px;border:2px solid var(--halo);background:var(--mark);border-radius:50%;box-shadow:0 0 0 1px var(--mark)}
+#human-view .pin:focus-visible{outline:2px solid var(--mark)}
+#human-view .profile .pin{cursor:ew-resize}
+#human-view .reading{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:8px;padding:10px 0;border-block:1px solid var(--line);font-size:.9rem}
+#human-view output{display:block;color:var(--mark);font-size:clamp(1.05rem,2vw,1.4rem);font-variant-numeric:tabular-nums}
+#human-view .zones{display:flex;justify-content:center;flex-wrap:wrap}
+#human-view .zones button{padding-inline:10px;margin:2px;font-size:.88rem}
 #human-view canvas,#human-view svg{position:absolute;inset:0;width:100%;height:100%;color:var(--mark)}
 #human-view button{color:inherit;background:transparent;border:1px solid var(--line);border-radius:30px;padding:10px 14px;font:inherit;font-size:.95rem;min-height:44px;margin:3px;cursor:pointer}
 #human-view button[aria-pressed=true]{color:var(--halo);background:var(--mark)}
@@ -411,15 +419,23 @@ html:is(.reduce,.no-webgl) :is(#s03,#s04) .col{max-width:65ch;width:100%}
     <h2 class="rv">От снимка к рекомендациям</h2>
     <div class="sample-review">
       <figure id="human-view" hidden>
-        <button type="button" aria-pressed="true">Плечи</button>
-        <button type="button" aria-pressed="false">Голова и плечо</button>
-        <div class="projection" aria-hidden="true"><canvas></canvas><svg></svg></div>
-        <figcaption aria-live="polite"></figcaption>
-        <small>Пример на 3D-модели · без оценки вашей осанки</small>
+        <div class="zones" role="group" aria-label="Что измерить">
+          <button type="button" aria-pressed="true">Плечи</button>
+          <button type="button" aria-pressed="false">Таз</button>
+          <button type="button" aria-pressed="false">Голова</button>
+        </div>
+        <div class="projection">
+          <canvas aria-hidden="true"></canvas><svg aria-hidden="true"></svg>
+          <button type="button" class="pin"></button><button type="button" class="pin"></button>
+        </div>
+        <div class="reading"><div><span></span><output></output></div><button type="button" class="reset">Сбросить</button></div>
+        <figcaption style="margin-top:12px"></figcaption>
+        <small>Учебная модель. Угол зависит от разметки и позы в кадре.</small>
       </figure>
       <div>
+        <p><strong>Попробуйте сами.</strong> Выберите область и сдвиньте метку. Сравните угол с исходным. Даже если человек стоит неподвижно, смещение точки меняет результат. Поэтому при повторной съёмке важно одинаково выбрать ориентиры.</p>
         <p><strong>Отчёт.</strong> В нём собраны измерения на момент съёмки. Например, спереди можно сравнить высоту плеч, а сбоку посмотреть, как расположена голова относительно плеч.</p>
-        <p><strong>Разбор.</strong> Специалист объяснит наблюдения и уточнит, привычна ли для вас поза на фото. По одному снимку нельзя установить причину боли.</p>
+        <p><strong>Разбор.</strong> Специалист объяснит наблюдения и уточнит, привычна ли для вас поза на фото. Чтобы увидеть, как меняется положение тела при движении, нужно сравнить несколько кадров. Здесь мы показываем принцип измерения. Причину боли и наличие сколиоза эта демонстрация не определяет.</p>
         <p><strong>Рекомендации.</strong> Обсудите, что попробовать самостоятельно и с чем обратиться к специалисту. Если решите повторить оценку, первые измерения станут точкой отсчёта для сравнения в тех же условиях.</p>
         <a class="sample-link" href="#s06">Выбрать формат анализа</a>
       </div>
@@ -548,6 +564,6 @@ html:is(.reduce,.no-webgl) :is(#s03,#s04) .col{max-width:65ch;width:100%}
     import('../_assets/3d/spine-page.js?v=20261207-2').catch(() => root.classList.add('no-webgl'));
   }
 </script>
-<script type="module" src="human.js?v=2"></script>
+<script type="module" src="human.js?v=3"></script>
 </body>
 </html>
