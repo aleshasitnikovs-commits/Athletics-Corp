@@ -275,9 +275,16 @@ html:is(.reduce,.no-webgl) :is(#s03,#s04) .col{max-width:65ch;width:100%}
 .process-note{font-size:.92rem;line-height:1.5;color:var(--soft)}
 .markers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:24px}
 .markers img{display:block;width:100%;border-radius:10px}
-#s05 canvas{width:100%;height:clamp(280px,44vh,460px);display:block}
-#s05 button{color:inherit;background:transparent;border:1px solid var(--line);border-radius:30px;padding:12px 17px;font:inherit;margin:5px 2px 12px;cursor:pointer}
-#s05 button[aria-pressed=true]{background:rgba(110,140,220,.19);border-color:currentColor}
+#human-view{--mark:#efb962;--halo:#161614}
+[data-site-theme=light] #human-view{--mark:#94600d;--halo:white}
+[data-site-theme=winter] #human-view{--mark:#3146cb;--halo:#f2f6ff}
+#human-view .projection{position:relative;height:clamp(245px,38vh,390px);margin:12px 0;mask-image:linear-gradient(black 80%,transparent)}
+#human-view canvas,#human-view svg{position:absolute;inset:0;width:100%;height:100%;color:var(--mark)}
+#human-view button{color:inherit;background:transparent;border:1px solid var(--line);border-radius:30px;padding:10px 14px;font:inherit;font-size:.95rem;min-height:44px;margin:3px;cursor:pointer}
+#human-view button[aria-pressed=true]{color:var(--halo);background:var(--mark)}
+#human-view figcaption{line-height:1.45;font-size:1rem;min-height:4.4em}
+#human-view small{display:block;color:var(--soft);margin-top:10px}
+.sample-review figure[hidden]+div{grid-column:1/-1}
 @media(max-width:600px){.markers{grid-template-columns:1fr 1fr}.markers img:first-child{grid-column:span 2}}
 </style>
 </head>
@@ -404,10 +411,11 @@ html:is(.reduce,.no-webgl) :is(#s03,#s04) .col{max-width:65ch;width:100%}
     <h2 class="rv">От снимка к рекомендациям</h2>
     <div class="sample-review">
       <figure id="human-view" hidden>
-        <canvas aria-label="Учебная модель человека"></canvas>
-        <button type="button" aria-pressed="true">Спереди</button>
-        <button type="button" aria-pressed="false">Сбоку</button>
-        <figcaption>Учебная модель для сравнения ракурсов</figcaption>
+        <button type="button" aria-pressed="true">Плечи</button>
+        <button type="button" aria-pressed="false">Голова и плечо</button>
+        <div class="projection" aria-hidden="true"><canvas></canvas><svg></svg></div>
+        <figcaption aria-live="polite"></figcaption>
+        <small>Пример на 3D-модели · без оценки вашей осанки</small>
       </figure>
       <div>
         <p><strong>Отчёт.</strong> В нём собраны измерения на момент съёмки. Например, спереди можно сравнить высоту плеч, а сбоку посмотреть, как расположена голова относительно плеч.</p>
@@ -540,6 +548,6 @@ html:is(.reduce,.no-webgl) :is(#s03,#s04) .col{max-width:65ch;width:100%}
     import('../_assets/3d/spine-page.js?v=20261207-2').catch(() => root.classList.add('no-webgl'));
   }
 </script>
-<script type="module" src="human.js"></script>
+<script type="module" src="human.js?v=2"></script>
 </body>
 </html>
