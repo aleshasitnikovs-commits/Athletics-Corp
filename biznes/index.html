@@ -69,8 +69,21 @@
 <script src="../_assets/site.js?v=20261221-3"></script>
 <link rel="stylesheet" href="../_assets/mobile-ux.css?v=20261212-1">
 <link rel="stylesheet" href="../_assets/xs-case.css?v=30">
-<script defer src="../_assets/xs-case.js?v=31"></script>
+<script defer src="../_assets/xs-case.js?v=32"></script>
 <link rel="stylesheet" href="../_assets/studio-network.css?v=2">
+<style>
+#screens,.xs-demo{scroll-margin-top:110px}
+.benefits{margin:clamp(36px,6vw,88px) 0}
+.benefits>div{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,48px)}
+.benefits article{border-top:1px solid var(--line);padding-top:20px}
+.benefits h3{font:400 clamp(20px,1.8vw,26px)/1.2 var(--font-display);margin:0 0 12px}
+.benefits p{font-size:clamp(16px,1.3vw,19px);color:var(--soft);line-height:1.55;margin:0}
+#case .xs-shot{min-height:0;aspect-ratio:auto;width:100%;max-width:480px;justify-self:center}
+#case .xs-shot img{height:auto;object-fit:contain}
+#case blockquote{margin:22px 0 0;padding-left:16px;border-left:2px solid var(--xs-pink);font-size:1.08em;line-height:1.45}
+@media(min-width:801px){#case .xs-view{grid-template-columns:1fr 1fr}}
+@media(max-width:800px){.benefits>div,#case .xs-view{grid-template-columns:1fr}#case .xs-view figcaption{grid-column:1;grid-row:2}}
+</style>
 </head>
 <body>
 <!-- header:start - шаблон _assets/_header-template.mjs, правки там, затем node _assets/_header-apply.mjs -->
@@ -111,13 +124,22 @@
 <main class="landing studio-landing">
   <header class="landing-intro">
     <h1>Анализ осанки для фитнес-студий</h1>
-    <p class="lead">Подключим студию к приложению и обучим тренеров. Покажем, как объяснить клиенту результаты на его снимках и вместе выбрать, на что обратить внимание в тренировках.</p>
+    <p class="lead">Превратите пробную тренировку в план занятий. В отчёте с логотипом студии тренер показывает клиенту, над чем стоит поработать, и предлагает следующую встречу. Первые отчёты подготовим мы.</p>
     <div class="btns">
       <a class="btn" href="#pilot">Обсудить пилот</a>
       <a class="studio-link" href="#case"><!--network:caseLink-->Смотреть кейс XSBody · 3 студии<!--/network--> <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+      <a class="studio-link" href="#screens">Посмотреть отчёт</a>
     </div>
   </header>
 
+  <section class="benefits" aria-labelledby="studio-benefit">
+    <h2 id="studio-benefit">Что получает студия</h2>
+    <div>
+      <article><h3>Продажа занятий</h3><p>На пробной тренировке тренер связывает цель клиента с конкретным упражнением и предлагает план занятий. Сам анализ можно продавать как отдельную услугу.</p></article>
+      <article><h3>Доверие к тренеру</h3><p>Тренер показывает на снимке, что заметил и почему выбрал именно эти упражнения. Мы адаптируем разбор под методику вашей студии.</p></article>
+      <article><h3>Повод вернуться</h3><p>Клиент забирает отчёт в фирменном стиле студии. В нём остаются рекомендации тренера и ориентир для повторной встречи.</p></article>
+    </div>
+  </section>
   <section class="studio-section" id="case" aria-labelledby="studio-case-title">
 
     <div class="net-heading">
@@ -151,41 +173,37 @@
     </div>
   </article><!--/network-->
     <div id="screens" class="xs-head">
-      <h2>Приложение для<br>анализа осанки</h2>
-      <p>Тренер отмечает ориентиры на снимке, показывает клиенту, что заметил, и сохраняет замер для следующей встречи.</p>
+      <h2>Приложение для анализа осанки</h2>
+      <p>Посмотрите, как тренер переходит от разбора снимков к предложению следующего занятия и как руководитель видит работу команды.</p>
     </div>
     <div class="xs-demo">
       <div class="xs-menu" hidden role="group" aria-label="Экраны приложения">
-        <button type="button" aria-controls="xs-markers" aria-pressed="true"><span>01</span>Разметка</button>
-        <button type="button" aria-controls="xs-review" aria-pressed="false"><span>02</span>Наблюдения</button>
-        <button type="button" aria-controls="xs-workspace" aria-pressed="false"><span>03</span>Кабинет</button>
+        <button type="button" aria-controls="xs-review" aria-pressed="true"><span>01</span>Отчёт</button>
+        <button type="button" aria-controls="xs-markers" aria-pressed="false"><span>02</span>Тренер</button>
+        <button type="button" aria-controls="xs-workspace" aria-pressed="false"><span>03</span>Владелец</button>
       </div>
-      <figure class="xs-view" id="xs-markers">
-        <figcaption><h3>Разметка</h3><p>Тренер ставит 13 точек на снимке спереди. Приложение соединяет парные точки и показывает наклон каждой линии в градусах.</p><a class="ac-watch point-open" href="../_assets/img/xsbody-case/point-demo.mp4"><i aria-hidden="true"></i>Смотреть разметку · 8 сек.</a><a class="demo-try" href="../analiz-osanki/#s05">Попробовать разметку ↗</a><small>Демонстрация интерфейса Атлетикс Корп</small></figcaption>
-        <a href="../_assets/img/xsbody-case/markers.jpg" class="xs-shot" aria-label="Увеличить экран «Разметка»">
-          <img src="../_assets/img/xsbody-case/markers.jpg" width="1122" height="775" alt="Фронтальный снимок Всеволода с ориентирами и углами наклона линий" decoding="async">
+      <figure class="xs-view" id="xs-review">
+        <figcaption><h3>Что клиент унесёт с собой</h3><p>В конце отчёта тренер предлагает конкретный шаг и договаривается о повторной съёмке. Вот как это выглядит в примере.</p><blockquote>«Анна, на следующем занятии разберём положение плеч во время упражнений. Через восемь недель повторим съёмку в тех же условиях и сравним оба снимка с сегодняшними».</blockquote><small>Фрагмент примера отчёта. Срок повторной оценки выбирают индивидуально.</small></figcaption>
+        <a href="AC-Report.jpg" class="xs-shot" aria-label="Увеличить экран «Отчёт»">
+          <img src="AC-Report.jpg" width="1000" height="1225" alt="Пример отчёта с рекомендациями специалиста" decoding="async">
           <span aria-hidden="true">Увеличить <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 7V2h5M9 2h5v5M14 9v5H9M7 14H2V9"/></svg></span>
         </a>
       </figure>
-      <figure class="xs-view" id="xs-review">
-        <figcaption><h3>Наблюдения</h3><p>Тренер сопоставляет снимки спереди и сбоку. В списке он отмечает то, что заметил, и выбирает, насколько это выражено.</p><small>Демонстрация интерфейса Атлетикс Корп</small></figcaption>
-        <a href="../_assets/img/xsbody-case/review.jpg" class="xs-shot" aria-label="Увеличить экран «Наблюдения»">
-          <img src="../_assets/img/xsbody-case/review.jpg" width="1104" height="782" alt="Два ракурса и выбор степени выраженности наблюдения" decoding="async">
+      <figure class="xs-view" id="xs-markers">
+        <figcaption><h3>На чём основана рекомендация</h3><p>Тренер отмечает ориентиры на снимке. Приложение рассчитывает углы, а тренер объясняет, что они значат для задачи клиента и что стоит обсудить на занятии.</p><a class="demo-try" href="../analiz-osanki/#s05">Попробовать разметку ↗</a><small>Демонстрация интерфейса специалиста</small></figcaption>
+        <a href="AC-Specialist.jpg" class="xs-shot" aria-label="Увеличить экран «Тренер»">
+          <img src="AC-Specialist.jpg" width="984" height="1260" alt="Рабочий экран тренера с разметкой и измерениями" decoding="async">
           <span aria-hidden="true">Увеличить <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 7V2h5M9 2h5v5M14 9v5H9M7 14H2V9"/></svg></span>
         </a>
       </figure>
       <figure class="xs-view" id="xs-workspace">
-        <figcaption><h3>Кабинет</h3><p>Перед следующей встречей тренер может найти прошлый замер по дате, студии или имени клиента и открыть его для сравнения.</p><small>Демонстрация интерфейса Атлетикс Корп</small></figcaption>
-        <a href="../_assets/img/xsbody-case/workspace.png" class="xs-shot" aria-label="Увеличить экран «Кабинет»">
-          <img src="../_assets/img/xsbody-case/workspace.png" width="1056" height="201" alt="Панель поиска по периоду, студии и клиенту" decoding="async">
+        <figcaption><h3>Как оценить спрос</h3><p>В кабинете видно, сколько оценок проведено, сколько новых клиентов пришло и сколько отчётов готово. Сопоставьте эти данные с записями на занятия в вашей студии.</p><small>Студия «Пульс» и показатели на экране — демонстрационный пример.</small></figcaption>
+        <a href="AC-Owner.jpg" class="xs-shot" aria-label="Увеличить экран «Владелец»">
+          <img src="AC-Owner.jpg" width="984" height="1068" alt="Демонстрационный кабинет владельца студии за выбранный период" decoding="async">
           <span aria-hidden="true">Увеличить <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 7V2h5M9 2h5v5M14 9v5H9M7 14H2V9"/></svg></span>
         </a>
       </figure>
     </div>
-    <dialog class="xs-zoom point-film" aria-label="Разметка снимка в приложении">
-      <form method="dialog"><button autofocus>Закрыть ×</button></form>
-      <video src="../_assets/img/xsbody-case/point-demo.mp4" muted playsinline controls preload="none" width="1024" height="690" aria-label="Тренер ставит точки на коленях и стопах. Приложение соединяет их и показывает углы."></video>
-    </dialog>
     <dialog class="xs-zoom" aria-label="Увеличенный экран приложения">
       <form method="dialog"><button autofocus>Закрыть ×</button></form>
       <div tabindex="0"><img alt=""></div>
@@ -205,16 +223,13 @@
   </section>
 
   <div class="landing-sections">
-    <section aria-labelledby="studio-benefit">
-      <h2 id="studio-benefit">Что получает студия</h2>
-      <p>Тренеры проводят съёмку и измерения по единым правилам. Клиенту можно показать, что заметили на снимке, обсудить следующий шаг и позже сравнить замеры.</p>
-    </section>
     <section aria-labelledby="studio-pilot-steps">
-      <h2 id="studio-pilot-steps">Как проходит пилот</h2>
+      <h2 id="studio-pilot-steps">Пилот — проверка спроса</h2>
       <ol class="studio-steps">
-        <li>Выбираем филиал и участников. Определяем порядок работы и критерии оценки пилота.</li>
-        <li>Тренер проводит оценку. Мы помогаем подготовить отчёт и объяснить результаты клиенту.</li>
-        <li>По итогам обсуждаем продолжение. После обучения тренер может готовить отчёты самостоятельно.</li>
+        <li><strong>Вы предлагаете услугу.</strong> Выбираем филиал и договариваемся, как оценить интерес. Например, сколько клиентов согласятся на анализ и сколько запишутся на занятие после разбора.</li>
+        <li><strong>Первые отчёты готовим мы.</strong> Наши специалисты передают вам измерения с пояснениями. Тренер обсуждает с клиентом рекомендации и предлагает следующий шаг.</li>
+        <li><strong>Вы оцениваете спрос.</strong> Если решаете продолжить, проводим разовое обучение тренеров на примерах вашей студии.</li>
+        <li><strong>Дальше команда работает самостоятельно.</strong> Тренеры проводят анализ и выпускают отчёты в приложении по подписке.</li>
       </ol>
     </section>
   </div>

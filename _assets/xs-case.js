@@ -13,7 +13,9 @@
     show(i);
     window.acGoal?.('pilot_screen_click', undefined, {screen:panels[i].id});
   }));
-  show(0);
+  const resetReport = () => show(0);
+  document.querySelectorAll('a[href="#screens"]').forEach(link => link.addEventListener('click', resetReport));
+  resetReport();
   menu.hidden = false;
   if (!dialog.showModal) return;
   const full = dialog.querySelector('img');
@@ -26,8 +28,7 @@
       full.alt = link.querySelector('img').alt;
       dialog.showModal();
       const pane = full.parentElement;
-      const center = link.closest('#xs-markers') ? 364 : 0;
-      pane.scrollTo(Math.max(0,center-pane.clientWidth/2),0);
+      pane.scrollTo(0,0);
       window.acGoal?.('pilot_screen_zoom', undefined, {screen:link.closest('figure').id});
     });
   });
