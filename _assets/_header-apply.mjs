@@ -31,6 +31,14 @@ for (const file of pages) {
   const eol = s.includes('\r\n') ? '\r\n' : '\n';
   s = s.replace(/\r\n/g, '\n');
   let how;
+  if (process.argv.includes('--cases-only')) {
+    if (!START.test(s)) continue;
+    const link=headerHtml(rel,active).match(/<a class="hdr-cases".*?<\/a>/)[0];
+    s=s.replace(START,header=>header.replace(/    <a class="hdr-cases".*?<\/a>\n/,'').replace('    <a class="hdr-cta"', '    '+link+'\n    <a class="hdr-cta"'));
+    s=s.replace(/header\.css\?v=[^"]+/,'header.css?v=20261229-1');
+    writeFileSync(file,s.replace(/\n/g,eol));
+    continue;
+  }
   if (START.test(s)) {
     const pre = /<header id="hdr" class="hdr pre"/.test(s.match(START)[0]);
     s = s.replace(START, () => headerHtml(rel, active, pre ? 'pre' : ''));

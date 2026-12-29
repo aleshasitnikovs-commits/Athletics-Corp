@@ -42,7 +42,8 @@ export function headerHtml(rel, active = '', extraClass = '') {
     <nav class="hdr-nav" aria-label="Основные разделы">
       ${nav}
     </nav>
-    <a class="hdr-cta" href="${rel}analiz-osanki/#zapis">Записаться</a>
+    <a class="hdr-cases" href="${active === 'biznes/' ? '#case' : rel+'biznes/#case'}">Кейсы<svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+    <a class="hdr-cta" href="${active === 'biznes/' ? '#pilot' : rel+'analiz-osanki/#zapis'}">${active === 'biznes/' ? 'Обсудить пилот' : 'Записаться'}</a>
     <button class="hdr-menu" id="menuBtn" type="button" aria-label="Меню" aria-expanded="false" aria-controls="siteMenu"><i></i><i></i></button>
   </div>
 </header>
@@ -62,7 +63,7 @@ export function headerHtml(rel, active = '', extraClass = '') {
 
 // подключение в <head>: стили и скрипт (скрипт маленький, синхронный - вариант шапки ставится до отрисовки)
 export function headLinks(rel) {
-  return `<link rel="stylesheet" href="${rel}_assets/header.css?v=20261211-6">
+  return `<link rel="stylesheet" href="${rel}_assets/header.css?v=20261229-1">
 <script src="${rel}_assets/header.js?v=20261211-6"></script>`;
 }
 
