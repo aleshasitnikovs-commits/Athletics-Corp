@@ -139,6 +139,7 @@
 <link rel="stylesheet" href="_assets/new-year.css?v=gift3">
 <link rel="stylesheet" href="_assets/mobile-ux.css?v=20261212-1">
 <link rel="stylesheet" href="_assets/studio-network.css?v=2">
+<link rel="stylesheet" href="_assets/mission.css?v=1">
 </head>
 <body>
 <!-- header:start - шаблон _assets/_header-template.mjs, правки там, затем node _assets/_header-apply.mjs -->
@@ -213,10 +214,10 @@
 
   <section class="home-section home-company" id="ch2read" aria-labelledby="home-company">
     <div class="home-wrap">
-      <p class="home-kicker">Компания</p>
-      <div class="home-intro">
-        <h2 id="home-company">Принципы работы <span class="home-emphasis">Атлетикс Корп</span></h2>
-        <p>Наша миссия — сделать культуру осознанного движения доступной и повысить качество фитнес-услуг.</p>
+      <p class="home-kicker">Миссия Атлетикс Корп</p>
+      <div class="home-intro mission-text">
+        <h2 id="home-company"><span class="home-emphasis">Повышать качество жизни человека</span> через понимание собственного тела, культуру осознанного движения и развитие технологий.</h2>
+        <a class="home-link" href="kompaniya/#mission">Философия компании ↗</a>
       </div>
       <ol class="home-system">
         <li><h3>Технологии</h3><p>В интерфейсе программы тренер видит снимок, отмеченные точки и результаты измерений.</p></li>
@@ -227,6 +228,34 @@
     </div>
   </section>
  </div>
+
+  <section class="home-section" id="method" aria-labelledby="home-method">
+    <div class="home-wrap">
+      <p class="home-kicker">Метод</p>
+      <h2 id="home-method">От измерений <span class="home-emphasis">к понятным рекомендациям</span></h2>
+      <div class="home-method">
+        <ol class="home-steps">
+          <li><h3>Делаем снимки по инструкции</h3><p>Одинаковые условия помогают сопоставлять снимки.</p></li>
+          <li><h3>Измеряем положение тела</h3><p>Отмечаем ориентиры и смотрим, как они расположены относительно друг друга.</p></li>
+          <li><h3>Объясняем, что увидели</h3><p>Специалист учитывает цели и привычки человека и обсуждает с ним следующие шаги.</p></li>
+          <li><h3>При необходимости оцениваем повторно</h3><p>Сопоставляем измерения, сделанные в одинаковых условиях.</p></li>
+        </ol>
+        <figure class="home-example" data-home-motion>
+          <svg viewBox="0 0 340 194" role="img" aria-labelledby="home-example-title">
+            <title id="home-example-title">Условная схема сравнения высоты двух ориентиров плечевого пояса</title>
+            <path d="M37 110H305 M170 35V163" fill="none" stroke="var(--on-surface)" stroke-opacity=".35" stroke-dasharray="4 6"/>
+            <path class="home-measure-line" pathLength="1" d="M68 128L272 94 M68 128V110 M272 94V110" fill="none" stroke="var(--site-accent, var(--c-brass))" stroke-width="1.5"/>
+            <circle class="home-measure-point" cx="68" cy="128" r="5" fill="var(--site-accent, var(--c-brass))"/>
+            <circle class="home-measure-point" cx="272" cy="94" r="5" fill="var(--site-accent, var(--c-brass))"/>
+            <text x="37" y="153" fill="var(--on-surface)">Точка 01</text>
+            <text x="238" y="76" fill="var(--on-surface)">Точка 02</text>
+          </svg>
+          <figcaption><span class="home-kicker">Схема измерения</span><p>Например, сравниваем высоту двух ориентиров плечевого пояса. На снимке видно положение тела в момент съёмки. Причины боли и то, как человек движется в жизни, по одному фото определить нельзя.</p></figcaption>
+        </figure>
+      </div>
+      <a class="home-link" href="podhod/">Подробнее о подходе <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+    </div>
+  </section>
 
   <section class="home-section" id="today" aria-labelledby="home-today">
     <div class="home-wrap">
@@ -292,34 +321,6 @@
           </figcaption>
         </figure>
       </div>
-    </div>
-  </section>
-
-  <section class="home-section" id="method" aria-labelledby="home-method">
-    <div class="home-wrap">
-      <p class="home-kicker">Метод</p>
-      <h2 id="home-method">От измерений <span class="home-emphasis">к понятным рекомендациям</span></h2>
-      <div class="home-method">
-        <ol class="home-steps">
-          <li><h3>Делаем снимки по инструкции</h3><p>Одинаковые условия помогают сопоставлять снимки.</p></li>
-          <li><h3>Измеряем положение тела</h3><p>Отмечаем ориентиры и смотрим, как они расположены относительно друг друга.</p></li>
-          <li><h3>Объясняем, что увидели</h3><p>Специалист учитывает цели и привычки человека и обсуждает с ним следующие шаги.</p></li>
-          <li><h3>При необходимости оцениваем повторно</h3><p>Сопоставляем измерения, сделанные в одинаковых условиях.</p></li>
-        </ol>
-        <figure class="home-example" data-home-motion>
-          <svg viewBox="0 0 340 194" role="img" aria-labelledby="home-example-title">
-            <title id="home-example-title">Условная схема сравнения высоты двух ориентиров плечевого пояса</title>
-            <path d="M37 110H305 M170 35V163" fill="none" stroke="var(--on-surface)" stroke-opacity=".35" stroke-dasharray="4 6"/>
-            <path class="home-measure-line" pathLength="1" d="M68 128L272 94 M68 128V110 M272 94V110" fill="none" stroke="var(--site-accent, var(--c-brass))" stroke-width="1.5"/>
-            <circle class="home-measure-point" cx="68" cy="128" r="5" fill="var(--site-accent, var(--c-brass))"/>
-            <circle class="home-measure-point" cx="272" cy="94" r="5" fill="var(--site-accent, var(--c-brass))"/>
-            <text x="37" y="153" fill="var(--on-surface)">Точка 01</text>
-            <text x="238" y="76" fill="var(--on-surface)">Точка 02</text>
-          </svg>
-          <figcaption><span class="home-kicker">Схема измерения</span><p>Например, сравниваем высоту двух ориентиров плечевого пояса. На снимке видно положение тела в момент съёмки. Причины боли и то, как человек движется в жизни, по одному фото определить нельзя.</p></figcaption>
-        </figure>
-      </div>
-      <a class="home-link" href="podhod/">Подробнее о подходе <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
     </div>
   </section>
 
@@ -449,6 +450,7 @@
 
 
 <footer class="home-wrap home-footer">
+  <p class="ac-motto">Понимать своё тело. Сохранять свободу движения.</p>
   <div class="home-footer-info">
     <span>© 2026 Атлетикс Корп</span>
     <span>Анализ немедицинский, не заменяет консультацию врача</span>
