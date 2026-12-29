@@ -69,8 +69,8 @@
 <script src="../_assets/site.js?v=20261221-3"></script>
 <link rel="stylesheet" href="../_assets/mobile-ux.css?v=20261212-1">
 <link rel="stylesheet" href="../_assets/xs-case.css?v=30">
-<script defer src="../_assets/xs-case.js?v=29"></script>
-<link rel="stylesheet" href="../_assets/studio-network.css?v=1">
+<script defer src="../_assets/xs-case.js?v=31"></script>
+<link rel="stylesheet" href="../_assets/studio-network.css?v=2">
 </head>
 <body>
 <!-- header:start - шаблон _assets/_header-template.mjs, правки там, затем node _assets/_header-apply.mjs -->
@@ -113,7 +113,7 @@
     <p class="lead">Подключим студию к приложению и обучим тренеров. Покажем, как провести съёмку, разобрать результаты с клиентом и подготовить повторный замер.</p>
     <div class="btns">
       <a class="btn" href="#pilot">Обсудить пилот</a>
-      <a class="studio-link" href="#case"><!--network:count-->Приложение в 3 студиях XSBody<!--/network--></a>
+      <a class="studio-link" href="#case"><!--network:caseLink-->Смотреть кейс XSBody · 3 студии<!--/network--> <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
     </div>
   </header>
 
@@ -126,7 +126,7 @@
     <!--network:full--><article class="ac-network" style="--partner-color:#d93a89" aria-label="XSBody" id="network-xsbody">
     <div class="ac-overview">
       <div class="ac-brands">
-        <img class="ac-emblem" src="../_assets/img/logo-ac-winter.svg" width="100" height="48" alt="Атлетикс Корп">
+        <img class="ac-emblem" src="../_assets/img/logo-ac-light@3x.png" width="100" height="48" alt="Атлетикс Корп">
         <span aria-hidden="true">×</span>
         <div class="ac-partner"><img src="../_assets/img/xsbody-logo-color.png" alt="XSBody"></div>
       </div>
@@ -160,7 +160,7 @@
         <button type="button" aria-controls="xs-workspace" aria-pressed="false"><span>03</span>Кабинет</button>
       </div>
       <figure class="xs-view" id="xs-markers">
-        <figcaption><h3>Разметка</h3><p>Тренер ставит 13 точек на снимке спереди. Приложение соединяет парные точки и показывает наклон каждой линии в градусах.</p><small>Демонстрация интерфейса Атлетикс Корп</small></figcaption>
+        <figcaption><h3>Разметка</h3><p>Тренер ставит 13 точек на снимке спереди. Приложение соединяет парные точки и показывает наклон каждой линии в градусах.</p><a class="ac-watch point-open" href="../_assets/img/xsbody-case/point-demo.mp4"><i aria-hidden="true"></i>Смотреть разметку · 8 сек.</a><small>Демонстрация интерфейса Атлетикс Корп</small></figcaption>
         <a href="../_assets/img/xsbody-case/markers.jpg" class="xs-shot" aria-label="Увеличить экран «Разметка»">
           <img src="../_assets/img/xsbody-case/markers.jpg" width="1122" height="775" alt="Фронтальный снимок Всеволода с ориентирами и углами наклона линий" decoding="async">
           <span aria-hidden="true">Увеличить <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 7V2h5M9 2h5v5M14 9v5H9M7 14H2V9"/></svg></span>
@@ -181,6 +181,10 @@
         </a>
       </figure>
     </div>
+    <dialog class="xs-zoom point-film" aria-label="Разметка снимка в приложении">
+      <form method="dialog"><button autofocus>Закрыть ×</button></form>
+      <video src="../_assets/img/xsbody-case/point-demo.mp4" muted playsinline controls preload="none" width="1024" height="690" aria-label="Тренер ставит точки на коленях и стопах. Приложение соединяет их и показывает углы."></video>
+    </dialog>
     <dialog class="xs-zoom" aria-label="Увеличенный экран приложения">
       <form method="dialog"><button autofocus>Закрыть ×</button></form>
       <div tabindex="0"><img alt=""></div>

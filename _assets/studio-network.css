@@ -63,9 +63,16 @@
 .ac-network-short .ac-tally b { font-size:clamp(54px,6vw,78px) }
 .ac-network-short .ac-tally span { font-size:16px }
 .ac-network-short .ac-network-link { flex:none }
-:root:not([data-site-theme="winter"]):not([data-site-theme="light"]) .ac-brands {
-  width:fit-content; background:#fff; color:#161616; border-radius:12px; padding:14px 18px
+[data-site-theme="light"] .ac-brands .ac-emblem { content:url('img/logo-ac-brass@3x.png') }
+[data-site-theme="winter"] .ac-brands .ac-emblem { content:url('img/logo-ac-winter.svg') }
+:root:not([data-site-theme="winter"]):not([data-site-theme="light"]) .ac-partner::before {
+  content:""; position:absolute; inset:-7% -6%; background:#fff; border-radius:8px;
 }
+.ac-partner img {position:relative}
+a[href$="#case"] svg {flex:none}
+.landing-intro a[href$="#case"] svg {vertical-align:middle;margin-left:4px}
+#hero .home-link[href$="#case"] {font-size:clamp(14px,4vw,16px);font-weight:550}
+@media(max-width:359px){#hero .home-link[href$="#case"] {font-size:13px}}
 @media (max-width:980px) {
   .ac-brands {gap:16px}
   .ac-reportage img {aspect-ratio:1.05}
@@ -95,3 +102,6 @@
   .ac-network-short .ac-brands .ac-emblem,.ac-network-short .ac-brands span { display:block }
 }
 @media(prefers-reduced-motion:reduce) {.net-heading a span,.ac-network-link span {transition:none}}
+
+.point-open {--partner-color:#d93a89;margin-top:12px;font-size:15px}
+.point-film video {display:block;width:min(95vw,1024px);height:auto;max-height:calc(94dvh - 54px)}

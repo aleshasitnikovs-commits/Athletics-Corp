@@ -24,7 +24,7 @@ function feature(n,prefix,compact) {
   return `<article class="ac-network${compact?' ac-network-short':''}" style="--partner-color:${n.accent}" aria-label="${brand}" id="network-${n.id}">
     <div class="ac-overview">
       <div class="ac-brands">
-        <img class="ac-emblem" src="${logo}logo-ac-winter.svg" width="100" height="48" alt="Атлетикс Корп">
+        <img class="ac-emblem" src="${logo}logo-ac-light@3x.png" width="100" height="48" alt="Атлетикс Корп">
         <span aria-hidden="true">×</span>
         <div class="ac-partner"><img src="${logo}${n.logo}" alt="${brand}"></div>
       </div>
@@ -47,6 +47,7 @@ function feature(n,prefix,compact) {
   </article>`;
 }
 const elements = {
+  caseLink:()=>networks.length===1?'Смотреть кейс '+esc(networks[0].name)+' · '+total+' '+noun(total):'Смотреть кейсы · '+total+' '+noun(total),
   count:()=> 'Приложение в '+total+' '+plural(total,{one:'студии',few:'студиях',many:'студиях'})+(networks.length===1?' '+esc(networks[0].name):''),
   brief:()=>networks.map(n=>esc(n.name)+' · '+n.studios.length+' '+noun(n.studios.length)).join(' / '),
   note:()=>networks.map(n=>esc(n.name)+': '+n.studios.map(esc).join(', ')+'.').join(' '),

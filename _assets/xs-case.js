@@ -1,6 +1,6 @@
 (() => {
   const menu = document.querySelector('.xs-menu');
-  const dialog = document.querySelector('.xs-zoom');
+  const dialog = document.querySelector('.xs-zoom:not(.point-film)');
   const buttons = [...menu.querySelectorAll('button')];
   const panels = buttons.map(btn => document.getElementById(btn.getAttribute('aria-controls')));
   const show = i => {
@@ -32,4 +32,21 @@
     });
   });
   dialog.addEventListener('click', e => { if(e.target === dialog) dialog.close(); });
+})();
+
+(() => {
+  const film = document.querySelector('.point-film');
+  if (!film?.showModal) return;
+  const link = document.querySelector('.point-open');
+  const player = film.querySelector('video');
+  link.setAttribute('aria-haspopup','dialog');
+  link.addEventListener('click', e => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+    e.preventDefault();
+    film.showModal();
+    player.play().catch(() => { if(film.open && player.error) location.assign(link.href); });
+    window.acGoal?.('pilot_markup_play');
+  });
+  film.addEventListener('close', () => {player.pause();player.currentTime=0;});
+  film.addEventListener('click', e => {if(e.target===film)film.close();});
 })();
