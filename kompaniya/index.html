@@ -50,6 +50,8 @@
 <script src="../_assets/header.js?v=20261211-6"></script>
 <script src="../_assets/site.js?v=20261221-3"></script>
 <link rel="stylesheet" href="../_assets/mission.css?v=1">
+<link rel="stylesheet" href="../_assets/chapters.css?v=1">
+<script src="../_assets/chapters.js?v=1" defer></script>
 </head>
 <body>
 <!-- header:start - шаблон _assets/_header-template.mjs, правки там, затем node _assets/_header-apply.mjs -->
@@ -87,35 +89,70 @@
   </div>
 </div>
 <!-- header:end -->
-<main class="landing ac-history">
-  <header id="mission" class="mission-front">
+<main class="landing ac-history edition">
+  <header id="mission" class="opening-essay">
     <div>
-      <p class="folio">01 &nbsp; / &nbsp; Миссия</p>
-      <h1>Атлетикс Корп</h1>
-      <p class="ac-statement">Повышать качество жизни человека через понимание собственного тела, культуру осознанного движения и развитие технологий.</p>
-      <a class="ac-skip" href="#practice">От миссии к практике ↓</a>
+      <p class="folio">01 <span></span> Миссия Атлетикс Корп</p>
+      <h1>Понимать тело.<br><em>Свободно двигаться.</em></h1>
+      <p class="essay-copy">Повышать качество жизни человека через понимание собственного тела, культуру осознанного движения и развитие технологий.</p>
+      <a class="ac-skip" href="#science">Читать дальше ↓</a>
     </div>
-    <img src="../_assets/img/home-walk-poster.webp" width="390" height="458" alt="">
+    <div class="ac-signal" aria-hidden="true"><img src="../_assets/img/logo-ac-winter.svg" width="1000" height="483" alt=""><canvas></canvas></div>
   </header>
-  <div class="ac-essays">
-    <section id="science">
-      <h2><span class="folio">02</span>Наука и технологии</h2>
-      <p>Мы стремимся преобразовывать научные знания о человеке в доступные, удобные и эффективные инструменты повседневной жизни.</p>
-    </section>
-    <section id="human">
-      <h2><span class="folio">03</span>Человек</h2>
-      <p>Мы создаём условия, в которых человек может лучше понимать своё тело, развивать его возможности, осознанно управлять своим физическим состоянием и сохранять свободу движения на протяжении жизни.</p>
-    </section>
-    <section id="culture">
-      <h2><span class="folio">04</span>Культура движения</h2>
-      <p>Мы стремимся формировать новую культуру взаимодействия человека со своим телом, в которой научность, технологичность и осознанность становятся естественной частью повседневности.</p>
-    </section>
+  <div class="chapter-tools">
+    <nav aria-label="Главы о компании"><a href="#science">Наука</a><a href="#human">Человек</a><a href="#culture">Культура движения</a><a href="#creation">Созидание</a></nav>
+    <button type="button" class="motion-option" hidden>Остановить анимацию</button>
   </div>
-  <section id="creation" class="ac-creation">
-    <p class="folio">05 &nbsp; / &nbsp; Философия компании</p>
-    <h2>Наша деятельность — это <em>созидание.</em></h2>
-    <p>Мы строим компанию, экономический успех которой является следствием реальной ценности, создаваемой для людей, специалистов, организаций и общества.</p>
+  <section id="science" class="essay">
+    <div>
+      <p class="folio">02 <span></span> Наука и технологии</p>
+      <h2>От снимка <em>к измерению</em></h2>
+      <p class="essay-copy">На фотографии одно плечо кажется выше другого. Где провести линию, чтобы проверить это впечатление?</p>
+      <p class="essay-copy">Специалист отмечает на снимке две точки. Приложение показывает угол между линией плеч и горизонталью. Теперь можно вместе посмотреть, что именно измерили.</p>
+      <a class="ac-skip" href="../analiz-osanki/#s05">Поставить точки на модели ↗</a>
+    </div>
+    <div class="essay-film" aria-hidden="true"><video muted playsinline loop preload="none" width="640" height="384" poster="../_assets/img/showcase/spine.webp" src="../_assets/img/showcase/spine.webm"></video></div>
   </section>
+  <section id="human" class="essay">
+    <div>
+      <p class="folio">03 <span></span> Человек</p>
+      <h2>С чего вы хотите <em>начать?</em></h2>
+      <p class="essay-copy">Кто-то впервые идёт в зал. Кто-то хочет снова бегать по утрам. Прежде чем делать снимки, мы спрашиваем о ваших планах.</p>
+      <div class="situations" role="group" aria-label="Выберите свою ситуацию" hidden>
+        <button type="button" aria-pressed="true" aria-controls="answer">Начинаю</button>
+        <button type="button" aria-pressed="false" aria-controls="answer">Возвращаюсь</button>
+        <button type="button" aria-pressed="false" aria-controls="answer">Тренируюсь</button>
+      </div>
+      <p id="answer" class="essay-copy" aria-live="polite">«Хочу впервые пойти в зал. С чего начать?» Вместе со специалистом вы разберёте снимки и выберете, на что обратить внимание на первых занятиях.</p>
+    </div>
+    <div class="essay-film" aria-hidden="true"><video muted playsinline loop preload="none" width="640" height="384" poster="../_assets/img/showcase/duo.webp" src="../_assets/img/showcase/duo.webm"></video></div>
+  </section>
+  <section id="culture" class="essay">
+    <div>
+      <p class="folio">04 <span></span> Культура движения</p>
+      <h2>Что останется <em>после занятия?</em></h2>
+      <p class="essay-copy">Тренер просит вас поднять руки и заметить, как при этом двигаются плечи. Позже вы тянетесь за чашкой на верхней полке и вспоминаете это ощущение.</p>
+      <p class="essay-copy">Нам хочется, чтобы такие открытия случались и за пределами зала. Поэтому на обучении тренеры практикуются и в разметке снимков, и в разговоре с человеком о его движениях.</p>
+      <a class="ac-skip" href="../biznes/#case">Посмотреть обучение в XSBody ↗</a>
+    </div>
+    <div class="essay-film" aria-hidden="true"><video muted playsinline loop preload="none" width="640" height="384" poster="../_assets/img/showcase/masterclass.webp" src="../_assets/img/showcase/masterclass.webm"></video></div>
+  </section>
+  <section id="creation" class="ac-creation">
+    <div>
+      <p class="folio">05 <span></span> Философия компании</p>
+      <h2>Наша деятельность — это <em>созидание.</em></h2>
+      <p>Мы строим компанию, экономический успех которой является следствием реальной ценности, создаваемой для людей, специалистов, организаций и общества.</p>
+    </div>
+    <div class="ac-signal" aria-hidden="true"><img src="../_assets/img/logo-ac-winter.svg" width="1000" height="483" alt=""><canvas></canvas></div>
+  </section>
+  <details class="original-mission" id="full-mission">
+    <summary>Миссия Атлетикс Корп целиком</summary>
+    <p>Повышать качество жизни человека через понимание собственного тела, культуру осознанного движения и развитие технологий.</p>
+    <p>Мы стремимся преобразовывать научные знания о человеке в доступные, удобные и эффективные инструменты повседневной жизни.</p>
+    <p>Мы создаём условия, в которых человек может лучше понимать своё тело, развивать его возможности, осознанно управлять своим физическим состоянием и сохранять свободу движения на протяжении жизни.</p>
+    <p>Мы стремимся формировать новую культуру взаимодействия человека со своим телом, в которой научность, технологичность и осознанность становятся естественной частью повседневности.</p>
+    <p>Мы строим компанию, экономический успех которой является следствием реальной ценности, создаваемой для людей, специалистов, организаций и общества.</p>
+  </details>
   <h2 id="practice">Миссия в работе команды</h2>
   <div class="landing-sections">
     <section>
