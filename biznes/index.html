@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Анализ осанки для фитнес-студий | Атлетикс Корп</title>
-<meta name="description" content="Инструменты анализа осанки для фитнес-студий. Обсудите пилот для филиала и посмотрите кейс XSBody Варшавская.">
+<meta name="description" content="Инструменты анализа осанки для фитнес-студий. Посмотрите экраны приложения, к которому подключились три студии XSBody.">
 <link rel="canonical" href="https://athleticscorp.ru/biznes/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:site_name" content="Атлетикс Корп">
 <meta property="og:title" content="Анализ осанки для фитнес-студий">
-<meta property="og:description" content="Инструменты анализа осанки для фитнес-студий. Обсудите пилот для филиала и посмотрите кейс XSBody Варшавская.">
+<meta property="og:description" content="Инструменты анализа осанки для фитнес-студий. Посмотрите экраны приложения, к которому подключились три студии XSBody.">
 <meta property="og:url" content="https://athleticscorp.ru/biznes/">
 <meta property="og:image" content="https://athleticscorp.ru/assets/share/athletics-corp-v1.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="Атлетикс Корп. Человек из точек в движении">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Анализ осанки для фитнес-студий">
-<meta name="twitter:description" content="Инструменты анализа осанки для фитнес-студий. Обсудите пилот для филиала и посмотрите кейс XSBody Варшавская.">
+<meta name="twitter:description" content="Инструменты анализа осанки для фитнес-студий. Посмотрите экраны приложения, к которому подключились три студии XSBody.">
 <meta name="twitter:image" content="https://athleticscorp.ru/assets/share/athletics-corp-v1.jpg">
 <meta name="twitter:image:alt" content="Атлетикс Корп. Человек из точек в движении">
 <script type="application/ld+json">
@@ -31,7 +31,7 @@
       "@id": "https://athleticscorp.ru/biznes/#webpage",
       "url": "https://athleticscorp.ru/biznes/",
       "name": "Анализ осанки для фитнес-студий",
-      "description": "Инструменты анализа осанки для фитнес-студий. Обсудите пилот для филиала и посмотрите кейс XSBody Варшавская.",
+      "description": "Инструменты анализа осанки для фитнес-студий. Посмотрите экраны приложения, к которому подключились три студии XSBody.",
       "inLanguage": "ru",
       "isPartOf": {
         "@id": "https://athleticscorp.ru/#website"
@@ -68,6 +68,8 @@
 <script src="../_assets/header.js?v=20261211-6"></script>
 <script src="../_assets/site.js?v=20261221-3"></script>
 <link rel="stylesheet" href="../_assets/mobile-ux.css?v=20261212-1">
+<link rel="stylesheet" href="../_assets/xs-case.css?v=29">
+<script defer src="../_assets/xs-case.js?v=29"></script>
 </head>
 <body>
 <!-- header:start - шаблон _assets/_header-template.mjs, правки там, затем node _assets/_header-apply.mjs -->
@@ -107,12 +109,80 @@
 <main class="landing studio-landing">
   <header class="landing-intro">
     <h1>Анализ осанки для фитнес-студий</h1>
-    <p class="lead">Внедрим анализ осанки в студии и обучим тренеров. На демо покажем, как провести съёмку, объяснить результаты и подготовить повторный замер.</p>
+    <p class="lead">Подключим студию к приложению и обучим тренеров. Покажем, как провести съёмку, разобрать результаты с клиентом и подготовить повторный замер.</p>
     <div class="btns">
       <a class="btn" href="#pilot">Обсудить пилот</a>
-      <a class="studio-link" href="#case">Кейс XSBody Варшавская</a>
+      <a class="studio-link" href="#case">Приложение в 3 студиях XSBody</a>
     </div>
   </header>
+
+  <section class="studio-section" id="case" aria-labelledby="studio-case-title">
+
+    <div class="xs-head">
+      <div>
+        <span class="xs-label">Атлетикс Корп <b>×</b> XSBody</span>
+        <h2 id="studio-case-title">Приложение для<br>анализа осанки</h2>
+      </div>
+      <p>К приложению подключились три студии XSBody: <strong>Борисовская, Варшавская и Строгино.</strong></p>
+    </div>
+    <div class="xs-demo">
+      <div class="xs-menu" hidden role="group" aria-label="Экраны приложения">
+        <button type="button" aria-controls="xs-markers" aria-pressed="true"><span>01</span>Разметка</button>
+        <button type="button" aria-controls="xs-review" aria-pressed="false"><span>02</span>Наблюдения</button>
+        <button type="button" aria-controls="xs-workspace" aria-pressed="false"><span>03</span>Кабинет</button>
+      </div>
+      <figure class="xs-view" id="xs-markers">
+        <figcaption><h3>Разметка</h3><p>Тренер ставит 13 точек на снимке спереди. Приложение соединяет парные точки и показывает наклон каждой линии в градусах.</p><small>Демонстрация интерфейса Атлетикс Корп</small></figcaption>
+        <a href="../_assets/img/xsbody-case/markers.jpg" class="xs-shot" aria-label="Увеличить экран «Разметка»">
+          <img src="../_assets/img/xsbody-case/markers.jpg" width="1122" height="775" alt="Фронтальный снимок Всеволода с ориентирами и углами наклона линий" decoding="async">
+          <span aria-hidden="true">Увеличить <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 7V2h5M9 2h5v5M14 9v5H9M7 14H2V9"/></svg></span>
+        </a>
+      </figure>
+      <figure class="xs-view" id="xs-review">
+        <figcaption><h3>Наблюдения</h3><p>Тренер сопоставляет снимки спереди и сбоку. В списке он отмечает то, что заметил, и выбирает, насколько это выражено.</p><small>Демонстрация интерфейса Атлетикс Корп</small></figcaption>
+        <a href="../_assets/img/xsbody-case/review.jpg" class="xs-shot" aria-label="Увеличить экран «Наблюдения»">
+          <img src="../_assets/img/xsbody-case/review.jpg" width="1104" height="782" alt="Два ракурса и выбор степени выраженности наблюдения" decoding="async">
+          <span aria-hidden="true">Увеличить <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 7V2h5M9 2h5v5M14 9v5H9M7 14H2V9"/></svg></span>
+        </a>
+      </figure>
+      <figure class="xs-view" id="xs-workspace">
+        <figcaption><h3>Кабинет</h3><p>Перед следующей встречей тренер может найти прошлый замер по дате, студии или имени клиента и открыть его для сравнения.</p><small>Демонстрация интерфейса Атлетикс Корп</small></figcaption>
+        <a href="../_assets/img/xsbody-case/workspace.png" class="xs-shot" aria-label="Увеличить экран «Кабинет»">
+          <img src="../_assets/img/xsbody-case/workspace.png" width="1056" height="201" alt="Панель поиска по периоду, студии и клиенту" decoding="async">
+          <span aria-hidden="true">Увеличить <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 7V2h5M9 2h5v5M14 9v5H9M7 14H2V9"/></svg></span>
+        </a>
+      </figure>
+    </div>
+    <dialog class="xs-zoom" aria-label="Увеличенный экран приложения">
+      <form method="dialog"><button autofocus>Закрыть ×</button></form>
+      <div tabindex="0"><img alt=""></div>
+    </dialog>
+    <div class="xs-training">
+      <figure><img src="../_assets/img/xsbody-case/workshop.png" width="718" height="614" loading="lazy" decoding="async" alt="Проекция приложения на стене студии XSBody и сертификат участника"></figure>
+      <div class="studio-case-chapter">
+        <div class="studio-case-copy">
+          <h3 class="studio-case-name">Обучение на Варшавской</h3>
+          <p>На практике тренеры XSBody учились ставить метки и объяснять клиенту, что видно на снимках.</p>
+          <a class="studio-link studio-case-watch" href="../_assets/img/xsbody-case/training.mp4" data-case-watch>Смотреть обучение · 27 сек.</a>
+        </div>
+        <div class="studio-case-photo">
+          <img src="../_assets/img/xsbody-case/training-team-large.webp" srcset="../_assets/img/xsbody-case/training-team-small.webp 760w, ../_assets/img/xsbody-case/training-team-large.webp 1440w" sizes="(max-width: 760px) 95vw, 680px" width="1440" height="810" loading="lazy" decoding="async" alt="Участники обучения с сертификатами в студии XSBody">
+        </div>
+      </div>
+    </div>
+    <div class="btns xs-next"><a class="btn" href="#pilot">Обсудить пилот для студии</a></div>
+    <dialog class="studio-case-dialog" id="studio-case-film" aria-labelledby="studio-case-film-title">
+      <header class="studio-case-dialog-head">
+        <h3 id="studio-case-film-title">Фрагменты обучения · 27 сек.</h3>
+        <form method="dialog"><button type="submit" autofocus aria-label="Закрыть видео">×</button></form>
+      </header>
+      <video width="540" height="960" controls playsinline preload="none" poster="../_assets/img/xsbody-case/training-poster.webp" aria-labelledby="studio-case-film-title">
+        <source src="../_assets/img/xsbody-case/training.mp4" type="video/mp4">
+        <a href="../_assets/img/xsbody-case/training.mp4">Смотреть фрагменты обучения</a>
+      </video>
+      <a class="studio-link" href="../_assets/img/xsbody-case/training.mp4" data-case-video-fallback hidden>Открыть видео отдельно</a>
+    </dialog>
+  </section>
 
   <div class="landing-sections">
     <section aria-labelledby="studio-benefit">
@@ -128,37 +198,6 @@
       </ol>
     </section>
   </div>
-
-  <section class="studio-section" id="case" aria-labelledby="studio-case-title">
-    <div class="studio-case-chapter">
-      <div class="studio-case-copy">
-        <span class="studio-case-label">Кейс внедрения</span>
-        <h2 class="studio-case-name" id="studio-case-title">XSBody<br>Варшавская</h2>
-        <p>Вместе с командой XSBody на Варшавской внедрили анализ осанки. На видео — фрагменты практического обучения в студии.</p>
-        <div class="btns">
-          <a class="btn" href="#pilot">Обсудить пилот</a>
-          <a class="studio-link studio-case-watch" href="../_assets/img/xsbody-case/training.mp4" data-case-watch>Смотреть обучение · 27 сек.</a>
-        </div>
-      </div>
-      <div class="studio-case-photo">
-        <img src="../_assets/img/xsbody-case/training-team-large.webp"
-             srcset="../_assets/img/xsbody-case/training-team-small.webp 760w, ../_assets/img/xsbody-case/training-team-large.webp 1440w"
-             sizes="(max-width: 680px) calc(100vw - 36px), (max-width: 1120px) 66vw, 780px"
-             width="1440" height="810" loading="lazy" decoding="async" alt="Участники обучения с сертификатами в студии XSBody">
-      </div>
-    </div>
-    <dialog class="studio-case-dialog" id="studio-case-film" aria-labelledby="studio-case-film-title">
-      <header class="studio-case-dialog-head">
-        <h3 id="studio-case-film-title">Фрагменты обучения · 27 сек.</h3>
-        <form method="dialog"><button type="submit" autofocus aria-label="Закрыть видео">×</button></form>
-      </header>
-      <video width="540" height="960" controls playsinline preload="none" poster="../_assets/img/xsbody-case/training-poster.webp" aria-labelledby="studio-case-film-title">
-        <source src="../_assets/img/xsbody-case/training.mp4" type="video/mp4">
-        <a href="../_assets/img/xsbody-case/training.mp4">Смотреть фрагменты обучения</a>
-      </video>
-      <a class="studio-link" href="../_assets/img/xsbody-case/training.mp4" data-case-video-fallback hidden>Открыть видео отдельно</a>
-    </dialog>
-  </section>
 
   <section class="studio-section" id="pilot" aria-labelledby="studio-pilot-title">
     <h2 id="studio-pilot-title">Обсудить пилот для вашей студии</h2>

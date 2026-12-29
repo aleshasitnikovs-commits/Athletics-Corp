@@ -1,0 +1,35 @@
+(() => {
+  const menu = document.querySelector('.xs-menu');
+  const dialog = document.querySelector('.xs-zoom');
+  const buttons = [...menu.querySelectorAll('button')];
+  const panels = buttons.map(btn => document.getElementById(btn.getAttribute('aria-controls')));
+  const show = i => {
+    buttons.forEach((btn, j) => {
+      btn.setAttribute('aria-pressed', String(i === j));
+      panels[j].hidden = i !== j;
+    });
+  };
+  buttons.forEach((btn, i) => btn.addEventListener('click', () => {
+    show(i);
+    window.acGoal?.('pilot_screen_click', undefined, {screen:panels[i].id});
+  }));
+  show(0);
+  menu.hidden = false;
+  if (!dialog.showModal) return;
+  const full = dialog.querySelector('img');
+  document.querySelectorAll('.xs-shot').forEach(link => {
+    link.setAttribute('aria-haspopup','dialog');
+    link.addEventListener('click', event => {
+      if(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      full.src = link.href;
+      full.alt = link.querySelector('img').alt;
+      dialog.showModal();
+      const pane = full.parentElement;
+      const center = link.closest('#xs-markers') ? 364 : 0;
+      pane.scrollTo(Math.max(0,center-pane.clientWidth/2),0);
+      window.acGoal?.('pilot_screen_zoom', undefined, {screen:link.closest('figure').id});
+    });
+  });
+  dialog.addEventListener('click', e => { if(e.target === dialog) dialog.close(); });
+})();
