@@ -138,6 +138,7 @@
 <link rel="stylesheet" href="_assets/brand-marks.css?v=20261122-4">
 <link rel="stylesheet" href="_assets/new-year.css?v=gift3">
 <link rel="stylesheet" href="_assets/mobile-ux.css?v=20261212-1">
+<link rel="stylesheet" href="_assets/studio-network.css?v=1">
 </head>
 <body>
 <!-- header:start - шаблон _assets/_header-template.mjs, правки там, затем node _assets/_header-apply.mjs -->
@@ -188,7 +189,7 @@
           <a class="home-button is-primary" href="analiz-osanki/" data-route="personal">Анализ осанки</a>
           <a class="home-button" href="biznes/" data-route="studio">Для студий</a>
         </div>
-        <a class="home-link" href="biznes/#case">Приложение в 3 студиях XSBody</a>
+        <a class="home-link" href="biznes/#case"><!--network:count-->Приложение в 3 студиях XSBody<!--/network--></a>
         <a class="home-link" href="produkty/">Все продукты <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
       </div>
     </div>
@@ -258,7 +259,7 @@
               <li><button type="button" data-preview="concierge" data-summary="Выездная оценка, консультация и индивидуальное сопровождение." aria-pressed="false" aria-controls="home-product-preview" disabled>Health Concierge</button></li>
               <li><button type="button" data-preview="masterclass" data-summary="Занятия по осанке и движению для групп от четырёх человек." aria-pressed="false" aria-controls="home-product-preview" disabled>Практические мастер-классы</button></li>
               <li><button type="button" data-preview="seminar" data-summary="Программы по работе с осанкой, биомеханике и тестированию." aria-pressed="false" aria-controls="home-product-preview" disabled>Научно-практические семинары</button></li>
-              <li><button type="button" data-preview="studio" data-status="Пилот по согласованию" data-summary="Посмотрите, как тренер размечает снимок в приложении. К нему подключились три студии XSBody." aria-pressed="false" aria-controls="home-product-preview" disabled>Анализ осанки для студий</button></li>
+              <li><button type="button" data-preview="studio" data-status="Пилот по согласованию" data-summary="Показываем, какие студии подключились к приложению и как тренер размечает снимок." aria-pressed="false" aria-controls="home-product-preview" disabled>Анализ осанки для студий</button></li>
             </ul>
           </div>
           <div class="home-showcase-group" id="technology">
@@ -325,17 +326,28 @@
     <div class="home-wrap">
       <p class="home-kicker">Студии и организации</p>
       <div class="home-intro">
-        <h2 id="home-collaboration">Работа <span class="home-emphasis">со студиями и организациями</span></h2>
+        <h2 id="home-collaboration">Анализ осанки <span class="home-emphasis">в студиях</span></h2>
         <div>
-          <p>Помогаем студиям внедрить анализ осанки и обучаем тренеров. К приложению подключились три студии XSBody: Борисовская, Варшавская и Строгино.</p>
-          <a class="home-link" href="biznes/#case">Посмотреть кейс XSBody</a> · <a class="home-link" href="biznes/#pilot">Обсудить пилот <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+          <p>Подключаем приложение, обучаем тренеров работать со снимками и помогаем подготовить первые отчёты для клиентов.</p>
+          <a class="home-link" href="biznes/#pilot">Обсудить пилот <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
         </div>
       </div>
-      <div class="home-handoff" data-home-motion>
-        <span>Студия работает с клиентом</span>
-        <i aria-hidden="true"></i>
-        <span>Атлетикс Корп помогает с анализом</span>
+      <!--network:compact--><article class="ac-network ac-network-short" style="--partner-color:#d93a89" aria-label="XSBody" id="network-xsbody">
+    <div class="ac-overview">
+      <div class="ac-brands">
+        <img class="ac-emblem" src="_assets/img/logo-ac-winter.svg" width="100" height="48" alt="Атлетикс Корп">
+        <span aria-hidden="true">×</span>
+        <div class="ac-partner"><img src="_assets/img/xsbody-logo-color.png" alt="XSBody"></div>
       </div>
+      <div class="ac-tally"><b>3</b><span>студии XSBody<br>подключены к приложению</span></div>
+      <ul class="ac-locations" aria-label="Подключённые студии XSBody">
+        <li>Борисовская</li>
+        <li>Варшавская</li>
+        <li>Строгино</li>
+      </ul>
+    </div>
+    <a class="ac-network-link" href="biznes/#case">Смотреть кейс <span aria-hidden="true">↗</span></a>
+  </article><!--/network-->
     </div>
   </section>
 
